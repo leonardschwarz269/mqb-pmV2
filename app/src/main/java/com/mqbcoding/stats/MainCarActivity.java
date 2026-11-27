@@ -6,10 +6,10 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentTransaction;
-import android.support.v7.app.ActionBar;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.appcompat.app.ActionBar;
 import android.util.Log;
 import android.view.View;
 
@@ -98,30 +98,54 @@ public class MainCarActivity extends CarActivity {
 
     @Override
     public void onResume() {
+        super.onResume();
         preferences.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
     }
 
     @Override
     public void onPause() {
         preferences.unregisterOnSharedPreferenceChangeListener(preferenceChangeListener);
+        super.onPause();
+    }
+
+    private void applyCockpitContainerBackground(String themeName, String bgName) {
+        View container = findViewById(R.id.fragment_container);
+        if (container == null) return;
+        if (!"Daylight".equals(themeName) && bgName != null
+                && !"Black".equals(bgName) && !"background_incar_black".equals(bgName)) {
+            int resId = getResources().getIdentifier(bgName, "drawable", this.getPackageName());
+            if (resId != 0) {
+                container.setBackgroundResource(resId);
+                return;
+            }
+        }
+        int bgRes = R.drawable.bg_cockpit_vwr;
+        if (themeName != null) {
+            String t = themeName.toLowerCase(java.util.Locale.US);
+            if ("daylight".equals(t)) {
+                bgRes = R.drawable.bg_cockpit_daylight;
+            } else if (t.contains("audi")) {
+                bgRes = R.drawable.bg_cockpit_audi;
+            } else if (t.contains("skoda")) {
+                bgRes = R.drawable.bg_cockpit_skoda;
+            } else if (t.contains("gti") || t.contains("cupra") || t.contains("clubsport")) {
+                bgRes = R.drawable.bg_cockpit_gti;
+            } else if (t.contains("minimalistic") || t.contains("dark")) {
+                bgRes = R.drawable.bg_cockpit_dark;
+            }
+        }
+        container.setBackgroundResource(bgRes);
     }
 
     private void preferenceChangeHandler() {
-        // Do we really need this looks like old code?
         String readedBackground = preferences.getString("selectedBackground", "Black");
-        if (!readedBackground.equals(selectedBackground)) {
+        String readedTheme = preferences.getString("selectedTheme", "VW R Digital");
+        boolean bgChanged = !readedBackground.equals(selectedBackground);
+        boolean themeChanged = !readedTheme.equals(selectedTheme);
+        if (bgChanged) {
             selectedBackground = readedBackground;
-            int resId = getResources().getIdentifier(selectedBackground, "drawable", this.getPackageName());
-            if (resId != 0) {
-                Drawable wallpaperImage = getResources().getDrawable(resId);
-                View container = findViewById(R.id.fragment_container);
-                container.setBackgroundResource(R.drawable.background_incar_black);
-                container.setBackground(wallpaperImage);
-            }
         }
-
-        String readedTheme = preferences.getString("selectedTheme", "VW GTI");
-        if (!readedTheme.equals(selectedTheme)) {
+        if (themeChanged) {
             selectedTheme = readedTheme;
             setLocalTheme(selectedTheme);
             FragmentManager manager = getSupportFragmentManager();
@@ -135,14 +159,16 @@ public class MainCarActivity extends CarActivity {
                             SYSTEM_UI_FLAG_IMMERSIVE | SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
             setIgnoreConfigChanges(0xFFFF);
         }
-            getCarUiController().getMenuController().setRootMenuAdapter(createMenu());
-
+        if (bgChanged || themeChanged) {
+            applyCockpitContainerBackground(selectedTheme, selectedBackground);
+        }
+        getCarUiController().getMenuController().setRootMenuAdapter(createMenu());
     }
 
     @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setLocalTheme("VW GTI");
+        setLocalTheme("VW R Digital");
         setContentView(R.layout.activity_car_main);
         preferences = PreferenceManager.getDefaultSharedPreferences(this);
         preferenceChangeHandler();
@@ -240,6 +266,12 @@ public class MainCarActivity extends CarActivity {
     private void setLocalTheme(String theme) {
 
         switch (theme) {
+            case "VW R Digital":
+                setTheme(R.style.AppTheme_VWRDigital);
+                break;
+            case "Daylight":
+                setTheme(R.style.AppTheme_Daylight);
+                break;
             case "VW GTI":
                 setTheme(R.style.AppTheme_VolkswagenGTI);
                 break;

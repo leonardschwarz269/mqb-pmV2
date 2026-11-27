@@ -7,8 +7,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.ServiceInfo;
 import android.content.res.Configuration;
-import android.support.annotation.CallSuper;
+import android.os.Build;
+
+import androidx.annotation.CallSuper;
+import androidx.core.content.ContextCompat;
 
 public abstract class CarModeService extends Service {
 
@@ -18,28 +22,30 @@ public abstract class CarModeService extends Service {
     @CallSuper
     public void onCreate() {
         super.onCreate();
-
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction(UiModeManager.ACTION_EXIT_CAR_MODE);
-        registerReceiver(mBroadcastReceiver, intentFilter);
-
+        ContextCompat.registerReceiver(this, mBroadcastReceiver, intentFilter, ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     @Override
     public void onDestroy() {
-        unregisterReceiver(mBroadcastReceiver);
+        try {
+            unregisterReceiver(mBroadcastReceiver);
+        } catch (IllegalArgumentException ignored) {
+        }
         super.onDestroy();
     }
 
-
+    @Override
+    public void onTimeout(int startId, int fgsType) {
+        stopSelf(startId);
+    }
 
     @Override
     @CallSuper
     public int onStartCommand(Intent intent, int flags, int startId) {
         UiModeManager uiModeManager = (UiModeManager) getSystemService(Context.UI_MODE_SERVICE);
-        assert uiModeManager != null;
-        if (uiModeManager.getCurrentModeType() != Configuration.UI_MODE_TYPE_CAR) {
-            // Car mode ended before onStartCommand was delivered.
+        if (uiModeManager != null && uiModeManager.getCurrentModeType() != Configuration.UI_MODE_TYPE_CAR) {
             stopSelf();
         }
 
@@ -47,11 +53,11 @@ public abstract class CarModeService extends Service {
             try {
                 Notification notification = buildNotification();
                 if (notification != null) {
-                    // This is required on Oreo so that the service is not destroyed when the app is
-                    // in background.
-
-                    startForeground(getNotificationId(), notification);
-
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        startForeground(getNotificationId(), notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+                    } else {
+                        startForeground(getNotificationId(), notification);
+                    }
                 }
                 mForegroundStarted = true;
             } catch (Exception e) {

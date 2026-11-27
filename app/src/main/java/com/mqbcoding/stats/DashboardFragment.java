@@ -22,10 +22,11 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.preference.PreferenceManager;
-import android.support.annotation.Nullable;
-import android.support.constraint.ConstraintLayout;
-import android.support.v4.content.ContextCompat;
-import android.support.v4.content.LocalBroadcastManager;
+import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -38,8 +39,9 @@ import android.widget.TextView;
 import com.github.anastr.speedviewlib.Gauge;
 import com.github.anastr.speedviewlib.RaySpeedometer;
 import com.github.anastr.speedviewlib.Speedometer;
-import com.github.anastr.speedviewlib.components.Indicators.ImageIndicator;
-import com.github.anastr.speedviewlib.components.Indicators.Indicator;
+import com.github.anastr.speedviewlib.components.indicators.ImageIndicator;
+import com.github.anastr.speedviewlib.components.indicators.Indicator;
+import com.github.anastr.speedviewlib.components.Section;
 import com.github.martoreto.aauto.vex.CarStatsClient;
 import com.github.martoreto.aauto.vex.FieldSchema;
 import com.google.android.apps.auto.sdk.StatusBarController;
@@ -48,6 +50,11 @@ import com.jjoe64.graphview.GridLabelRenderer;
 import com.jjoe64.graphview.Viewport;
 import com.jjoe64.graphview.series.DataPoint;
 import com.jjoe64.graphview.series.LineGraphSeries;
+
+import com.mqbcoding.stats.telemetry.AlarmMonitor;
+import com.mqbcoding.stats.telemetry.DemoTelemetryProvider;
+import com.mqbcoding.stats.telemetry.TelemetrySource;
+import com.mqbcoding.stats.ui.ModernArcGaugeView;
 
 import org.jetbrains.annotations.NotNull;
 import org.prowl.torque.remote.ITorqueService;
@@ -75,6 +82,10 @@ public class DashboardFragment extends CarFragment {
     private Speedometer mClockLeft, mClockCenter, mClockRight;
     private Speedometer mClockMaxLeft, mClockMaxCenter, mClockMaxRight;
     private RaySpeedometer mRayLeft, mRayCenter, mRayRight;
+    private ModernArcGaugeView mModernGaugeLeft, mModernGaugeCenter, mModernGaugeRight;
+    private CardView mCardGraphLeft, mCardGraphCenter, mCardGraphRight;
+    private boolean mModernGaugesActive = true;
+    private Typeface mNumeralTypeface, mLabelTypeface;
     private ImageView mSteeringWheelAngle;
     private String mElement1Query, mElement2Query, mElement3Query, mElement4Query;
     private String selectedTheme, selectedBackground;
@@ -124,6 +135,13 @@ public class DashboardFragment extends CarFragment {
     private GeocodeLocationService mGeocodingService;
 
     private Button mBtnNext, mBtnPrev;
+    private TextView mAlarmBanner, mSourceBadge;
+    private final DemoTelemetryProvider mDemoProvider = new DemoTelemetryProvider();
+    private final AlarmMonitor mAlarmMonitor = new AlarmMonitor();
+    private boolean mDemoModeActive = false;
+    private boolean mOilOverheatAlarmEnabled = true;
+    private boolean mBatteryLowAlarmEnabled = true;
+    private TelemetrySource mTelemetrySource = TelemetrySource.AUTO;
     private String mLabelClockL, mLabelClockC, mLabelClockR;
     private HashMap<String, FieldSchema> mSchema;
 
@@ -194,21 +212,27 @@ public class DashboardFragment extends CarFragment {
             if (v==mConstraintClockLeft){
                 fadeOutfadeIn(v, mConstraintGraphLeft);
                 mTextMaxLeft.setVisibility(View.INVISIBLE);
+                if (mIconClockL != null) mIconClockL.setVisibility(View.INVISIBLE);
             } else if (v==mConstraintClockCenter) {
                 fadeOutfadeIn(v, mConstraintGraphCenter);
                 mTextMaxCenter.setVisibility(View.INVISIBLE);
+                if (mIconClockC != null) mIconClockC.setVisibility(View.INVISIBLE);
             } else if (v==mConstraintClockRight) {
                 fadeOutfadeIn(v, mConstraintGraphRight);
                 mTextMaxRight.setVisibility(View.INVISIBLE);
+                if (mIconClockR != null) mIconClockR.setVisibility(View.INVISIBLE);
             } else if (v == mGraphLeft) {
                 fadeOutfadeIn(mConstraintGraphLeft, mConstraintClockLeft);
-                if (maxOn) mTextMaxLeft.setVisibility(View.VISIBLE);
+                if (!mModernGaugesActive && maxOn) mTextMaxLeft.setVisibility(View.VISIBLE);
+                if (!mModernGaugesActive && mIconClockL != null) mIconClockL.setVisibility(View.VISIBLE);
             } else if (v == mGraphCenter) {
                 fadeOutfadeIn(mConstraintGraphCenter, mConstraintClockCenter);
-                if (maxOn) mTextMaxCenter.setVisibility(View.VISIBLE);
+                if (!mModernGaugesActive && maxOn) mTextMaxCenter.setVisibility(View.VISIBLE);
+                if (!mModernGaugesActive && mIconClockC != null) mIconClockC.setVisibility(View.VISIBLE);
             } else if (v == mGraphRight) {
                 fadeOutfadeIn(mConstraintGraphRight, mConstraintClockRight);
-                if (maxOn) mTextMaxRight.setVisibility(View.VISIBLE);
+                if (!mModernGaugesActive && maxOn) mTextMaxRight.setVisibility(View.VISIBLE);
+                if (!mModernGaugesActive && mIconClockR != null) mIconClockR.setVisibility(View.VISIBLE);
             } else if (v == mBtnPrev) {
                 dashboardNum++;
                 if (dashboardNum==2 && !Dashboard2_On) dashboardNum++;
@@ -360,12 +384,29 @@ public class DashboardFragment extends CarFragment {
         mClockCenter = rootView.findViewById(R.id.dial_Center);
         mClockRight = rootView.findViewById(R.id.dial_Right);
 
+        mModernGaugeLeft = rootView.findViewById(R.id.modernGaugeLeft);
+        mModernGaugeCenter = rootView.findViewById(R.id.modernGaugeCenter);
+        mModernGaugeRight = rootView.findViewById(R.id.modernGaugeRight);
+
+        mCardGraphLeft = rootView.findViewById(R.id.left_layout);
+        mCardGraphCenter = rootView.findViewById(R.id.center_layout);
+        mCardGraphRight = rootView.findViewById(R.id.right_layout);
+
         //max & min dials
         mClockMaxLeft = rootView.findViewById(R.id.dial_MaxLeft);
         mClockMaxCenter = rootView.findViewById(R.id.dial_MaxCenter);
         mClockMaxRight = rootView.findViewById(R.id.dial_MaxRight);
 
+        clearSections(mClockLeft);
+        clearSections(mClockCenter);
+        clearSections(mClockRight);
+        clearSections(mClockMaxLeft);
+        clearSections(mClockMaxCenter);
+        clearSections(mClockMaxRight);
+
         mtextTitleMain = rootView.findViewById(R.id.textTitle);
+        mAlarmBanner = rootView.findViewById(R.id.alarmBanner);
+        mSourceBadge = rootView.findViewById(R.id.textSourceBadge);
         //reset value max
         MaxspeedLeft = null;
         MaxspeedCenter = null;
@@ -476,13 +517,18 @@ public class DashboardFragment extends CarFragment {
 
     private void setupTypeface(String selectedFont) {
         AssetManager assetsMgr = getContext().getAssets();
-        Typeface typeface = Typeface.createFromAsset(assetsMgr, "digital.ttf");
+        Typeface typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD);
+        boolean cyrillicSafe = true;
         switch (selectedFont) {
+            case "modern":
+                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD);
+                break;
             case "segments":
                 typeface = Typeface.createFromAsset(assetsMgr, "digital.ttf");
                 break;
             case "seat":
                 typeface = Typeface.createFromAsset(assetsMgr, "SEAT_MetaStyle_MonoDigit_Regular.ttf");
+                cyrillicSafe = false;
                 break;
             case "audi":
                 typeface = Typeface.createFromAsset(assetsMgr, "AudiTypeDisplayHigh.ttf");
@@ -498,6 +544,7 @@ public class DashboardFragment extends CarFragment {
                 break;
             case "vw3":
                 typeface = Typeface.createFromAsset(assetsMgr, "VW_Digit_Reg.otf");
+                cyrillicSafe = false;
                 break;
             case "skoda":
                 typeface = Typeface.createFromAsset(assetsMgr, "Skoda.ttf");
@@ -509,44 +556,57 @@ public class DashboardFragment extends CarFragment {
                 typeface = Typeface.createFromAsset(assetsMgr, "UnitedSans.otf");
                 break;
         }
+        mNumeralTypeface = typeface;
+        mLabelTypeface = ("modern".equals(selectedFont) || "segments".equals(selectedFont) || !cyrillicSafe)
+                ? Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                : typeface;
+
         //-------------------------------------------------------------
         //Give them all the right custom typeface
         //clocks
-        mClockLeft.setSpeedTextTypeface(typeface);
-        mClockCenter.setSpeedTextTypeface(typeface);
-        mClockRight.setSpeedTextTypeface(typeface);
-        mGraphValueLeft.setTypeface(typeface);
-        mGraphValueCenter.setTypeface(typeface);
-        mGraphValueRight.setTypeface(typeface);
+        mClockLeft.setSpeedTextTypeface(mNumeralTypeface);
+        mClockCenter.setSpeedTextTypeface(mNumeralTypeface);
+        mClockRight.setSpeedTextTypeface(mNumeralTypeface);
+        if (mModernGaugeLeft != null) mModernGaugeLeft.setCustomTypeface(mNumeralTypeface, mLabelTypeface);
+        if (mModernGaugeCenter != null) mModernGaugeCenter.setCustomTypeface(mNumeralTypeface, mLabelTypeface);
+        if (mModernGaugeRight != null) mModernGaugeRight.setCustomTypeface(mNumeralTypeface, mLabelTypeface);
+        mGraphValueLeft.setTypeface(mNumeralTypeface);
+        mGraphValueCenter.setTypeface(mNumeralTypeface);
+        mGraphValueRight.setTypeface(mNumeralTypeface);
+        mGraphValueLeft.setFontFeatureSettings("tnum");
+        mGraphValueCenter.setFontFeatureSettings("tnum");
+        mGraphValueRight.setFontFeatureSettings("tnum");
         //elements
-        mValueElement1.setTypeface(typeface);
-        mValueElement2.setTypeface(typeface);
-        mValueElement3.setTypeface(typeface);
-        mValueElement4.setTypeface(typeface);
-        mIconElement1.setTypeface(typeface);
-        mIconElement2.setTypeface(typeface);
-        mIconElement3.setTypeface(typeface);
-        mIconElement4.setTypeface(typeface);
-        mTitleElement.setTypeface(typeface);
-        mTitleElementRight.setTypeface(typeface);
-        mTitleElementLeft.setTypeface(typeface);
-        mTitleNAVDestinationAddress.setTypeface(typeface);
-        mTitleClockLeft.setTypeface(typeface);
-        mTitleClockCenter.setTypeface(typeface);
-        mTitleClockRight.setTypeface(typeface);
-        mTitleConsumptionLeft.setTypeface(typeface);
-        mTitleConsumptionCenter.setTypeface(typeface);
-        mTitleConsumptionRight.setTypeface(typeface);
-        mTitleElementNavDistance.setTypeface(typeface);
-        mTitleElementNavTime.setTypeface(typeface);
-        mtextTitleMain.setTypeface(typeface);
+        mValueElement1.setTypeface(mNumeralTypeface);
+        mValueElement2.setTypeface(mNumeralTypeface);
+        mValueElement3.setTypeface(mNumeralTypeface);
+        mValueElement4.setTypeface(mNumeralTypeface);
+        mIconElement1.setTypeface(mLabelTypeface);
+        mIconElement2.setTypeface(mLabelTypeface);
+        mIconElement3.setTypeface(mLabelTypeface);
+        mIconElement4.setTypeface(mLabelTypeface);
+        mTitleElement.setTypeface(mNumeralTypeface);
+        mTitleElement.setFontFeatureSettings("tnum");
+        mTitleElementRight.setTypeface(mLabelTypeface);
+        mTitleElementRight.setFontFeatureSettings("tnum");
+        mTitleElementLeft.setTypeface(mLabelTypeface);
+        mTitleNAVDestinationAddress.setTypeface(mLabelTypeface);
+        mTitleClockLeft.setTypeface(mLabelTypeface);
+        mTitleClockCenter.setTypeface(mLabelTypeface);
+        mTitleClockRight.setTypeface(mLabelTypeface);
+        mTitleConsumptionLeft.setTypeface(mLabelTypeface);
+        mTitleConsumptionCenter.setTypeface(mLabelTypeface);
+        mTitleConsumptionRight.setTypeface(mLabelTypeface);
+        mTitleElementNavDistance.setTypeface(mLabelTypeface);
+        mTitleElementNavTime.setTypeface(mLabelTypeface);
+        mtextTitleMain.setTypeface(mLabelTypeface, Typeface.BOLD);
 
         //max
-        mTextMaxLeft.setTypeface(typeface);
-        mTextMaxCenter.setTypeface(typeface);
-        mTextMaxRight.setTypeface(typeface);
+        mTextMaxLeft.setTypeface(mNumeralTypeface);
+        mTextMaxCenter.setTypeface(mNumeralTypeface);
+        mTextMaxRight.setTypeface(mNumeralTypeface);
 
-        Log.d(TAG, "font: " + typeface);
+        Log.d(TAG, "font: " + selectedFont);
         this.selectedFont = selectedFont;
     }
 
@@ -590,9 +650,13 @@ public class DashboardFragment extends CarFragment {
         mTextMaxRight.setText(String.format(Locale.US, FORMAT_DECIMALS, speedRight));
 
         String dashboardId = String.valueOf(dashboardNum);
+        String defaultPerfTitle = getString(R.string.app_car_service_name);
         String mtextTitlePerformance;
-        if (dashboardNum<4) {
-            mtextTitlePerformance = sharedPreferences.getString("performanceTitle" + dashboardId, "Performance monitor" + dashboardId);
+        if (dashboardNum < 4) {
+            mtextTitlePerformance = sharedPreferences.getString("performanceTitle" + dashboardId, defaultPerfTitle);
+            if (mtextTitlePerformance == null || mtextTitlePerformance.startsWith("Performance monitor")) {
+                mtextTitlePerformance = defaultPerfTitle;
+            }
         } else {
             mtextTitlePerformance = getResources().getString(R.string.pref_title_performance_4);
         }
@@ -604,8 +668,8 @@ public class DashboardFragment extends CarFragment {
             setupBackground(readedBackground);
         }
 
-        String readedFont = sharedPreferences.getString("selectedFont", "segments");
-        if (!readedBackground.equals(selectedFont)) {
+        String readedFont = sharedPreferences.getString("selectedFont", "modern");
+        if (!readedFont.equals(selectedFont)) {
             setupTypeface(readedFont);
         }
 
@@ -616,11 +680,15 @@ public class DashboardFragment extends CarFragment {
             turnRaysEnabled(raysOn);
         }
 
-        String readedTheme = sharedPreferences.getString("selectedTheme", "");
+        String readedTheme = sharedPreferences.getString("selectedTheme", "VW R Digital");
+        boolean isDaylight = "Daylight".equals(readedTheme);
         if (!readedTheme.equals(selectedTheme)) {
             selectedTheme = readedTheme;
             turnRaysEnabled(raysOn);
         }
+        mModernGaugesActive = sharedPreferences.getBoolean("modernGaugesActive", true);
+        applyModernGaugeVisibility();
+        applyDaylightStyling(isDaylight, readedBackground);
         boolean readedTicksOn = sharedPreferences.getBoolean("ticksActive", false); // if true, it will display the value of each of the ticks
         if(ticksOn == null || readedTicksOn != ticksOn) {
             ticksOn = readedTicksOn;
@@ -652,19 +720,19 @@ public class DashboardFragment extends CarFragment {
         //setup clocks, including the max/min clocks and highvis rays and icons:
         //usage: setupClocks(query value, what clock, what icon, which ray, which min clock, which max clock)
         //could probably be done MUCH more efficient but that's for the future ;)
-        String readedClockLQuery = sharedPreferences.getString("selectedClockLeft"+dashboardId, "exlap-batteryVoltage");
+        String readedClockLQuery = sharedPreferences.getString("selectedClockLeft"+dashboardId, "exlap-oilTemperature");
         if (!readedClockLQuery.equals(mClockLQuery)) {
             mClockLQuery = readedClockLQuery;
             setupClocks(mClockLQuery, mClockLeft, mIconClockL, mRayLeft, mClockMaxLeft);
             turnTickEnabled(ticksOn); // Due to bug in SpeedView, we need to re-enable ticks
         }
-        String readedClockCQuery = sharedPreferences.getString("selectedClockCenter"+dashboardId, "exlap-oilTemperature");
+        String readedClockCQuery = sharedPreferences.getString("selectedClockCenter"+dashboardId, "exlap-relChargingAirPressure");
         if (!readedClockCQuery.equals(mClockCQuery)) {
             mClockCQuery = readedClockCQuery;
             setupClocks(mClockCQuery, mClockCenter, mIconClockC, mRayCenter, mClockMaxCenter);
             turnTickEnabled(ticksOn); // Due to bug in SpeedView, we need to re-enable ticks
         }
-        String readedClockRQuery = sharedPreferences.getString("selectedClockRight"+dashboardId, "exlap-engineSpeed");
+        String readedClockRQuery = sharedPreferences.getString("selectedClockRight"+dashboardId, "exlap-gearboxOilTemperature");
         if (!readedClockRQuery.equals(mClockRQuery)) {
             mClockRQuery = readedClockRQuery;
             setupClocks(mClockRQuery, mClockRight, mIconClockR, mRayRight,mClockMaxRight);
@@ -680,10 +748,18 @@ public class DashboardFragment extends CarFragment {
         Log.d(TAG, "clock c selected:" + mClockCQuery);
         Log.d(TAG, "clock r selected:" + mClockRQuery);
 
-        //determine what data the user wants to have on the 4 data views
         mLabelClockL = getLabelClock(mClockLQuery);
         mLabelClockC = getLabelClock(mClockCQuery);
         mLabelClockR = getLabelClock(mClockRQuery);
+        if (mTitleClockLeft != null) {
+            mTitleClockLeft.setVisibility(mModernGaugesActive || mLabelClockL == null || mLabelClockL.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+        if (mTitleClockCenter != null) {
+            mTitleClockCenter.setVisibility(mModernGaugesActive || mLabelClockC == null || mLabelClockC.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+        if (mTitleClockRight != null) {
+            mTitleClockRight.setVisibility(mModernGaugesActive || mLabelClockR == null || mLabelClockR.isEmpty() ? View.GONE : View.VISIBLE);
+        }
 
         boolean readedPressureUnits = sharedPreferences.getBoolean("selectPressureUnit", true);  //true = bar, false = psi
         if (readedPressureUnits != selectedPressureUnits) {
@@ -714,6 +790,33 @@ public class DashboardFragment extends CarFragment {
             turnMinMaxTextViewsEnabled(maxOn);
         }
 
+        mTelemetrySource = TelemetrySource.fromPref(sharedPreferences.getString("telemetrySource", "auto"));
+        mDemoModeActive = sharedPreferences.getBoolean("demoModeActive", false)
+                || mTelemetrySource == TelemetrySource.DEMO;
+        mDemoProvider.setPreset(DemoTelemetryProvider.DrivingPreset.fromPref(
+                sharedPreferences.getString("demoPreset", "sport")));
+        mDemoProvider.setOverheatSimulation(sharedPreferences.getBoolean("demoOverheatActive", false));
+        mOilOverheatAlarmEnabled = sharedPreferences.getBoolean("oilOverheatAlarmActive", true);
+        mBatteryLowAlarmEnabled = sharedPreferences.getBoolean("batteryLowAlarmActive", true);
+        try {
+            mAlarmMonitor.setOilOverheatThresholdC(Float.parseFloat(
+                    sharedPreferences.getString("oilOverheatThreshold", "120")));
+        } catch (NumberFormatException ignored) { }
+        try {
+            mAlarmMonitor.setBatteryLowThresholdV(Float.parseFloat(
+                    sharedPreferences.getString("batteryLowThreshold", "11.8")));
+        } catch (NumberFormatException ignored) { }
+
+        if (mSourceBadge != null) {
+            if (mDemoModeActive) {
+                mSourceBadge.setText(R.string.source_badge_demo);
+            } else if (mTelemetrySource == TelemetrySource.TORQUE) {
+                mSourceBadge.setText(R.string.source_badge_torque);
+            } else {
+                mSourceBadge.setText(R.string.source_badge_exlap);
+            }
+        }
+
         boolean readedMaxMarksOn = sharedPreferences.getBoolean("maxMarksActive", false); //true = show max values as a mark on the clock, false = hide them
         if (maxMarksOn == null || readedMaxMarksOn != maxMarksOn) {
             maxMarksOn = readedMaxMarksOn;
@@ -721,13 +824,152 @@ public class DashboardFragment extends CarFragment {
         }
     }
 
+    private void applyModernGaugeVisibility() {
+        int modernVis = mModernGaugesActive ? View.VISIBLE : View.GONE;
+        int legacyVis = mModernGaugesActive ? View.INVISIBLE : View.VISIBLE;
+        for (ModernArcGaugeView mg : new ModernArcGaugeView[]{mModernGaugeLeft, mModernGaugeCenter, mModernGaugeRight}) {
+            if (mg != null) mg.setVisibility(modernVis);
+        }
+        for (Speedometer s : new Speedometer[]{mClockLeft, mClockCenter, mClockRight}) {
+            if (s != null) s.setVisibility(legacyVis);
+        }
+        for (TextView ic : new TextView[]{mIconClockL, mIconClockC, mIconClockR}) {
+            if (ic != null) ic.setVisibility(legacyVis);
+        }
+        if (mModernGaugesActive) {
+            for (RaySpeedometer ray : new RaySpeedometer[]{mRayLeft, mRayCenter, mRayRight}) {
+                if (ray != null) ray.setVisibility(View.INVISIBLE);
+            }
+            for (Speedometer max : new Speedometer[]{mClockMaxLeft, mClockMaxCenter, mClockMaxRight}) {
+                if (max != null) max.setVisibility(View.INVISIBLE);
+            }
+            for (TextView tmax : new TextView[]{mTextMaxLeft, mTextMaxCenter, mTextMaxRight, mTitleClockLeft, mTitleClockCenter, mTitleClockRight}) {
+                if (tmax != null) tmax.setVisibility(View.GONE);
+            }
+        }
+    }
+
     private void setupBackground(String newBackground) {
-        int resId = getResources().getIdentifier(newBackground, "drawable", getContext().getPackageName());
-        if (resId != 0) {
-            Drawable wallpaperImage = ContextCompat.getDrawable(getContext(), resId);
-            rootView.setBackground(wallpaperImage);
+        if ("Daylight".equals(selectedTheme)) {
+            rootView.setBackgroundResource(R.drawable.bg_cockpit_daylight);
+            selectedBackground = newBackground;
+            return;
+        }
+        if ("Black".equals(newBackground) || "background_incar_black".equals(newBackground)) {
+            int bgRes = R.drawable.bg_cockpit_vwr;
+            if (selectedTheme != null) {
+                String t = selectedTheme.toLowerCase(Locale.US);
+                if (t.contains("audi")) {
+                    bgRes = R.drawable.bg_cockpit_audi;
+                } else if (t.contains("skoda")) {
+                    bgRes = R.drawable.bg_cockpit_skoda;
+                } else if (t.contains("gti") || t.contains("cupra") || t.contains("clubsport")) {
+                    bgRes = R.drawable.bg_cockpit_gti;
+                } else if (t.contains("minimalistic") || t.contains("dark")) {
+                    bgRes = R.drawable.bg_cockpit_dark;
+                }
+            }
+            rootView.setBackgroundResource(bgRes);
+        } else {
+            int resId = getResources().getIdentifier(newBackground, "drawable", getContext().getPackageName());
+            if (resId != 0) {
+                Drawable wallpaperImage = ContextCompat.getDrawable(getContext(), resId);
+                rootView.setBackground(wallpaperImage);
+            }
         }
         selectedBackground = newBackground;
+    }
+
+    private void clearSections(Speedometer speedometer) {
+        if (speedometer == null) return;
+        speedometer.setSpeedometerWidth(0f);
+        for (Section sec : speedometer.getSections()) {
+            sec.setColor(Color.TRANSPARENT);
+        }
+    }
+
+    private void applyDaylightStyling(boolean isDaylight, String bgName) {
+        if (rootView == null) return;
+        if (isDaylight) {
+            rootView.setBackgroundResource(R.drawable.bg_cockpit_daylight);
+        } else {
+            setupBackground(bgName);
+        }
+        int fg = isDaylight ? Color.parseColor("#0F172A") : Color.WHITE;
+        int graphCardBg = isDaylight ? Color.WHITE : Color.parseColor("#0E1624");
+        int graphValueFg = isDaylight ? Color.parseColor("#0F172A") : Color.WHITE;
+        int graphLineColor = isDaylight ? Color.parseColor("#1D6FE8") : Color.parseColor("#60C5FF");
+        int graphGridColor = isDaylight ? Color.parseColor("#220F172A") : Color.parseColor("#22FFFFFF");
+        int graphLabelColor = isDaylight ? Color.parseColor("#475569") : Color.parseColor("#8094B3");
+        for (ConstraintLayout cg : new ConstraintLayout[]{mConstraintGraphLeft, mConstraintGraphCenter, mConstraintGraphRight}) {
+            if (cg != null && mModernGaugesActive) {
+                cg.setBackground(null);
+            }
+        }
+        for (TextView tv : new TextView[]{
+                mtextTitleMain, mTitleElement, mTitleElementLeft, mTitleElementRight,
+                mTitleNAVDestinationAddress, mTitleElementNavDistance, mTitleElementNavTime,
+                mTitleClockLeft, mTitleClockCenter, mTitleClockRight,
+                mValueElement1, mValueElement2, mValueElement3, mValueElement4,
+                mTextMaxLeft, mTextMaxCenter, mTextMaxRight
+        }) {
+            if (tv != null) {
+                tv.setTextColor(fg);
+            }
+        }
+        for (TextView gv : new TextView[]{mGraphValueLeft, mGraphValueCenter, mGraphValueRight}) {
+            if (gv != null) {
+                gv.setTextColor(graphValueFg);
+            }
+        }
+        for (CardView cv : new CardView[]{mCardGraphLeft, mCardGraphCenter, mCardGraphRight}) {
+            if (cv != null) {
+                cv.setCardBackgroundColor(graphCardBg);
+            }
+        }
+        for (GraphView g : new GraphView[]{mGraphLeft, mGraphCenter, mGraphRight}) {
+            if (g != null) {
+                g.setTitleColor(graphLabelColor);
+                g.getGridLabelRenderer().setGridColor(graphGridColor);
+                g.getGridLabelRenderer().setVerticalLabelsColor(graphLabelColor);
+            }
+        }
+        if (mSpeedSeriesLeft != null) mSpeedSeriesLeft.setColor(graphLineColor);
+        if (mSpeedSeriesCenter != null) mSpeedSeriesCenter.setColor(graphLineColor);
+        if (mSpeedSeriesRight != null) mSpeedSeriesRight.setColor(graphLineColor);
+        for (ModernArcGaugeView mg : new ModernArcGaugeView[]{mModernGaugeLeft, mModernGaugeCenter, mModernGaugeRight}) {
+            if (mg != null) {
+                mg.setThemeName(selectedTheme);
+            }
+        }
+        for (Button navBtn : new Button[]{mBtnNext, mBtnPrev}) {
+            if (navBtn != null && navBtn.getBackground() != null) {
+                navBtn.getBackground().setColorFilter(fg, PorterDuff.Mode.SRC_ATOP);
+            }
+        }
+        for (TextView ti : new TextView[]{mTitleIcon1, mTitleIcon2, mTitleIcon3, mTitleIcon4}) {
+            if (ti != null && ti.getBackground() != null) {
+                ti.getBackground().setColorFilter(fg, PorterDuff.Mode.SRC_ATOP);
+            }
+        }
+        if (mSourceBadge != null) {
+            mSourceBadge.setTextColor(isDaylight ? Color.parseColor("#1D4ED8") : Color.parseColor("#93C5FD"));
+        }
+        for (Speedometer s : new Speedometer[]{mClockLeft, mClockCenter, mClockRight}) {
+            if (s != null) {
+                s.setSpeedTextColor(Color.WHITE);
+                s.setUnitTextColor(Color.parseColor("#E2E8F0"));
+            }
+        }
+        for (TextView ic : new TextView[]{mIconClockL, mIconClockC, mIconClockR}) {
+            if (ic != null) {
+                ic.setTextColor(Color.parseColor("#E2E8F0"));
+                Drawable d = ic.getBackground();
+                if (d != null) {
+                    d.setColorFilter(Color.parseColor("#E2E8F0"), PorterDuff.Mode.SRC_ATOP);
+                }
+            }
+        }
     }
 
     private SharedPreferences.OnSharedPreferenceChangeListener preferenceChangeListener = new SharedPreferences.OnSharedPreferenceChangeListener() {
@@ -765,32 +1007,30 @@ public class DashboardFragment extends CarFragment {
     }
 
     private void turnTickEnabled(boolean enabled) {
+        if (mModernGaugesActive) return;
         int tickNum = 9;
+        int tickColor = enabled ? Color.WHITE : Color.TRANSPARENT;
         mClockLeft.setTickNumber(enabled ? tickNum : 0);
-        mClockLeft.setTextColor(Color.WHITE);
+        mClockLeft.setTextColor(tickColor);
         mClockCenter.setTickNumber(enabled ? tickNum : 0);
-        mClockCenter.setTextColor(Color.WHITE);
+        mClockCenter.setTextColor(tickColor);
         mClockRight.setTickNumber(enabled ? tickNum : 0);
-        mClockRight.setTextColor(Color.WHITE);
+        mClockRight.setTextColor(tickColor);
     }
 
     private void setupIndicators() {
-        int clockSize = mClockLeft.getHeight();
-        if (clockSize == 0) {
-            clockSize = 250;
-        }
-        //this is to enable an image as indicator.
+        if (mModernGaugesActive) return;
         TypedArray typedArray = getContext().getTheme().obtainStyledAttributes(new int[]{R.attr.themedNeedle});
         int resourceId = typedArray.getResourceId(0, 0);
         typedArray.recycle();
 
-        ImageIndicator imageIndicator = new ImageIndicator(getContext(), resourceId, clockSize, clockSize);
+        Drawable needleDrawable = resourceId != 0 ? ContextCompat.getDrawable(getContext(), resourceId) : null;
+        ImageIndicator imageIndicator = needleDrawable != null ? new ImageIndicator(getContext(), needleDrawable) : null;
 
-
-        int color = mClockLeft.getIndicatorColor();
+        int color = mClockLeft.getIndicator().getColor();
         Log.i(TAG, "IndicatorColor: " + color);
 
-        if (color == 1996533487) {       // if indicator color in the style is @color:aqua, make it an imageindicator
+        if (color == 1996533487 && imageIndicator != null) {       // if indicator color in the style is @color:aqua, make it an imageindicator
             mClockLeft.setIndicator(imageIndicator);
             mClockCenter.setIndicator(imageIndicator);
             mClockRight.setIndicator(imageIndicator);
@@ -800,20 +1040,10 @@ public class DashboardFragment extends CarFragment {
             mRayLeft.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
             mRayRight.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
             mRayCenter.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
-        } else {
-            //mClockLeft.setIndicator(Indicator.Indicators.HalfLineIndicator);
-            //mClockCenter.setIndicator(Indicator.Indicators.HalfLineIndicator);
-            //mClockRight.setIndicator(Indicator.Indicators.HalfLineIndicator);
-
-            // do something to get the other type of indicator
-
         }
 
         // if rays on, turn off everything else.
-        // it doesn't look too efficient at the moment, but that's to prevent the theme from adding an indicator to the rays.
         if (raysOn) {
-            // todo: move this to setupClock
-
             mClockLeft.setIndicator(Indicator.Indicators.NoIndicator);
             mClockCenter.setIndicator(Indicator.Indicators.NoIndicator);
             mClockRight.setIndicator(Indicator.Indicators.NoIndicator);
@@ -822,19 +1052,13 @@ public class DashboardFragment extends CarFragment {
             mRayRight.setIndicator(Indicator.Indicators.NoIndicator);
             mRayCenter.setIndicator(Indicator.Indicators.NoIndicator);
 
-            //make indicatorlight color transparent if you don't need it:
             mClockLeft.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
             mClockCenter.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
             mClockRight.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
-//
             mRayLeft.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
             mRayRight.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
             mRayCenter.setIndicatorLightColor(Color.parseColor("#00FFFFFF"));
-
-
-        } else if (color == -14575885) {
-            //if theme has transparent indicator color, give clocks a custom image indicator
-            //todo: do this on other fragments as well
+        } else if (color == -14575885 && imageIndicator != null) {
             mClockLeft.setIndicator(imageIndicator);
             mClockCenter.setIndicator(imageIndicator);
             mClockRight.setIndicator(imageIndicator);
@@ -1017,8 +1241,9 @@ public class DashboardFragment extends CarFragment {
         //    if (tmp != null)
         //        sb.append("("+tmp+")");
             tmp = result.getUrl();  //URL -> Altitude
-            if (tmp != null)
-            sb.append("("+tmp+")");
+            if (tmp != null) {
+                sb.append("(").append(tmp).append(")");
+            }
 
             googleGeocodeLocationStr = sb.toString();
         }
@@ -1124,6 +1349,12 @@ public class DashboardFragment extends CarFragment {
         mClockLeft = null;
         mClockCenter = null;
         mClockRight = null;
+        mModernGaugeLeft = null;
+        mModernGaugeCenter = null;
+        mModernGaugeRight = null;
+        mCardGraphLeft = null;
+        mCardGraphCenter = null;
+        mCardGraphRight = null;
         mSteeringWheelAngle = null;
         mValueElement1 = null;
         mValueElement2 = null;
@@ -1312,6 +1543,10 @@ public class DashboardFragment extends CarFragment {
             Log.d(TAG,"Staging not done yet");
             return;
         }
+        if (mDemoModeActive) {
+            mLastMeasurements.putAll(mDemoProvider.advance(0.25));
+        }
+        updateAlarmBanner();
         // Update Title - always!!!
         updateTitle();
 
@@ -1348,19 +1583,21 @@ public class DashboardFragment extends CarFragment {
             //ambientColor = "#FF0000"; // for testing purposes
             if (ambientColor != null && !ambientColor.equals("")) {
                 int parsedColor = Color.parseColor(ambientColor);
-
-                if ((parsedColor != mClockLeft.getIndicatorColor()) || ((parsedColor != mRayLeft.getLowSpeedColor()))){
+                int currentRayColor = mRayLeft.getSections().isEmpty() ? 0 : mRayLeft.getSections().get(0).getColor();
+                if ((parsedColor != mClockLeft.getIndicator().getColor()) || (parsedColor != currentRayColor)) {
                     if (raysOn) {
-                        mRayLeft.setLowSpeedColor(parsedColor);
-                        mRayCenter.setLowSpeedColor(parsedColor);
-                        mRayRight.setLowSpeedColor(parsedColor);
-                        mRayLeft.setMediumSpeedColor(parsedColor);
-                        mRayCenter.setMediumSpeedColor(parsedColor);
-                        mRayRight.setMediumSpeedColor(parsedColor);
+                        for (RaySpeedometer ray : new RaySpeedometer[]{mRayLeft, mRayCenter, mRayRight}) {
+                            if (!ray.getSections().isEmpty()) {
+                                ray.getSections().get(0).setColor(parsedColor);
+                            }
+                            if (ray.getSections().size() > 1) {
+                                ray.getSections().get(1).setColor(parsedColor);
+                            }
+                        }
                     } else {
-                        mClockLeft.setIndicatorColor(parsedColor);
-                        mClockCenter.setIndicatorColor(parsedColor);
-                        mClockRight.setIndicatorColor(parsedColor);
+                        mClockLeft.getIndicator().setColor(parsedColor);
+                        mClockCenter.getIndicator().setColor(parsedColor);
+                        mClockRight.getIndicator().setColor(parsedColor);
                         mClockLeft.setIndicatorLightColor(parsedColor);
                         mClockCenter.setIndicatorLightColor(parsedColor);
                         mClockRight.setIndicatorLightColor(parsedColor);
@@ -1705,9 +1942,21 @@ public class DashboardFragment extends CarFragment {
 
         graph.addSeries(serie);
 
-        graph.setTitle(clock.getUnit());
+        String rawUnit = clock.getUnit() != null ? clock.getUnit() : "";
+        String localizedTitle = rawUnit;
+        if ("bar".equalsIgnoreCase(rawUnit)) {
+            localizedTitle = getString(R.string.unit_bar_localized);
+        } else if ("°".equals(rawUnit)) {
+            localizedTitle = temperatureUnit != null ? temperatureUnit : getString(R.string.unit_c);
+        }
+        graph.setTitle(localizedTitle);
 
-        constraint.setBackgroundResource(blankBackgroundResource); // put blank background
+        if (!mModernGaugesActive) {
+            constraint.setBackgroundResource(blankBackgroundResource); // put blank background
+        } else {
+            constraint.setBackground(null);
+        }
+        boolean isDaylight = "Daylight".equals(selectedTheme);
         serie.setAnimated(true);
         graph.setElevation(55);
         Viewport graphViewport = graph.getViewport();
@@ -1716,23 +1965,24 @@ public class DashboardFragment extends CarFragment {
         graphViewport.setXAxisBoundsManual(true);
         graphViewport.setYAxisBoundsManual(true);
         graphViewport.setMinX(0);
-        // set default max and min, these will be set dynamically later
-        graphViewport.setMaxX(120);
+        // Compact scrolling window so early samples are immediately visible across the center dial
+        graphViewport.setMaxX(18);
 
         graphViewport.setScrollable(false);
         gridLabelRenderer.setVerticalLabelsVisible(true);
         gridLabelRenderer.setHighlightZeroLines(false);
-        gridLabelRenderer.setGridColor(Color.parseColor("#22FFFFFF"));
-        gridLabelRenderer.setVerticalLabelsColor(Color.parseColor("#22FFFFFF"));
+        gridLabelRenderer.setGridColor(isDaylight ? Color.parseColor("#240F172A") : Color.parseColor("#22FFFFFF"));
+        gridLabelRenderer.setVerticalLabelsColor(isDaylight ? Color.parseColor("#475569") : Color.parseColor("#8094B3"));
+        graph.setTitleColor(isDaylight ? Color.parseColor("#334155") : Color.parseColor("#B6C8E4"));
 
         gridLabelRenderer.setHorizontalLabelsVisible(false);
         gridLabelRenderer.setGridStyle(GridLabelRenderer.GridStyle.HORIZONTAL);
 
         graphViewport.setBackgroundColor(Color.argb(0, 255, 0, 0));
         serie.setDrawDataPoints(false);
-        serie.setThickness(3);
+        serie.setThickness(7);
 
-        serie.setColor(Color.argb(80, 255, 255, 255));
+        serie.setColor(isDaylight ? Color.parseColor("#1D6FE8") : Color.parseColor("#60C5FF"));
     }
 
     private void setupClocks(String queryClock, Speedometer clock, TextView icon, RaySpeedometer ray,  Speedometer max) {
@@ -1824,9 +2074,9 @@ public class DashboardFragment extends CarFragment {
                 break;
             case "exlap-engineSpeed":
             case "torque-rpm_0x0c":
-                setupClock(icon, "ic_none", getString(R.string.unit_rpm), clock, true, getString(R.string.unit_rpm1000), 0, 9, "float", "integer");
-                clock.setTicks();
-                clock.setTickTextFormat(0);
+                setupClock(icon, "ic_none", "", clock, true, getString(R.string.unit_rpm1000), 0, 9, "float", "integer");
+                clock.setTickNumber(ticksOn != null && ticksOn ? 10 : 0);
+                clock.setOnPrintTickLabel((index, tick) -> String.format(Locale.US, "%.0f", tick));
                 break;
             case "torque-voltage_0xff1238":
             case "exlap-batteryVoltage":
@@ -2192,7 +2442,7 @@ public class DashboardFragment extends CarFragment {
                     case "exlap-tyrePressures.pressureFrontLeft":
                         clock.setUnit(pressureUnit);
                         clockValue = (clockValue / 10) * pressureFactor;
-                        clock.setTickTextFormat(Gauge.FLOAT_FORMAT);
+                        clock.setOnPrintTickLabel((index, tick) -> String.format(Locale.US, "%.1f", tick));
                         break;
 
 
@@ -2274,8 +2524,13 @@ public class DashboardFragment extends CarFragment {
                     graphRightLastXValue += 0.5d;
                 }
 
-                graph.getViewport().setMaxY(clock.getMaxSpeed());
-                graph.getViewport().setMinY(clock.getMinSpeed());
+                if (queryLong.contains("ChargingAirPressure") || queryLong.contains("turboboost")) {
+                    graph.getViewport().setMinY(0d);
+                    graph.getViewport().setMaxY(selectedPressureUnits ? 2.5d : 36d);
+                } else {
+                    graph.getViewport().setMaxY(clock.getMaxSpeed());
+                    graph.getViewport().setMinY(clock.getMinSpeed());
+                }
 
             }
 
@@ -2291,6 +2546,10 @@ public class DashboardFragment extends CarFragment {
             String tempString = (String.format(Locale.US, FORMAT_DECIMALS, clockValue));
             graphValue.setText(tempString);
 
+            if (clockValue > MaxSpeed[dashboardNum]) {
+                MaxSpeed[dashboardNum] = clockValue;
+            }
+            updateModernGauge(queryLong, clock, clockValue, MaxSpeed);
 
             // don't update when there's nothing to update
             // check if old value and new value (rounded to 1 decimal placed) are equal
@@ -2314,21 +2573,95 @@ public class DashboardFragment extends CarFragment {
                 }
             }
             // Max Value update
-            if (maxOn && clockValue > MaxSpeed[dashboardNum]) {
+            if (maxOn && clockValue >= MaxSpeed[dashboardNum]) {
                 textmax.setText(String.format(Locale.US, FORMAT_DECIMALS, clockValue));
-            // Save max Value
-            MaxSpeed[dashboardNum] = clockValue;
             }
         }
-
-     /*           // update the min clocks and text
-                if (clockValueToGraph < minValue) {
-                    clockmin.setSpeedAt(clockValueToGraph);
-                    textmin.setText(String.format(Locale.US, getContext().getText(R.string.format_decimals).toString(), clockValueToGraph));
-                }
-      */
     }
 
+    private void updateModernGauge(String queryLong, Speedometer clock, float clockValue, float[] maxArr) {
+        if (!mModernGaugesActive || getContext() == null) return;
+        ModernArcGaugeView target = null;
+        if (clock == mClockLeft) target = mModernGaugeLeft;
+        else if (clock == mClockCenter) target = mModernGaugeCenter;
+        else if (clock == mClockRight) target = mModernGaugeRight;
+        if (target == null) return;
+
+        float minVal = clock.getMinSpeed();
+        float maxVal = clock.getMaxSpeed();
+        int decimals = 0;
+        boolean useCelsius = Boolean.TRUE.equals(celsiusTempUnit) || temperatureUnit == null || temperatureUnit.contains("C");
+        boolean useBar = selectedPressureUnits;
+        if (queryLong.contains("ChargingAirPressure") || queryLong.contains("turboboost")) {
+            minVal = 0f;
+            maxVal = useBar ? 2.5f : 36f;
+            decimals = 2;
+        } else if (queryLong.contains("batteryVoltage") || queryLong.contains("voltage")) {
+            minVal = 10f;
+            maxVal = 16f;
+            decimals = 1;
+        } else if (queryLong.contains("engineSpeed") || queryLong.contains("rpm")) {
+            minVal = 0f;
+            maxVal = 8f;
+            decimals = 1;
+        } else if (queryLong.contains("oilTemperature") || queryLong.contains("coolantTemperature")
+                || queryLong.contains("gearboxOilTemperature") || queryLong.contains("transmissiontemp")) {
+            minVal = 0f;
+            maxVal = useCelsius ? 150f : 300f;
+            decimals = 0;
+        } else if (queryLong.contains("Acceleration")) {
+            decimals = 2;
+        }
+
+        String rawUnit = clock.getUnit() != null ? clock.getUnit() : "";
+        String unit;
+        if ("°".equals(rawUnit)) {
+            unit = temperatureUnit != null ? temperatureUnit : getString(R.string.unit_c);
+        } else if ("bar".equalsIgnoreCase(rawUnit)) {
+            unit = getString(R.string.unit_bar_localized);
+        } else if ("V".equalsIgnoreCase(rawUnit)) {
+            unit = getString(R.string.unit_volt);
+        } else {
+            unit = rawUnit;
+        }
+
+        String label = getShortLabelClock(queryLong);
+        float peakRaw = maxArr[dashboardNum];
+        String peakFormatted = "";
+        if (peakRaw > minVal) {
+            String peakValStr = ModernArcGaugeView.formatGaugeValue(peakRaw, decimals);
+            String peakWithUnit = unit.isEmpty() ? peakValStr : (peakValStr + " " + unit);
+            peakFormatted = getString(R.string.gauge_peak_format, peakWithUnit);
+        }
+
+        AlarmMonitor.AlarmState alarmState = mAlarmMonitor.evaluate(mLastMeasurements);
+        boolean isAlert = (mOilOverheatAlarmEnabled && alarmState.getOilOverheat() && queryLong.contains("oilTemp"))
+                || (mBatteryLowAlarmEnabled && alarmState.getBatteryLow() && queryLong.toLowerCase(Locale.US).contains("voltage"));
+
+        target.setThemeName(selectedTheme);
+        target.setRange(minVal, maxVal, decimals);
+        target.setReading(clockValue, unit, label, peakFormatted, peakRaw > minVal ? peakRaw : null, isAlert);
+    }
+
+    private String getShortLabelClock(String queryClock) {
+        if (queryClock == null) return "";
+        if (queryClock.contains("oilTemperature") || queryClock.contains("oiltemperature")) {
+            return getString(R.string.label_oil_short);
+        } else if (queryClock.contains("ChargingAirPressure") || queryClock.contains("turboboost")) {
+            return getString(R.string.label_boost_short);
+        } else if (queryClock.contains("gearboxOilTemperature") || queryClock.contains("transmissiontemp")) {
+            return getString(R.string.label_dsg_short);
+        } else if (queryClock.contains("coolantTemperature") || queryClock.contains("coolanttemp")) {
+            return getString(R.string.label_coolant_short);
+        } else if (queryClock.contains("batteryVoltage") || queryClock.contains("voltage")) {
+            return getString(R.string.label_battery_short);
+        } else if (queryClock.contains("engineSpeed") || queryClock.contains("rpm")) {
+            return getString(R.string.label_rpm_short);
+        } else if (queryClock.contains("Torque")) {
+            return getString(R.string.label_torque_short);
+        }
+        return getLabelClock(queryClock);
+    }
 
     private String getTime() {
         String clockFormat = "hh:mm a";
@@ -2366,6 +2699,23 @@ public class DashboardFragment extends CarFragment {
         return mistWrong;
     }
 
+    private void updateAlarmBanner() {
+        if (mAlarmBanner == null || getContext() == null) return;
+        AlarmMonitor.AlarmState state = mAlarmMonitor.evaluate(mLastMeasurements);
+        if (mOilOverheatAlarmEnabled && state.getOilOverheat() && state.getOilTempC() != null) {
+            int oilC = Math.round(state.getOilTempC());
+            int thresh = Math.round(mAlarmMonitor.getOilOverheatThresholdC());
+            mAlarmBanner.setText(getString(R.string.alarm_oil_overheat_banner, oilC, thresh));
+            mAlarmBanner.setVisibility(View.VISIBLE);
+        } else if (mBatteryLowAlarmEnabled && state.getBatteryLow() && state.getBatteryVoltageV() != null) {
+            mAlarmBanner.setText(getString(R.string.alarm_battery_low_banner,
+                    state.getBatteryVoltageV(), mAlarmMonitor.getBatteryLowThresholdV()));
+            mAlarmBanner.setVisibility(View.VISIBLE);
+        } else {
+            mAlarmBanner.setVisibility(View.GONE);
+        }
+    }
+
     private void updateTitle() {
 
         String currentTitleValue = mTitleElement.getText().toString();
@@ -2382,14 +2732,17 @@ public class DashboardFragment extends CarFragment {
         //mProximity = true;
         if (mProximity != null && mProximity && proximityOn) {
             ObjectAnimator animation;
-            if (dashboardNum<4) animation = ObjectAnimator.ofFloat(mDashboard_gaudes, "y", 90);
-                else animation = ObjectAnimator.ofFloat(mDashboard_consumption, "y", 90);
+            if (dashboardNum<4) animation = ObjectAnimator.ofFloat(mDashboard_gaudes, "y", 0f);
+                else animation = ObjectAnimator.ofFloat(mDashboard_consumption, "y", 0f);
 
             animation.setDuration(200);
             animation.start();
             mTitleClockLeft.setText(mLabelClockL);
             mTitleClockCenter.setText(mLabelClockC);
             mTitleClockRight.setText(mLabelClockR);
+        mTitleClockLeft.setVisibility(mModernGaugesActive || mLabelClockL == null || mLabelClockL.isEmpty() ? View.GONE : View.VISIBLE);
+            mTitleClockCenter.setVisibility(mModernGaugesActive || mLabelClockC == null || mLabelClockC.isEmpty() ? View.GONE : View.VISIBLE);
+            mTitleClockRight.setVisibility(mModernGaugesActive || mLabelClockR == null || mLabelClockR.isEmpty() ? View.GONE : View.VISIBLE);
             mBtnNext.setVisibility(View.VISIBLE);
             mBtnPrev.setVisibility(View.VISIBLE);
             mtextTitleMain.setVisibility(View.VISIBLE);
@@ -2401,13 +2754,16 @@ public class DashboardFragment extends CarFragment {
 
         } else if (!proximityOn) {
             ObjectAnimator animation;
-            if (dashboardNum<4) animation = ObjectAnimator.ofFloat(mDashboard_gaudes, "y", 90);
-                else animation = ObjectAnimator.ofFloat(mDashboard_consumption, "y", 90);
+            if (dashboardNum<4) animation = ObjectAnimator.ofFloat(mDashboard_gaudes, "y", 0f);
+                else animation = ObjectAnimator.ofFloat(mDashboard_consumption, "y", 0f);
             animation.setDuration(200);
             animation.start();
             mTitleClockLeft.setText("");
             mTitleClockCenter.setText("");
             mTitleClockRight.setText("");
+            mTitleClockLeft.setVisibility(View.GONE);
+            mTitleClockCenter.setVisibility(View.GONE);
+            mTitleClockRight.setVisibility(View.GONE);
             mBtnNext.setVisibility(View.VISIBLE);
             mBtnPrev.setVisibility(View.VISIBLE);
             mtextTitleMain.setVisibility(View.VISIBLE);
@@ -2420,6 +2776,9 @@ public class DashboardFragment extends CarFragment {
             mTitleClockLeft.setText("");
             mTitleClockCenter.setText("");
             mTitleClockRight.setText("");
+            mTitleClockLeft.setVisibility(View.GONE);
+            mTitleClockCenter.setVisibility(View.GONE);
+            mTitleClockRight.setVisibility(View.GONE);
             mBtnNext.setVisibility(View.INVISIBLE);
             mBtnPrev.setVisibility(View.INVISIBLE);
             mtextTitleMain.setVisibility(View.INVISIBLE);
@@ -2428,8 +2787,8 @@ public class DashboardFragment extends CarFragment {
             mTitleConsumptionLeft.setVisibility(View.INVISIBLE);
             mTitleConsumptionCenter.setVisibility(View.INVISIBLE);
             ObjectAnimator animation;
-            if (dashboardNum<4) animation = ObjectAnimator.ofFloat(mDashboard_gaudes, "y", 45);
-                else animation = ObjectAnimator.ofFloat(mDashboard_consumption, "y", 45);
+            if (dashboardNum<4) animation = ObjectAnimator.ofFloat(mDashboard_gaudes, "y", 0f);
+                else animation = ObjectAnimator.ofFloat(mDashboard_consumption, "y", 0f);
             animation.setDuration(200);
             animation.start();
         }
@@ -2918,22 +3277,20 @@ public class DashboardFragment extends CarFragment {
         icon.setText(iconText);
         clock.setUnit(unit);
         clock.setMinMaxSpeed(minspeed, maxspeed);
+        clearSections(clock);
 
-        if (tickFormat == "float") {
-            clock.setTickTextFormat(Gauge.FLOAT_FORMAT);
-
+        if ("float".equals(tickFormat)) {
+            clock.setOnPrintTickLabel((index, tick) -> String.format(Locale.US, "%.1f", tick));
         } else {
-            clock.setTickTextFormat(Gauge.INTEGER_FORMAT);
+            clock.setOnPrintTickLabel((index, tick) -> String.format(Locale.US, "%.0f", tick));
         }
-
 
         //dynamically scale the icon_space in case there's only an icon, and no text
         if (!iconText.equals("") && resId == resIdEmpty) {
             ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) icon.getLayoutParams();
-            params.width = 40;
+            params.width = Math.round(48 * getResources().getDisplayMetrics().density);
             icon.setLayoutParams(params);
         }
-
 
         // determine if an empty background, without red warning area is wanted
         if (!backgroundWithWarningArea) {
@@ -2942,10 +3299,9 @@ public class DashboardFragment extends CarFragment {
 
         //determine the clock format
         if (speedFormat.equals("float")) {
-            clock.setSpeedTextFormat(Gauge.FLOAT_FORMAT);
-
+            clock.setSpeedTextListener(speed -> String.format(Locale.US, "%.1f", speed));
         } else if (speedFormat.equals("integer")) {
-            clock.setSpeedTextFormat(Gauge.INTEGER_FORMAT);
+            clock.setSpeedTextListener(speed -> String.format(Locale.US, "%.0f", speed));
         }
 
     }

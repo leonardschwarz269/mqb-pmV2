@@ -1,22 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
- 
-// The width and color of the border   
- <stroke
+
+    <!-- The width and color of the border -->
+    <stroke
         android:width="4dp"
         android:color="#de3d3d" />
- 
-// The desired corner radius. reduce it to keep it less rounded
+
+    <!-- The desired corner radius -->
     <corners android:radius="360dp" />
- 
-// Add your desired padding
+
+    <!-- Padding -->
     <padding
         android:left="20dp"
         android:top="10dp"
         android:right="20dp"
-        android:bottom="10dp"    >
-    </padding>
- 
-</shape>
- 
+        android:bottom="10dp" />
+
+</shape> 

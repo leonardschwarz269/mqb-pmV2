@@ -1,116 +1,121 @@
-# MQB Performance Monitor for VAG Cars
+# MQB Монитор v1.0.0 (MQB Performance Monitor V2)
 
-[![ci][1]][2]
+Модернизированная версия приложения телеметрии для автомобилей концерна VAG (Volkswagen, Audi, Skoda, Seat, Cupra) на базе открытого проекта [jilleb/mqb-pm](https://github.com/jilleb/mqb-pm). Релиз `v1.0.0` переведён на современный стек Android 13–15 (`targetSdk 35`), адаптирован под интерфейс Android Auto Coolwalk, полностью переведён на русский язык и поддерживает работу как со штатной шиной MIB2/MIB2.5 (`ExLAP`), так и с мультимедиа MIB3 через связку `Torque Pro` + OBD2-адаптер.
 
-This was a performance monitor, based on Martoreto's aa-stats.
-It was made specifically for use with the Volkswagen/Skoda/Seat/Audi MIB2 infotainment units, but it might also work on others, as long as they have Android Auto support.
+> *English summary:* Modernized fork of `jilleb/mqb-pm` upgraded to Gradle 8.11 / AGP 8.7.3 / `targetSdk 35` / AndroidX, with a responsive Android Auto Coolwalk Digital Cockpit UI, 100% RU/EN localization, MIB3 telemetry mode via Torque Pro OBD2, threshold alarms, JSON settings backup, and an on-device Car UI simulator.
 
-NOTE: I am no longer maintaining the app, and will not provide any support anymore. I've spend a lot of time on it, and had a lot of fun, but after failing to be listed on Google Play, I got demotivated because this meant it was harder for users to use the app. That meant I had to spend a lot of time to support them, because it's not everyone's hobby to jump through tons of hoops to get an app working like it's supposed to work. And then came the sudden influx of AAAD users that overwhelmed the issues-section and my personal email with (mostly) Italian messages. Sometimes the messages were a bit dumb (Like: "How to install on iPhone?" or "Why don't I get data on my BMW?") and sometimes they were very rude and making demands for something they got free in the first place... This took away a lot of the fun and made me decide to spend time on things that are more fun and/or more important. Thanks for all the fun and enthousiasm from everyone! Let's meet again in my future projects.
+---
 
-# Main features:
-- Display data from the in-car exlap channel on your infotainment screen
-- Display OBD2 data from Torque
-- Many OEM-styled themes and backgrounds
+## Состав релиза v1.0.0
 
-# Screenshots:
-Some screenshots of the app:
+### 1. Платформа и совместимость (Android 7.0 – Android 15)
+- Миграция с устаревшего стека 2019 года на Gradle `8.11.1`, AGP `8.7.3`, Kotlin `1.9.25`, Java 17, AndroidX, `minSdk 24`, `compileSdk 35`, `targetSdk 35`.
+- Корректная обработка разрешений Android 13–15 (`POST_NOTIFICATIONS`, `BLUETOOTH_CONNECT`, геолокация), типов foreground-сервисов (`connectedDevice|dataSync`) и системного тайм-аута `Service.onTimeout()` в Android 15.
+- Устранён постоянный 15-секундный фоновый будильник вне режима автомобиля, снижавший автономность смартфона.
+- Включена release-минификация R8 с сохранением всех контрактов `aauto.aar`, `aauto-vex-base`, `ITorqueService` AIDL и Gson.
 
-![VW theme](https://user-images.githubusercontent.com/8352494/48626461-322c1380-e9b2-11e8-990a-b380c43f93e1.png)
+### 2. Интерфейс Android Auto Coolwalk и типографика
+- **Современные дуговые шкалы Digital Cockpit (`ModernArcGaugeView`)**: открытые дуги 270° с внутренними рисками, отметкой пикового значения и цветовой сигнализацией перегрева/просадки АКБ. В разделе настроек «Детали шкал и анимации» доступен переключатель обратно на классические стрелочные приборы.
+- **Типографика `Modern (Coolwalk)` по умолчанию**: жирные табличные цифры (`tnum`) для показаний и `sans-serif-medium` с полной поддержкой кириллицы для заголовков и подписей. Фирменные шрифты VAG (`VW CarUI`, `Audi Type`, `Skoda` и др.) сохранены в настройках.
+- **Оформление и темы**: добавлены темы `VW R Digital` (по умолчанию) и высококонтрастная дневная `Daylight`, синхронизированные градиентные фоны для всех вкладок (`Дашборд`, `Секундомер`, `Показания`, `О программе`), а также адаптивный дуговой секундомер и живой график по нажатию на центральный прибор.
 
-Seat theme:
-![Seat theme](https://camo.githubusercontent.com/c3043a363e40cac344c4f2cb4a943671205806d2/68747470733a2f2f692e696d6775722e636f6d2f56436a58474d582e706e67)
+### 3. Локализация и настройки
+- 100% паритет русской и английской локализации (`strings.xml`: 313/313, `strings_v2.xml`: 99/99, темы `arrays.xml`: 23/23), проверяемый скриптом `scripts/check_i18n.py`.
+- Компактная структура настроек смартфона: 4 основные категории (`Источник данных и MIB3`, `Оформление`, `Алармы безопасности`, `Профили и резервная копия`) и 3 вложенных экрана расширенных параметров.
+- Пороговые алармы безопасности: перегрев масла ДВС (по умолчанию `> 120 °C`) и низкое напряжение АКБ (`< 11.8 В`).
+- Экспорт и импорт конфигурации в JSON через системный Storage Access Framework (`ConfigBackupManager`).
+- Встроенный демо-режим (`DemoTelemetryProvider`) и экран «Живой экран авто» (`CarLiveHostActivity`) для проверки дашборда, сплит-скрина Coolwalk, алармов, графиков и секундомера прямо на телефоне без подключения к автомобилю.
 
-Skoda ONEapp theme with high min/max turned on.
-![Skoda ONE theme](https://i.imgur.com/OfO3jpb.png)
+---
 
-Stopwatch/laptimer mode in VW GTI theme:
-![VW stopwatch](https://i.imgur.com/0jm310L.png)
+## Совместимость мультимедиа VAG
 
+| Головное устройство | Источник данных в приложении | Требования к подключению | Примечание |
+|---|---|---|---|
+| **MIB2 / MIB2.5** | `Авто` или `VAG ExLAP` | Установленный сервис [aauto-vex-vag](https://github.com/martoreto/aauto-vex-vag/) | Прямое чтение штатных каналов автомобиля через Android Auto |
+| **MIB3** | `Torque Pro OBD2` | Приложение **Torque Pro** (включён доступ плагинов) + OBD2-адаптер (ELM327) | Заводской канал `ExLAP` заблокирован в прошивке MIB3; данные поступают через профиль `TorqueMib3Profile`, изображение выводится на штатный экран через Android Auto |
+| **Проверка без авто** | `Демо-режим` | Только смартфон Android | Доступно в приложении через «Экран Coolwalk» -> «Живой экран авто» |
 
-# Installation instructions:
+---
 
-Download the latest release here: https://github.com/jilleb/mqb-pm/releases
+## Скриншоты (release APK, локаль `ru-RU`)
 
-- Make sure Android Auto is in developer mode: Open Android Auto (while not connected to the car), go to About. Tap the "About Android Auto" header 10 times untill you see a toast message saying you're a developer. From the right top corner select developer options, scroll down and make sure you check "Unknown sources". This will allow programs from non-Playstore apps to be run on Android Auto. See a picture guide how to enable Developer mode here: https://www.howtogeek.com/271132/how-to-enable-developer-settings-on-android-auto/
-- Install aauto-vex-vag.apk (open source service by Martoreto: https://github.com/martoreto/aauto-vex-vag/) , the service that supplies exlap-communication between Android and the head-unit. Note: this app will not show up in your launcher.
-- Install the Performance Monitor apk
-- Open the Performance Monitor settings, grant all the rights it's requesting. If you don't do this, the app will NOT work.
-- Hook your phone to your car's USB, start Android Auto on your unit.
-- You can find the Performance Monitor in the menu on the lower right in Android Auto, the one with the dashboard clock on it.
-- If you want to use Torque data elements, make sure you have installed Torque: https://play.google.com/store/apps/details?id=org.prowl.torque. Also make sure you've enabled full plugin access in Torque settings, otherwise Performance Momitor will not be able to see any data.
+| Полноэкранный Coolwalk (`VW R Digital`) | Сплит-скрин Coolwalk (`VW R Digital`) |
+|---|---|
+| ![Полноэкранный Coolwalk](docs/screenshots/01-dashboard-full-vwr.png) | ![Сплит-скрин Coolwalk](docs/screenshots/02-dashboard-split-vwr.png) |
 
+| `Audi Virtual Cockpit` + аларм перегрева `> 120 °C` | Дневная тема `Daylight` + живой график наддува |
+|---|---|
+| ![Audi VC + Аларм](docs/screenshots/03-dashboard-alarm-audivc.png) | ![Daylight + График](docs/screenshots/04-dashboard-daylight-graph.png) |
 
-# Known issues
-- Google is actively blocking custom apps for Android Auto. So the app is not working with Android Auto v3.0 (unless you apply the workaround). Its also not working on Google Play Services v12.5.21. There are workarounds, but I will not describe or support them. 
+| Дуговой секундомер | Классический стрелочный режим (опция) |
+|---|---|
+| ![Секундомер](docs/screenshots/05-stopwatch.png) | ![Классический режим](docs/screenshots/06-classic-analog-vwr.png) |
 
-- Black screen of death: On some cars it doesn't work for unknown reasons. This will not kill your car or headunit. Send me a logcat. 
-On Huawei and Honor devices this is a common problem, caused by a bug in their ROMs. A workaround to get OEM apps working again is to clear the Android Auto apk cache when this happens. (thanks to nerone-github for the information.)
+<details>
+<summary>Экран настроек на смартфоне (компактные категории + живое превью)</summary>
 
-- No data
-If you don't see any data in the app, it can have various reasons:
-Some cars don't provide any data to the headunit. Workaround: Use Torque with an OBD2 dongle to get data. 
-Some MIB2 firmware versions don't provide data to the exlap channel.
-Not all data elements are available on all cars. If one element doesn't provide data, try an other one.
-Most cars do not report oil and coolant temperatures below 50.
-Most cars do not report any turbo pressure. Consider yourself lucky when your car does.
+![Настройки MQB Монитор](docs/screenshots/07-settings-ru.png)
 
-- Appkillers/memory managers kill the service
-Put the Vag extensions for Android Auto app in the whitelist of your memory manager.
+</details>
 
-- Phone locking causes data to stop
-Some phones kill the datafeed as soon as the screen is locked. This doesn't happen with all phones.
+---
 
-# What to do when it's not working?
-- Try choosing a different type of data in the settings app. Not all cars have all data available. Reconnect to the car after you've done this.
-- Check if you have applied all rights. Did you open the settings app after installing? Did you install both APK's?
-- Unplug/replug your phone and try again
+## Текущий статус верификации
 
-# Currently not working firmware versions:
-**MIB2 High:**
-- VW 0245
-- VW 0343
-- VW 0430 
-- VW 0613
-- VW 0617
-- VW 0751
-- VW 0753
-- VW 0755
-- VW 1156
-- VW 1427
+| Проверка | Статус | Детали |
+|---|---|---|
+| Сборка Debug и Release (R8) | Пройдено | Gradle `8.11.1`, `targetSdk 35`, `apksigner verify` подтверждён |
+| Android Lint (`:app:lintDebug`) | Пройдено | `0` ошибок (`Error`/`Fatal`) |
+| Юнит-тесты (`:app:testDebugUnitTest`) | Пройдено | 5 наборов, 10/10 тестов (`AlarmMonitor`, `ConfigBackupManager`, `DemoTelemetryProvider`, `TorqueMib3Profile`, `ModernArcGaugeFormatting`) |
+| Паритет локализации EN/RU | Пройдено | `scripts/check_i18n.py`: 0 пропусков и расхождений |
+| Эмулятор Android 14/15 (`release APK`) | Пройдено | 8 живых сценариев UI, обновление поверх, SAF-экспорт JSON, полный цикл секундомера, `0` фатальных исключений в `logcat` |
+| Проекция Android Auto (DHU / ГУ) и живые ЭБУ | Требует полевого теста | На x86_64-эмуляторе Google Play блокирует обновление системной заглушки Android Auto; финальная проверка проекции (`MainCarActivity`) и живых датчиков `ExLAP` / `Torque Pro` выполняется на физическом смартфоне и автомобиле VAG |
 
+---
 
-**MIB2 Std**
-- Seat 0351
-- Seat 0359
+## Установка и первичный запуск
 
-**RCD330:**
-- VW 5406
+1. Скачайте подписанный `MQB-Monitor-v1.0.0-release.apk` из раздела [Releases](../../releases) и сверьте SHA-256 по `SHA256SUMS.txt`.
+2. Установите APK на смартфон Android и предоставьте запрошенные приложением разрешения.
+3. **Для просмотра на телефоне без автомобиля**: откройте приложение, нажмите «Экран Coolwalk», затем «Живой экран авто».
+4. **Для отображения в Android Auto на магнитоле**:
+   - В настройках Android Auto на телефоне пролистайте вниз и нажмите 10 раз на пункт «Версия» для активации режима разработчика.
+   - В меню `⋮` -> «Для разработчиков» включите **«Неизвестные источники»**.
+   - На некоторых прошивках Android 14–15 Android Auto скрывает приложения, установленные из файлового менеджера; в этом случае установите APK через `KingInstaller` или с ПК командой:
+     ```bash
+     adb install -i com.android.vending MQB-Monitor-v1.0.0-release.apk
+     ```
+5. **Подключение телеметрии**:
+   - **MIB2 / MIB2.5**: установите [aauto-vex-vag](https://github.com/martoreto/aauto-vex-vag/) и выберите источник «Авто» или «VAG ExLAP».
+   - **MIB3**: установите **Torque Pro**, включите полный доступ для плагинов в настройках Torque, подключите OBD2-адаптер и выберите источник «Torque Pro OBD2» (в приложении доступна встроенная «Памятка по MIB3»).
 
-# Currently confirmed working firmware versions:
-**MIB2 Std**
-- Seat 0462
-- Skoda 0468
+---
 
-**MIB2 High:**
-- VW 0814
-- VW 1187
-- Seat 0472
-- Seat 1146
-- Seat 1219
-- Seat 1308
-- Seat 1338
-- Seat 1409
-- Seat 1447
-- Skoda 0468
-- Skoda 1433
+## Сборка из исходников
 
-**MIB2.5 High**
-- VW 1161
-- VW 1367
-- Skoda 1440
+Требуется JDK 17 или JDK 21 и Android SDK (`compileSdk 35`).
 
-**MIB3**
-MIB3 has no exlap channel, so it won't show any data.
+```bash
+# Проверка паритета локализации EN/RU
+python scripts/check_i18n.py
 
-[1]: https://github.com/jilleb/mqb-pm/workflows/ci/badge.svg
-[2]: https://github.com/jilleb/mqb-pm/actions
+# Lint, юнит-тесты и сборка Debug/Release APK
+./gradlew :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+```
+
+Для подписания release-сборки создайте локальный файл `keystore.properties` в корне репозитория (исключён из git через `.gitignore`):
+
+```properties
+storeFile=/path/to/release.keystore
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+---
+
+## Лицензия и исходные проекты
+
+Распространяется под лицензией **GNU General Public License v3.0** (см. [LICENSE.md](LICENSE.md)).  
+Основано на [jilleb/mqb-pm](https://github.com/jilleb/mqb-pm) и [martoreto/aauto-vex-vag](https://github.com/martoreto/aauto-vex-vag).

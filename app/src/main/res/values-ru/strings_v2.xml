@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coolwalk_preview_title">Предпросмотр Coolwalk</string>
+    <string name="notification_access_dialog_title">Доступ к уведомлениям</string>
+    <string name="notification_access_dialog_message">Разрешите доступ к уведомлениям, чтобы показывать подсказки навигации и треки на панели.</string>
+
+    <!-- Темы -->
+    <string name="theme_vw_r_digital">VW R Цифровая</string>
+    <string name="theme_vw">VW Классика</string>
+    <string name="theme_vw_gti">VW GTI</string>
+    <string name="theme_vw_r_gte">VW R / GTE</string>
+    <string name="theme_vw_mib2">VW MIB2</string>
+    <string name="theme_vw_aid">VW AID</string>
+    <string name="theme_clubsport">Clubsport</string>
+    <string name="theme_seat">SEAT</string>
+    <string name="theme_seat_cupra">SEAT Cupra</string>
+    <string name="theme_cupra_division">Cupra Division</string>
+    <string name="theme_skoda">Skoda</string>
+    <string name="theme_skoda_vrs">Skoda vRS</string>
+    <string name="theme_skoda_one">Skoda ONE</string>
+    <string name="theme_skoda_vc">Skoda Virtual Cockpit</string>
+    <string name="theme_audi">Audi</string>
+    <string name="theme_audi_vc">Audi Virtual Cockpit</string>
+    <string name="theme_audi_tt">Audi TT</string>
+    <string name="theme_minimalistic">Ночной минимализм</string>
+    <string name="theme_daylight">Дневная контрастная</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_mustang_gt">Mustang GT</string>
+    <string name="theme_bmw">BMW</string>
+    <string name="theme_test">Тестовая</string>
+
+    <!-- Телеметрия и MIB3 -->
+    <string name="pref_telemetry_category_title">Источник данных и MIB3</string>
+    <string name="pref_telemetry_source_title">Источник телеметрии</string>
+    <string name="pref_demo_mode_title">Демо-режим (без авто)</string>
+    <string name="pref_demo_mode_summary">Эмуляция прогрева, наддува и КПП для проверки</string>
+    <string name="pref_demo_preset_title">Режим симуляции</string>
+    <string name="pref_mib3_guide_title">Памятка по MIB3 и Android Auto 14–16</string>
+    <string name="pref_mib3_guide_summary">Как получать данные на MIB3 и особенности установки</string>
+    <string name="mib3_guide_dialog_title">Работа на MIB3 и Android 14–16</string>
+    <string name="mib3_guide_dialog_body">1. MIB2 / MIB2.5: штатный канал VAG ExLAP работает по USB через сервис aauto-vex-vag.\n\n2. MIB3 (Golf 8, Octavia A8, Tiguan 2021+): в этих магнитолах VAG убрал ExLAP. Для показа масла, наддува и DSG выберите Torque Pro + OBD2-адаптер (чтение Mode 01 и UDS Mode 22 по адресам 7E0/7E1 не требует разблокировки SFD).\n\n3. Android 14–16: Google блокирует обычную установку из APK. Используйте AAWireless в режиме разработчика, KingInstaller + Shizuku или закрытый тест Google Play.</string>
+
+    <!-- Алармы -->
+    <string name="pref_oil_overheat_alarm_title">Аларм перегрева масла</string>
+    <string name="pref_oil_overheat_alarm_summary">Показывать предупреждение при превышении порога</string>
+    <string name="pref_oil_overheat_threshold_title">Порог перегрева масла (°C)</string>
+    <string name="pref_battery_low_alarm_title">Аларм просадки АКБ</string>
+    <string name="pref_battery_low_alarm_summary">Предупреждать при падении напряжения бортовой сети</string>
+    <string name="pref_battery_low_threshold_title">Порог низкого заряда АКБ (В)</string>
+
+    <!-- Профили и бэкап -->
+    <string name="pref_backup_category_title">Профили и резервная копия</string>
+    <string name="pref_alarms_category_title">Алармы безопасности</string>
+    <string name="pref_advanced_category_title">Расширенные настройки</string>
+    <string name="pref_screen_dashboards_title">Приборы и экраны (дашборды 1–5)</string>
+    <string name="pref_screen_dashboards_summary">Выбор датчиков для циферблатов и доп. экранов</string>
+    <string name="pref_screen_gauge_effects_title">Детали шкал и визуальные эффекты</string>
+    <string name="pref_screen_gauge_effects_summary">Контрастность, деления, пиковые метки, тест стрелок</string>
+    <string name="pref_screen_advanced_car_title">Навигация, единицы, тахометр и логи</string>
+    <string name="pref_screen_advanced_car_summary">Улица в шапке, объём бака, shift-light RPM, провайдеры, логи</string>
+    <string name="coolwalk_mockup_nav_badge">Макет навигации Android Auto</string>
+    <string name="coolwalk_mockup_media_badge">Макет плеера Android Auto</string>
+    <string name="pref_export_config_title">Экспорт настроек в JSON</string>
+    <string name="pref_export_config_summary">Сохранить тему, приборы и пороги алармов в файл</string>
+    <string name="pref_import_config_title">Импорт настроек из JSON</string>
+    <string name="pref_import_config_summary">Загрузить сохранённый профиль из файла</string>
+    <string name="pref_notification_access_title">Доступ к уведомлениям (Навигация/Медиа)</string>
+    <string name="pref_notification_access_summary">Открыть системные настройки чтения уведомлений</string>
+    <string name="backup_export_ok">Настройки сохранены в файл.</string>
+    <string name="backup_export_failed">Ошибка экспорта: %1$s</string>
+    <string name="backup_import_ok">Восстановлено параметров: %1$d.</string>
+    <string name="backup_import_failed">Ошибка импорта: %1$s</string>
+
+    <!-- Предпросмотр и UI дашборда -->
+    <string name="btn_demo_toggle">Демо</string>
+    <string name="btn_alarm_test">Аларм 124 °C</string>
+    <string name="btn_open_coolwalk">Экран Coolwalk</string>
+    <string name="btn_live_car_ui">Живой экран авто</string>
+    <string name="live_car_host_title">Живой экран авто (Car UI)</string>
+    <string name="tab_dashboard">Дашборд</string>
+    <string name="tab_stopwatch">Секундомер</string>
+    <string name="tab_readings">Показания</string>
+    <string name="coolwalk_mode_split">Сплит-скрин</string>
+    <string name="coolwalk_mode_full">Полный экран</string>
+    <string name="coolwalk_preset_warmup">Прогрев</string>
+    <string name="coolwalk_preset_city">Город</string>
+    <string name="coolwalk_preset_sport">Спорт</string>
+    <string name="coolwalk_nav_distance">450 м</string>
+    <string name="coolwalk_nav_street">Направо, ул. Тверская</string>
+    <string name="coolwalk_media_title">Ночной проспект</string>
+    <string name="coolwalk_media_artist">Музыка · Поток</string>
+    <string name="label_oil_short">Масло ДВС</string>
+    <string name="label_boost_short">Наддув</string>
+    <string name="label_dsg_short">Масло DSG</string>
+    <string name="label_coolant_short">ОЖ</string>
+    <string name="label_battery_short">АКБ</string>
+    <string name="label_torque_short">Момент</string>
+    <string name="label_peak_prefix">макс.</string>
+    <string name="alarm_oil_overheat_banner">ВНИМАНИЕ: перегрев масла ДВС (%1$d °C &gt; %2$d °C)</string>
+    <string name="alarm_battery_low_banner">ВНИМАНИЕ: низкое напряжение АКБ (%1$.1f В &lt; %2$.1f В)</string>
+    <string name="source_badge_exlap">VAG ExLAP</string>
+    <string name="source_badge_torque">Torque OBD2</string>
+    <string name="source_badge_demo">Демо-режим</string>
+    <string name="no_data">Нет данных</string>
+    <string name="no_connection">Нет подключения</string>
+    <string name="font_modern">Современный (Coolwalk)</string>
+    <string name="pref_modern_gauges">Современные дуговые шкалы (Coolwalk)</string>
+    <string name="pref_modern_gauges_summary">Контрастные дуговые шкалы с современной типографикой; выключите для классических стрелочных приборов</string>
+    <string name="gauge_peak_format">макс. %1$s</string>
+    <string name="unit_bar_localized">бар</string>
+    <string name="label_rpm_short">Обороты</string>
+
+    <string-array name="TelemetrySourceEntries">
+        <item>Авто (ExLAP + Torque)</item>
+        <item>VAG ExLAP (MIB2 / MIB2.5)</item>
+        <item>Torque Pro OBD2 (MIB3 / любое авто)</item>
+        <item>Демо-режим (симулятор)</item>
+    </string-array>
+    <string-array name="DemoPresetEntries">
+        <item>Прогрев</item>
+        <item>Город</item>
+        <item>Спорт</item>
+    </string-array>
+</resources>
