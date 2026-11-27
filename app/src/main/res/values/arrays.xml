@@ -1,7 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- List of themes, used in settings -->
+    <string-array name="ThemesEntries">
+        <item>@string/theme_vw_r_digital</item>
+        <item>@string/theme_vw</item>
+        <item>@string/theme_vw_gti</item>
+        <item>@string/theme_vw_r_gte</item>
+        <item>@string/theme_vw_mib2</item>
+        <item>@string/theme_vw_aid</item>
+        <item>@string/theme_clubsport</item>
+        <item>@string/theme_seat</item>
+        <item>@string/theme_seat_cupra</item>
+        <item>@string/theme_cupra_division</item>
+        <item>@string/theme_skoda</item>
+        <item>@string/theme_skoda_vrs</item>
+        <item>@string/theme_skoda_one</item>
+        <item>@string/theme_skoda_vc</item>
+        <item>@string/theme_audi</item>
+        <item>@string/theme_audi_vc</item>
+        <item>@string/theme_audi_tt</item>
+        <item>@string/theme_minimalistic</item>
+        <item>@string/theme_daylight</item>
+        <item>@string/theme_dark</item>
+        <item>@string/theme_mustang_gt</item>
+        <item>@string/theme_bmw</item>
+        <item>@string/theme_test</item>
+    </string-array>
+
     <string-array name="Themes">
+        <item>VW R Digital</item>
         <item>VW</item>
         <item>VW GTI</item>
         <item>VW R/GTE</item>
@@ -19,6 +46,7 @@
         <item>Audi Virtual Cockpit</item>
         <item>Audi TT</item>
         <item>Minimalistic</item>
+        <item>Daylight</item>
         <item>Dark</item>
         <item>Mustang GT</item>
         <item>BMW</item>
@@ -26,6 +54,7 @@
     </string-array>
 
     <array name="ThemesThumbs">
+        <item>@drawable/ic_theme_vwmib2</item>
         <item>@drawable/ic_theme_vw</item>
         <item>@drawable/ic_theme_vwgti</item>
         <item>@drawable/ic_theme_vwgte</item>
@@ -43,6 +72,7 @@
         <item>@drawable/ic_theme_audivc</item>
         <item>@drawable/ic_theme_auditt</item>
         <item>@drawable/ic_theme_minimalistic</item>
+        <item>@drawable/ic_theme_vw</item>
         <item>@drawable/ic_theme_dark</item>
         <item>@drawable/ic_theme_ford</item>
         <item>@drawable/ic_theme_bmw</item>

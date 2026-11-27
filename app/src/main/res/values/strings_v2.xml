@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coolwalk_preview_title">Coolwalk Preview</string>
+    <string name="notification_access_dialog_title">Notification Access</string>
+    <string name="notification_access_dialog_message">Please enable notification access in settings to show navigation and media metadata.</string>
+
+    <!-- Themes -->
+    <string name="theme_vw_r_digital">VW R Digital</string>
+    <string name="theme_vw">VW Classic</string>
+    <string name="theme_vw_gti">VW GTI</string>
+    <string name="theme_vw_r_gte">VW R / GTE</string>
+    <string name="theme_vw_mib2">VW MIB2</string>
+    <string name="theme_vw_aid">VW AID</string>
+    <string name="theme_clubsport">Clubsport</string>
+    <string name="theme_seat">SEAT</string>
+    <string name="theme_seat_cupra">SEAT Cupra</string>
+    <string name="theme_cupra_division">Cupra Division</string>
+    <string name="theme_skoda">Skoda</string>
+    <string name="theme_skoda_vrs">Skoda vRS</string>
+    <string name="theme_skoda_one">Skoda ONE</string>
+    <string name="theme_skoda_vc">Skoda Virtual Cockpit</string>
+    <string name="theme_audi">Audi</string>
+    <string name="theme_audi_vc">Audi Virtual Cockpit</string>
+    <string name="theme_audi_tt">Audi TT</string>
+    <string name="theme_minimalistic">Minimalistic Night</string>
+    <string name="theme_daylight">Daylight High Contrast</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_mustang_gt">Mustang GT</string>
+    <string name="theme_bmw">BMW</string>
+    <string name="theme_test">Test</string>
+
+    <!-- Telemetry & MIB3 -->
+    <string name="pref_telemetry_category_title">Telemetry source and MIB3</string>
+    <string name="pref_telemetry_source_title">Data source</string>
+    <string name="pref_demo_mode_title">Demo mode (no car)</string>
+    <string name="pref_demo_mode_summary">Simulate engine warmup, boost and DSG for preview</string>
+    <string name="pref_demo_preset_title">Demo driving preset</string>
+    <string name="pref_mib3_guide_title">MIB3 &amp; Android Auto 14-16 Guide</string>
+    <string name="pref_mib3_guide_summary">How Torque OBD2 works on MIB3 and sideloading notes</string>
+    <string name="mib3_guide_dialog_title">MIB3 and Android Auto Guide</string>
+    <string name="mib3_guide_dialog_body">1. MIB2 / MIB2.5: native VAG ExLAP channel works over USB via aauto-vex-vag.\n\n2. MIB3 (Golf 8, Octavia A8, Tiguan 2021+): VAG removed ExLAP. Use Torque Pro with an ELM327/vLinker OBD2 adapter (read-only Mode 01 &amp; UDS Mode 22 on 7E0/7E1 do not require SFD unlock).\n\n3. Android 14-16: Google requires AAWireless developer mode, KingInstaller + Shizuku, or Play Store closed testing for custom Android Auto apps.</string>
+
+    <!-- Alarms -->
+    <string name="pref_oil_overheat_alarm_title">Oil overheat alarm</string>
+    <string name="pref_oil_overheat_alarm_summary">Show visual alert when oil temperature exceeds threshold</string>
+    <string name="pref_oil_overheat_threshold_title">Oil overheat threshold (°C)</string>
+    <string name="pref_battery_low_alarm_title">Low battery voltage alarm</string>
+    <string name="pref_battery_low_alarm_summary">Show visual alert when voltage drops below threshold</string>
+    <string name="pref_battery_low_threshold_title">Battery low threshold (V)</string>
+
+    <!-- Backup & Actions -->
+    <string name="pref_backup_category_title">Profiles &amp; Backup</string>
+    <string name="pref_alarms_category_title">Safety alarms</string>
+    <string name="pref_advanced_category_title">Advanced settings</string>
+    <string name="pref_screen_dashboards_title">Dashboards &amp; gauges (1–5)</string>
+    <string name="pref_screen_dashboards_summary">Assign oil, boost, DSG, and extra widgets per screen</string>
+    <string name="pref_screen_gauge_effects_title">Gauge style &amp; visual effects</string>
+    <string name="pref_screen_gauge_effects_summary">High contrast, ticks, peak markers, staging, ambient</string>
+    <string name="pref_screen_advanced_car_title">Navigation bar, units, RPM &amp; logs</string>
+    <string name="pref_screen_advanced_car_summary">Street title, fuel tank, shift-light RPM, ExLAP providers, CSV logs</string>
+    <string name="coolwalk_mockup_nav_badge">Android Auto Nav mockup</string>
+    <string name="coolwalk_mockup_media_badge">Android Auto Media mockup</string>
+    <string name="pref_export_config_title">Export settings to JSON</string>
+    <string name="pref_export_config_summary">Save themes, gauges and alarm thresholds to a file</string>
+    <string name="pref_import_config_title">Import settings from JSON</string>
+    <string name="pref_import_config_summary">Restore saved configuration file</string>
+    <string name="pref_notification_access_title">Notification access (Nav &amp; Media)</string>
+    <string name="pref_notification_access_summary">Open system settings for notification listener</string>
+    <string name="backup_export_ok">Settings exported successfully.</string>
+    <string name="backup_export_failed">Export failed: %1$s</string>
+    <string name="backup_import_ok">Restored %1$d settings.</string>
+    <string name="backup_import_failed">Import failed: %1$s</string>
+
+    <!-- Preview & Dashboard UI -->
+    <string name="btn_demo_toggle">Demo</string>
+    <string name="btn_alarm_test">Alarm 124 °C</string>
+    <string name="btn_open_coolwalk">Coolwalk Screen</string>
+    <string name="btn_live_car_ui">Live Car UI</string>
+    <string name="live_car_host_title">Live Car UI (Coolwalk)</string>
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_stopwatch">Stopwatch</string>
+    <string name="tab_readings">Readings</string>
+    <string name="coolwalk_mode_split">Split-Screen</string>
+    <string name="coolwalk_mode_full">Fullscreen</string>
+    <string name="coolwalk_preset_warmup">Warmup</string>
+    <string name="coolwalk_preset_city">City</string>
+    <string name="coolwalk_preset_sport">Sport</string>
+    <string name="coolwalk_nav_distance">450 m</string>
+    <string name="coolwalk_nav_street">Turn right, Tverskaya st.</string>
+    <string name="coolwalk_media_title">Night Highway</string>
+    <string name="coolwalk_media_artist">Audio Stream</string>
+    <string name="label_oil_short">Engine Oil</string>
+    <string name="label_boost_short">Boost</string>
+    <string name="label_dsg_short">DSG Oil</string>
+    <string name="label_coolant_short">Coolant</string>
+    <string name="label_battery_short">Battery</string>
+    <string name="label_torque_short">Torque</string>
+    <string name="label_peak_prefix">peak</string>
+    <string name="alarm_oil_overheat_banner">WARNING: Engine oil overheat (%1$d °C &gt; %2$d °C)</string>
+    <string name="alarm_battery_low_banner">WARNING: Low battery voltage (%1$.1f V &lt; %2$.1f V)</string>
+    <string name="source_badge_exlap">VAG ExLAP</string>
+    <string name="source_badge_torque">Torque OBD2</string>
+    <string name="source_badge_demo">Demo Mode</string>
+    <string name="no_data">No data</string>
+    <string name="no_connection">No connection</string>
+
+    <string-array name="TelemetrySourceEntries">
+        <item>Auto (ExLAP + Torque)</item>
+        <item>VAG ExLAP (MIB2 / MIB2.5)</item>
+        <item>Torque Pro OBD2 (MIB3 / Any car)</item>
+        <item>Demo Mode (Simulator)</item>
+    </string-array>
+    <string-array name="TelemetrySourceValues" translatable="false">
+        <item>auto</item>
+        <item>exlap</item>
+        <item>torque</item>
+        <item>demo</item>
+    </string-array>
+    <string-array name="DemoPresetEntries">
+        <item>Warmup</item>
+        <item>City</item>
+        <item>Sport</item>
+    </string-array>
+    <string-array name="DemoPresetValues" translatable="false">
+        <item>warmup</item>
+        <item>city</item>
+        <item>sport</item>
+    </string-array>
+</resources>

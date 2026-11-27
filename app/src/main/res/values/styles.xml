@@ -27,14 +27,7 @@
         <item name="sv_backgroundCircleColor">@android:color/transparent</item>
         <item name="sv_centerCircleColor">@android:color/transparent</item>
 
-        <!-- Medium, high and low speeds don't need a mark. -->
-        <item name="sv_highSpeedColor">@android:color/transparent</item>
-        <item name="sv_lowSpeedColor">@android:color/transparent</item>
-        <item name="sv_lowSpeedPercent">85</item>
-        <item name="sv_mediumSpeedColor">@android:color/transparent</item>
-        <item name="sv_mediumSpeedPercent">85</item>
-
-        <!-- Marks on the dial background are done on the png itself, not rendered dynamiccaly. -->
+        <!-- Marks on the dial background are done on the png itself, not rendered dynamically. -->
         <item name="sv_markColor">@android:color/transparent</item>
 
         <item name="sv_speedTextColor">@color/car_primary</item>
@@ -400,6 +393,22 @@
         <item name="sv_tickRotation">false</item>
     </style>
 
+
+    <style name="AppTheme.Daylight" parent="AppTheme.Minimalistic">
+        <item name="themedCarBackground">@drawable/background_incar_plain</item>
+        <item name="themedNeedleColor">@color/fordblue</item>
+        <item name="sv_speedTextColor">@android:color/black</item>
+        <item name="sv_unitTextColor">@android:color/black</item>
+        <item name="sv_indicatorColor">@color/fordblue</item>
+        <item name="sv_indicatorLightColor">#331D6FE8</item>
+    </style>
+
+    <style name="AppTheme.VWRDigital" parent="AppTheme.VolkswagenAID">
+        <item name="themedCarBackground">@drawable/background_incar_black</item>
+        <item name="themedNeedleColor">@color/aqua</item>
+        <item name="sv_indicatorColor">#FF3B9EFF</item>
+        <item name="sv_indicatorLightColor">#443B9EFF</item>
+    </style>
 
     <style name="AppTheme.ProgressBar.Horizontal" parent="Widget.AppCompat.ProgressBar.Horizontal">
         <item name="android:progressDrawable">@drawable/progress_vertical_material_car</item>

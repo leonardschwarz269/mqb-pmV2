@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <attr name="themedNeedle" format="reference" />
     <attr name="themedCarBackground" format="reference" />
     <attr name="themedDialBackground" format="reference" />
@@ -9,8 +8,9 @@
     <attr name="themedStopWatchBackground" format="reference" />
     <attr name="themedNeedleColor" format="reference" />
 
-
-
-
-
+    <declare-styleable name="ImageListPreference">
+        <attr name="ilp_entryImages" format="reference" />
+        <attr name="ilp_backgroundTint" format="color|reference" />
+        <attr name="ilp_tint" format="color|reference" />
+    </declare-styleable>
 </resources>
