@@ -6,11 +6,13 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Binder;
+import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
-import android.support.annotation.Nullable;
-import android.support.v4.app.NotificationCompat;
 import android.util.Log;
+
+import androidx.annotation.Nullable;
+import androidx.core.app.NotificationCompat;
 
 import com.github.martoreto.aauto.vex.CarStatsClient;
 
@@ -46,18 +48,18 @@ public class CarStatsService extends CarModeService {
     @Override
     public void onCreate() {
         super.onCreate();
-
         Log.d(TAG, "Service starting...");
 
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel mChannel = new NotificationChannel(NOTIFICATION_CHANNEL_ID,
                     getString(R.string.notification_channel_name),
                     NotificationManager.IMPORTANCE_LOW);
             mChannel.setDescription(getString(R.string.notification_channel_description));
             NotificationManager mNotificationManager =
                     (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            assert mNotificationManager != null;
-            mNotificationManager.createNotificationChannel(mChannel);
+            if (mNotificationManager != null) {
+                mNotificationManager.createNotificationChannel(mChannel);
+            }
         }
 
         mStatsClient = new CarStatsClient(this);
@@ -69,7 +71,7 @@ public class CarStatsService extends CarModeService {
         mOilTempMonitor = new OilTempMonitor(this, new Handler());
         mStatsClient.registerListener(mOilTempMonitor);
 
-        mEngineSpeedMonitor = new EngineSpeedMonitor(this,new Handler());
+        mEngineSpeedMonitor = new EngineSpeedMonitor(this, new Handler());
         mStatsClient.registerListener(mEngineSpeedMonitor);
 
         mWheelStateMonitor = new WheelStateMonitor(this, new Handler());
@@ -85,7 +87,7 @@ public class CarStatsService extends CarModeService {
 
     @Override
     protected Notification buildNotification() {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationCompat.Builder notification = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
                     .setContentTitle(getText(R.string.app_name))
                     .setContentText(getText(R.string.notification_service_text))
@@ -119,8 +121,10 @@ public class CarStatsService extends CarModeService {
             mEngineSpeedMonitor = null;
         }
 
-        mStatsClient.stop();
-        mStatsClient = null;
+        if (mStatsClient != null) {
+            mStatsClient.stop();
+            mStatsClient = null;
+        }
 
         super.onDestroy();
     }
@@ -128,7 +132,7 @@ public class CarStatsService extends CarModeService {
     private final CarStatsLogger.Listener mStatsLoggerListener = new CarStatsLogger.Listener() {
         @Override
         public void onLogFileComplete(File logFile) {
-            LogUploadService.schedule(CarStatsService.this, logFile);
+            Log.d(TAG, "Telemetry log completed: " + (logFile != null ? logFile.getAbsolutePath() : "null"));
         }
     };
 }

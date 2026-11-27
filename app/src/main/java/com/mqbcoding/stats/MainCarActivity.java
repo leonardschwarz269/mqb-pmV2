@@ -6,10 +6,10 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentTransaction;
-import android.support.v7.app.ActionBar;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.appcompat.app.ActionBar;
 import android.util.Log;
 import android.view.View;
 
@@ -120,7 +120,7 @@ public class MainCarActivity extends CarActivity {
             }
         }
 
-        String readedTheme = preferences.getString("selectedTheme", "VW GTI");
+        String readedTheme = preferences.getString("selectedTheme", "VW R Digital");
         if (!readedTheme.equals(selectedTheme)) {
             selectedTheme = readedTheme;
             setLocalTheme(selectedTheme);
@@ -142,7 +142,7 @@ public class MainCarActivity extends CarActivity {
     @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setLocalTheme("VW GTI");
+        setLocalTheme("VW R Digital");
         setContentView(R.layout.activity_car_main);
         preferences = PreferenceManager.getDefaultSharedPreferences(this);
         preferenceChangeHandler();
@@ -240,6 +240,12 @@ public class MainCarActivity extends CarActivity {
     private void setLocalTheme(String theme) {
 
         switch (theme) {
+            case "VW R Digital":
+                setTheme(R.style.AppTheme_VWRDigital);
+                break;
+            case "Daylight":
+                setTheme(R.style.AppTheme_Daylight);
+                break;
             case "VW GTI":
                 setTheme(R.style.AppTheme_VolkswagenGTI);
                 break;

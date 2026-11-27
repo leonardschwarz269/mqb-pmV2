@@ -2,21 +2,21 @@ package com.mqbcoding.stats;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.os.Environment;
 import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.util.Log;
 
 import com.github.martoreto.aauto.vex.CarStatsClient;
 import com.github.martoreto.aauto.vex.FieldSchema;
-import com.google.common.io.Files;
+import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-import com.google.gson.Gson;
-
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.lang.reflect.Type;
@@ -49,24 +49,25 @@ public class CarStatsLogger implements CarStatsClient.Listener {
     }
 
     private boolean mIsEnabled;
+    private final Context mContext;
     private final String mPrefix;
     private final CarStatsClient mCarStatsClient;
     private GZIPOutputStream mLogStream;
     private Writer mLogWriter;
     private File mLogFile;
-    private Collection<Listener> mListeners = new ArrayList<>();
-    private Handler mHandler;
-    private Gson mGson = new Gson();
+    private final Collection<Listener> mListeners = new ArrayList<>();
+    private final Handler mHandler;
+    private final Gson mGson = new Gson();
     private boolean schemaNeedsUpdate = true;
 
     public CarStatsLogger(Context context, CarStatsClient statsClient, Handler handler, String prefix) {
         super();
+        mContext = context.getApplicationContext();
         mHandler = handler;
         mPrefix = prefix;
         mCarStatsClient = statsClient;
 
-
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(mContext);
         sharedPreferences.registerOnSharedPreferenceChangeListener(mPreferencesListener);
         readPreferences(sharedPreferences);
     }
@@ -84,7 +85,6 @@ public class CarStatsLogger implements CarStatsClient.Listener {
         @Override
         public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String s) {
             readPreferences(sharedPreferences);
-
         }
     };
 
@@ -115,7 +115,7 @@ public class CarStatsLogger implements CarStatsClient.Listener {
             if (mLogWriter != null) {
                 Map<String, Object> o = new HashMap<>();
                 o.put("timestamp", JSON_DATE_FORMAT.format(date));
-                for (Map.Entry<String, Object> measurement: values.entrySet()) {
+                for (Map.Entry<String, Object> measurement : values.entrySet()) {
                     String key = makeJsonKey(measurement.getKey());
                     o.put(key, measurement.getValue());
                 }
@@ -132,24 +132,26 @@ public class CarStatsLogger implements CarStatsClient.Listener {
     public static String makeJsonKey(String key) {
         return key.replaceAll("[^a-zA-Z0-9.]", "_");
     }
+
     @Override
     public void onSchemaChanged() {
         schemaNeedsUpdate = true;
     }
 
-    public static File getLogsDir() throws IOException {
-        File logsDir = new File(Environment.getExternalStorageDirectory(), "CarLogs");
-        if (!logsDir.exists()) {
-            if (!logsDir.mkdirs()) {
-                Log.e(TAG, "Failed to create CarLogs folder: " + logsDir.getAbsolutePath());
-                throw new IOException("Failed to create CarLogs folder");
-            }
+    public static File getLogsDir(Context context) throws IOException {
+        File logsDir = context.getExternalFilesDir("CarLogs");
+        if (logsDir == null) {
+            logsDir = new File(context.getFilesDir(), "CarLogs");
+        }
+        if (!logsDir.exists() && !logsDir.mkdirs()) {
+            Log.e(TAG, "Failed to create CarLogs folder: " + logsDir.getAbsolutePath());
+            throw new IOException("Failed to create CarLogs folder");
         }
         return logsDir;
     }
 
-    public static File getSchemaFile() throws IOException {
-        return new File(getLogsDir(), "schema.json");
+    public static File getSchemaFile(Context context) throws IOException {
+        return new File(getLogsDir(context), "schema.json");
     }
 
     private synchronized void createLogStream() throws IOException {
@@ -159,41 +161,38 @@ public class CarStatsLogger implements CarStatsClient.Listener {
         if (mLogWriter != null) {
             return;
         }
-        String state = Environment.getExternalStorageState();
-        if (!Environment.MEDIA_MOUNTED.equals(state)) {
-            return;
-        }
-
         String formattedDate = LOG_FILENAME_DATE_FORMAT.format(new Date());
-        mLogFile = new File(getLogsDir(), mPrefix + "-" + formattedDate + ".log.gz");
+        mLogFile = new File(getLogsDir(mContext), mPrefix + "-" + formattedDate + ".log.gz");
         mLogStream = new GZIPOutputStream(new FileOutputStream(mLogFile));
-        mLogWriter = new OutputStreamWriter(mLogStream,
-                StandardCharsets.UTF_8);
+        mLogWriter = new OutputStreamWriter(mLogStream, StandardCharsets.UTF_8);
         Log.i(TAG, "Started log file: " + mLogFile.getAbsolutePath());
     }
 
     private void updateSchema() throws IOException {
         Log.d(TAG, "Updating schema...");
         Map<String, Object> schema = null;
-        File schemaFile = getSchemaFile();
-        Type type = new TypeToken<Map<String, Object>>(){}.getType();
+        File schemaFile = getSchemaFile(mContext);
+        Type type = new TypeToken<Map<String, Object>>() {}.getType();
         if (schemaFile.exists()) {
-            schema = mGson.fromJson(Files.asCharSource(schemaFile, StandardCharsets.UTF_8).read(),
-                    type);
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(new FileInputStream(schemaFile), StandardCharsets.UTF_8))) {
+                schema = mGson.fromJson(reader, type);
+            }
         }
         if (schema == null) {
             schema = new HashMap<>();
         }
-        for (Map.Entry<String, FieldSchema> e: mCarStatsClient.getSchema().entrySet()) {
+        for (Map.Entry<String, FieldSchema> e : mCarStatsClient.getSchema().entrySet()) {
             if (!schema.containsKey(e.getKey())) {
                 Log.d(TAG, "  New schema key: " + e.getKey() + " " + mGson.toJson(e.getValue()));
             }
         }
         schema.putAll(mCarStatsClient.getSchema());
-        Files.asCharSink(schemaFile, StandardCharsets.UTF_8).write(mGson.toJson(schema, type));
+        try (Writer writer = new OutputStreamWriter(new FileOutputStream(schemaFile), StandardCharsets.UTF_8)) {
+            writer.write(mGson.toJson(schema, type));
+        }
         schemaNeedsUpdate = false;
     }
-
 
     public synchronized void close() {
         if (mLogWriter != null) {
@@ -204,11 +203,13 @@ public class CarStatsLogger implements CarStatsClient.Listener {
                 Log.e(TAG, "Error closing log stream", e);
             }
             try {
-                mLogStream.close();
+                if (mLogStream != null) {
+                    mLogStream.close();
+                }
             } catch (IOException e) {
                 Log.e(TAG, "Error closing log stream", e);
             }
-            for (Listener listener: mListeners) {
+            for (Listener listener : mListeners) {
                 try {
                     listener.onLogFileComplete(mLogFile);
                 } catch (Exception e) {

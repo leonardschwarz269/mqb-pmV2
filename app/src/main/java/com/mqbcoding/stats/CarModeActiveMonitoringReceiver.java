@@ -8,13 +8,17 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.os.Build;
 import android.os.SystemClock;
-import android.support.annotation.RequiresApi;
 import android.util.Log;
+
+import androidx.annotation.RequiresApi;
+
 @RequiresApi(26)
 public class CarModeActiveMonitoringReceiver extends BroadcastReceiver {
     public static final String TAG = "CarModeAMR";
     private static final long INTERVAL_MS = 15000;
+
     @SuppressLint("UnsafeProtectedBroadcastReceiver")
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -29,12 +33,18 @@ public class CarModeActiveMonitoringReceiver extends BroadcastReceiver {
         }
         scheduleAlarm(context);
     }
+
     private void scheduleAlarm(Context context) {
         Intent intent = new Intent(context, CarModeActiveMonitoringReceiver.class);
-        PendingIntent alarmIntent = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
-        AlarmManager mgr = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
-        assert mgr != null;
-        mgr.setWindow(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + INTERVAL_MS / 2,
-                INTERVAL_MS, alarmIntent);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            flags |= PendingIntent.FLAG_IMMUTABLE;
+        }
+        PendingIntent alarmIntent = PendingIntent.getBroadcast(context, 0, intent, flags);
+        AlarmManager mgr = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (mgr != null) {
+            mgr.setWindow(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + INTERVAL_MS / 2,
+                    INTERVAL_MS, alarmIntent);
+        }
     }
 }
