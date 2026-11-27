@@ -162,17 +162,24 @@ class CarLiveHostActivity : AppCompatActivity() {
     }
 
     private fun applyCarBackground() {
-        if (currentTheme == "Daylight") {
-            fragmentContainer.setBackgroundColor(Color.parseColor("#EEF3F9"))
-            return
-        }
         val selectedBg = prefs.getString("selectedBackground", "Black") ?: "Black"
         val customBgId = resources.getIdentifier(selectedBg, "drawable", packageName)
-        if (customBgId != 0 && selectedBg != "Black" && selectedBg != "background_incar_black") {
+        if (customBgId != 0 && selectedBg != "Black" && selectedBg != "background_incar_black" && currentTheme != "Daylight") {
             fragmentContainer.setBackgroundResource(customBgId)
-        } else {
-            fragmentContainer.setBackgroundColor(Color.parseColor("#0B1018"))
+            return
         }
+        val bgRes = when {
+            currentTheme == "Daylight" -> R.drawable.bg_cockpit_daylight
+            currentTheme.contains("Audi", ignoreCase = true) -> R.drawable.bg_cockpit_audi
+            currentTheme.contains("Skoda", ignoreCase = true) -> R.drawable.bg_cockpit_skoda
+            currentTheme.contains("GTI", ignoreCase = true) ||
+                currentTheme.contains("Cupra", ignoreCase = true) ||
+                currentTheme.contains("Clubsport", ignoreCase = true) -> R.drawable.bg_cockpit_gti
+            currentTheme.contains("Minimalistic", ignoreCase = true) ||
+                currentTheme.contains("Dark", ignoreCase = true) -> R.drawable.bg_cockpit_dark
+            else -> R.drawable.bg_cockpit_vwr
+        }
+        fragmentContainer.setBackgroundResource(bgRes)
     }
 
     private fun applyCarTheme(themeName: String) {

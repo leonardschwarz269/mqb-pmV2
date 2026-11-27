@@ -406,6 +406,8 @@
     <style name="AppTheme.VWRDigital" parent="AppTheme.VolkswagenAID">
         <item name="themedCarBackground">@drawable/background_incar_black</item>
         <item name="themedNeedleColor">@color/aqua</item>
+        <item name="sv_indicator">HalfLineIndicator</item>
+        <item name="sv_indicatorWidth">3dp</item>
         <item name="sv_indicatorColor">#FF3B9EFF</item>
         <item name="sv_indicatorLightColor">#443B9EFF</item>
     </style>

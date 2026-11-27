@@ -103,6 +103,12 @@
     <string name="source_badge_demo">Demo Mode</string>
     <string name="no_data">No data</string>
     <string name="no_connection">No connection</string>
+    <string name="font_modern">Modern (Coolwalk)</string>
+    <string name="pref_modern_gauges">Modern Coolwalk arc gauges</string>
+    <string name="pref_modern_gauges_summary">High-contrast glowing arc dials with tabular typography; turn off for classic analog bezels</string>
+    <string name="gauge_peak_format">max %1$s</string>
+    <string name="unit_bar_localized">bar</string>
+    <string name="label_rpm_short">RPM</string>
 
     <string-array name="TelemetrySourceEntries">
         <item>Auto (ExLAP + Torque)</item>

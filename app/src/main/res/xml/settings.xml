@@ -53,6 +53,7 @@
             app:ilp_tint="#00FFFFFF" />
 
         <com.mqbcoding.stats.IconListPreference
+            android:defaultValue="modern"
             android:entries="@array/fontEntries"
             android:entryValues="@array/fontValues"
             android:key="selectedFont"
@@ -504,6 +505,12 @@
             android:key="screenGaugeEffects"
             android:summary="@string/pref_screen_gauge_effects_summary"
             android:title="@string/pref_screen_gauge_effects_title">
+
+            <SwitchPreference
+                android:defaultValue="true"
+                android:key="modernGaugesActive"
+                android:summary="@string/pref_modern_gauges_summary"
+                android:title="@string/pref_modern_gauges" />
 
             <CheckBoxPreference
                 android:defaultValue="false"

@@ -102,6 +102,20 @@
             app:sv_unitUnderSpeedText="false"
             app:sv_withIndicatorLight="false" />
 
+        <com.mqbcoding.stats.ui.ModernArcGaugeView
+            android:id="@+id/modernGaugeLeft"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:elevation="6dp"
+            android:padding="4dp"
+            app:layout_constrainedHeight="true"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -202,6 +216,20 @@
             app:sv_unitUnderSpeedText="false"
             app:sv_withIndicatorLight="false" />
 
+        <com.mqbcoding.stats.ui.ModernArcGaugeView
+            android:id="@+id/modernGaugeCenter"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:elevation="6dp"
+            android:padding="4dp"
+            app:layout_constrainedHeight="true"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -299,6 +327,20 @@
             app:sv_unitUnderSpeedText="false"
             app:sv_withIndicatorLight="false" />
 
+        <com.mqbcoding.stats.ui.ModernArcGaugeView
+            android:id="@+id/modernGaugeRight"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:elevation="6dp"
+            android:padding="4dp"
+            app:layout_constrainedHeight="true"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
@@ -378,7 +420,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
-            android:elevation="6dp"
+            android:elevation="60dp"
             android:textAlignment="viewEnd"
             android:textAppearance="@style/CarBody2"
             android:textColor="@android:color/white"

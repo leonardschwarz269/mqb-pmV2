@@ -37,7 +37,18 @@
         app:sv_trianglesColor="@android:color/white"
         app:sv_unit=""
         app:sv_unitTextSize="14sp"
-        app:sv_withEffects="true" />
+        app:sv_withEffects="true"
+        android:visibility="invisible" />
+
+    <com.mqbcoding.stats.ui.ModernArcGaugeView
+        android:id="@+id/modernStopwatchGauge"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="4dp"
+        app:layout_constraintBottom_toBottomOf="@+id/dialMeasStopWatch"
+        app:layout_constraintEnd_toEndOf="@+id/dialMeasStopWatch"
+        app:layout_constraintStart_toStartOf="@+id/dialMeasStopWatch"
+        app:layout_constraintTop_toTopOf="@+id/dialMeasStopWatch" />
 
     <TextView
         android:id="@+id/textSwTimer2"
@@ -47,6 +58,7 @@
         android:textAppearance="@style/CarHeadline1"
         android:textColor="@android:color/white"
         android:textSize="18sp"
+        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/textSeconds"
         app:layout_constraintEnd_toEndOf="@+id/dialMeasStopWatch"
         app:layout_constraintStart_toStartOf="@+id/dialMeasStopWatch"
@@ -61,6 +73,7 @@
         android:textAppearance="@style/CarHeadline1"
         android:textColor="@android:color/white"
         android:textSize="34sp"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/dialMeasStopWatch"
         app:layout_constraintEnd_toEndOf="@+id/dialMeasStopWatch"
         app:layout_constraintStart_toStartOf="@+id/dialMeasStopWatch"
@@ -71,12 +84,13 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center"
         android:text="00:00:00.000"
         android:textAppearance="@style/CarHeadline1"
-        android:textColor="@android:color/white"
-        android:textSize="22sp"
-        android:typeface="monospace"
+        android:textColor="#F8FAFC"
+        android:textSize="20sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/dialMeasStopWatch"
         app:layout_constraintStart_toStartOf="@+id/dialMeasStopWatch"

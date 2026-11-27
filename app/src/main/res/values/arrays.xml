@@ -648,6 +648,7 @@
     </string-array>
 
     <string-array name="fontEntries">
+        <item>@string/font_modern</item>
         <item>@string/font_segments</item>
         <item>@string/font_vw</item>
         <item>@string/font_vw2</item>
@@ -662,6 +663,7 @@
     </string-array>
 
     <string-array name="fontValues">
+        <item>modern</item>
         <item>segments</item>
         <item>vw</item>
         <item>vw2</item>
@@ -675,6 +677,7 @@
     </string-array>
 
     <string-array name="FontThumbs">
+        <item>@drawable/ic_font_vwcarui</item>
         <item>@drawable/ic_font_segments</item>
         <item>@drawable/ic_font_vwcarui</item>
         <item>@drawable/ic_font_thesis</item>

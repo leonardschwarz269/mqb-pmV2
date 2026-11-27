@@ -24,6 +24,7 @@ import com.github.anastr.speedviewlib.Speedometer;
 import com.github.anastr.speedviewlib.components.Section;
 import com.github.anastr.speedviewlib.components.indicators.ImageIndicator;
 import com.google.android.apps.auto.sdk.StatusBarController;
+import com.mqbcoding.stats.ui.ModernArcGaugeView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -47,6 +48,9 @@ public class StopwatchFragment extends CarFragment {
     ListView listView ;
     String[] ListElements = new String[] {  };
     private Speedometer mStopwatch;
+    private ModernArcGaugeView mModernStopwatchGauge;
+    private String selectedTheme = "VW R Digital";
+    private String mStopwatchTitle = "";
 
 
     List<String> ListElementsArrayList ;
@@ -84,12 +88,16 @@ public class StopwatchFragment extends CarFragment {
 
 //Get shared preferences
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getContext());
-        selectedFont = sharedPreferences.getString("selectedFont", "segments");
+        selectedFont = sharedPreferences.getString("selectedFont", "modern");
+        selectedTheme = sharedPreferences.getString("selectedTheme", "VW R Digital");
 
 
-        //set textview to have a custom digital font:
-        Typeface typeface = Typeface.createFromAsset(getContext().getAssets(), "digital.ttf");
+        //set textview to have a custom digital font or modern tabular typography:
+        Typeface typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD);
         switch(selectedFont){
+            case "modern":
+                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD);
+                break;
             case "segments":
                 typeface = Typeface.createFromAsset(getContext().getAssets(), "digital.ttf");
                 break;
@@ -129,11 +137,19 @@ public class StopwatchFragment extends CarFragment {
         btnLap=rootView.findViewById(R.id.imgbtnSwSaveLap);
         listView=rootView.findViewById(R.id.listSwLaps);
         Laps = 1;
+        mStopwatchTitle = getString(R.string.activity_stopwatch_title);
         mStopwatch = rootView.findViewById(R.id.dialMeasStopWatch);
+        mModernStopwatchGauge = rootView.findViewById(R.id.modernStopwatchGauge);
+        if (mModernStopwatchGauge != null) {
+            mModernStopwatchGauge.setThemeName(selectedTheme);
+            mModernStopwatchGauge.setCustomTypeface(typeface, Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            mModernStopwatchGauge.setStopwatchReading(0f, "00", "00:00", mStopwatchTitle);
+        }
 
         textSwTimer.setTypeface(typeface);
         textSeconds.setTypeface(typeface);
         textTimer.setTypeface(typeface);
+        textTimer.setFontFeatureSettings("tnum");
 
 
 
@@ -236,8 +252,11 @@ public class StopwatchFragment extends CarFragment {
                 textSwTimer.setText("00:00");
                 textSeconds.setText("00");
                 mStopwatch.speedTo(0,1000);
+                if (mModernStopwatchGauge != null) {
+                    mModernStopwatchGauge.setStopwatchReading(0f, "00", "00:00", getString(R.string.activity_stopwatch_title));
+                }
                 ListElementsArrayList.clear();
-                textTimer.setText("00:00:00:000");
+                textTimer.setText("00:00:00.000");
 
                 adapter.notifyDataSetChanged();
             }
@@ -270,6 +289,9 @@ public class StopwatchFragment extends CarFragment {
     public Runnable runnable = new Runnable() {
 
         public void run() {
+            if (!isAdded() || getContext() == null) {
+                return;
+            }
 
             MillisecondTime = SystemClock.uptimeMillis() - StartTime;
 
@@ -285,12 +307,18 @@ public class StopwatchFragment extends CarFragment {
 
             MilliSeconds = (int) (UpdateTime % 1000);
 
-            textSwTimer.setText((String.format("%02d", Hours)) +":" +(String.format("%02d", Minutes)));
-            textSeconds.setText(String.format("%02d", Seconds));
+            String minSec = (String.format("%02d", Hours)) + ":" + (String.format("%02d", Minutes));
+            String secStr = String.format("%02d", Seconds);
+            textSwTimer.setText(minSec);
+            textSeconds.setText(secStr);
             textTimer.setText(formatInterval(UpdateTime));
             mStopwatch.speedTo(Seconds);
+            if (mModernStopwatchGauge != null) {
+                float arcProgressSec = Seconds + (MilliSeconds / 1000f);
+                mModernStopwatchGauge.setStopwatchReading(arcProgressSec, secStr, minSec, mStopwatchTitle);
+            }
 
-            handler.postDelayed(this, 0);
+            handler.postDelayed(this, 50);
         }
 
     };
@@ -310,12 +338,19 @@ public class StopwatchFragment extends CarFragment {
     @Override
     public void onPause() {
         Log.i(TAG, "onPause");
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+        }
         super.onPause();
     }
 
     @Override
     public void onDestroyView() {
         Log.i(TAG, "onDestroyView");
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+        }
+        mModernStopwatchGauge = null;
         super.onDestroyView();
     }
 

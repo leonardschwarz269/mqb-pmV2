@@ -103,6 +103,12 @@
     <string name="source_badge_demo">Демо-режим</string>
     <string name="no_data">Нет данных</string>
     <string name="no_connection">Нет подключения</string>
+    <string name="font_modern">Современный (Coolwalk)</string>
+    <string name="pref_modern_gauges">Современные дуговые шкалы (Coolwalk)</string>
+    <string name="pref_modern_gauges_summary">Контрастные дуговые шкалы с современной типографикой; выключите для классических стрелочных приборов</string>
+    <string name="gauge_peak_format">макс. %1$s</string>
+    <string name="unit_bar_localized">бар</string>
+    <string name="label_rpm_short">Обороты</string>
 
     <string-array name="TelemetrySourceEntries">
         <item>Авто (ExLAP + Torque)</item>
