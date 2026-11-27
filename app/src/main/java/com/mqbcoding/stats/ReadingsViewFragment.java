@@ -11,9 +11,9 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.preference.PreferenceManager;
 
-import android.support.annotation.NonNull;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentTransaction;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,6 +26,8 @@ import android.widget.TextView;
 import com.github.martoreto.aauto.vex.CarStatsClient;
 import com.github.martoreto.aauto.vex.FieldSchema;
 import com.google.android.apps.auto.sdk.StatusBarController;
+import com.mqbcoding.stats.telemetry.DemoTelemetryProvider;
+import com.mqbcoding.stats.telemetry.TelemetrySource;
 
 import java.util.Date;
 import java.util.HashMap;
@@ -46,6 +48,8 @@ public class ReadingsViewFragment extends CarFragment {
     private Timer updateTimer;
     private HashMap<String, String> translationsMap;
     private boolean mOmitEmptyEntries;
+    private boolean mDemoModeActive;
+    private final DemoTelemetryProvider mDemoProvider = new DemoTelemetryProvider();
 
     class HashMapAdapter extends BaseAdapter {
         private LinkedHashMap<String, Object> mData = new LinkedHashMap<>();
@@ -88,7 +92,16 @@ public class ReadingsViewFragment extends CarFragment {
             Object obj = getItem(pos);
             String value = "";
             if (obj != null) {
-                value = getItem(pos).toString();
+                if (obj instanceof Number) {
+                    double d = ((Number) obj).doubleValue();
+                    if (Math.abs(d - Math.rint(d)) < 0.05) {
+                        value = String.format(java.util.Locale.US, "%.0f", d);
+                    } else {
+                        value = String.format(java.util.Locale.US, "%.1f", d);
+                    }
+                } else {
+                    value = obj.toString();
+                }
             }
 
             String translated = key;
@@ -141,9 +154,17 @@ public class ReadingsViewFragment extends CarFragment {
     @Override
     public void onPause() {
         Log.i(TAG, "onDeactivate");
-        mStatsClient.unregisterListener(mCarStatsListener);
-        getContext().unbindService(mServiceConnection);
-        updateTimer.cancel();
+        if (mStatsClient != null) {
+            mStatsClient.unregisterListener(mCarStatsListener);
+        }
+        try {
+            if (getContext() != null) {
+                getContext().unbindService(mServiceConnection);
+            }
+        } catch (IllegalArgumentException ignored) { }
+        if (updateTimer != null) {
+            updateTimer.cancel();
+        }
         super.onPause();
     }
 
@@ -163,18 +184,17 @@ public class ReadingsViewFragment extends CarFragment {
             }
         });
 
-        //todo: Finalize this.
         HashMap<String, FieldSchema> schemaItem1 = new HashMap<>();
         HashMap<String, Object> tempMap = new HashMap<>();
-        schemaItem1.put("No data received", new FieldSchema(0,"No data","",0,0,0));
-        tempMap.put("No Data", "0");
-        schemaItem1.put("No connection", new FieldSchema(0,"Test","V",0,0,0));
-        tempMap.put("No connection", "0.00");
-        schemaItem1.put("batteryVoltage3", new FieldSchema(0,"Test","V",0,0,0));
-        tempMap.put("batteryVoltage3", "0");
+        String noDataLabel = getString(R.string.no_data);
+        String noConnLabel = getString(R.string.no_connection);
+        schemaItem1.put(noDataLabel, new FieldSchema(0, noDataLabel, "", 0, 0, 0));
+        tempMap.put(noDataLabel, "0");
+        schemaItem1.put(noConnLabel, new FieldSchema(0, noConnLabel, getString(R.string.unit_volt), 0, 0, 0));
+        tempMap.put(noConnLabel, "0.00");
         mSchema.putAll(schemaItem1);
 
-        mCarStatsListener.onNewMeasurements("DUPA", new Date(), tempMap);
+        mCarStatsListener.onNewMeasurements("init", new Date(), tempMap);
 
         return rootView;
     }
@@ -203,6 +223,9 @@ public class ReadingsViewFragment extends CarFragment {
             public void run() {
                 updateTimerRunnable = new Runnable() {
                     public void run() {
+                        if (mDemoModeActive) {
+                            mLastMeasurements.putAll(mDemoProvider.advance(0.25));
+                        }
                         adapter.putAll(mLastMeasurements);
                         adapter.putSchema(mSchema);
                     }
@@ -224,6 +247,10 @@ public class ReadingsViewFragment extends CarFragment {
         for(int i=0; i < keys.length; i++) {
             translationsMap.put(keys[i], translations[i]);
         }
+        translationsMap.put("intakeAirTemperature", context.getString(R.string.element_torque_intake_air_temperature));
+        translationsMap.put("absChargingAirPressure", context.getString(R.string.element_absChargingAirPressure));
+        translationsMap.put("relChargingAirPressure", context.getString(R.string.element_relChargingAirPressure));
+        translationsMap.put("vehicleSpeed.unit", context.getString(R.string.element_vehicleSpeed));
         return translationsMap;
     }
 
@@ -236,6 +263,9 @@ public class ReadingsViewFragment extends CarFragment {
 
     private void readPreferences(SharedPreferences preferences) {
         mOmitEmptyEntries = preferences.getBoolean(PREF_OMIT_EMPTY_ENTRIES, true);
+        TelemetrySource source = TelemetrySource.fromPref(preferences.getString("telemetrySource", "auto"));
+        mDemoModeActive = preferences.getBoolean("demoModeActive", false) || source == TelemetrySource.DEMO;
+        mDemoProvider.setOverheatSimulation(preferences.getBoolean("demoOverheatActive", false));
     }
 
     private final CarStatsClient.Listener mCarStatsListener = new CarStatsClient.Listener() {
@@ -272,7 +302,9 @@ public class ReadingsViewFragment extends CarFragment {
         @Override
         public void onServiceDisconnected(ComponentName componentName) {
             Log.i(TAG, "ServiceDisconnected");
-            mStatsClient.unregisterListener(mCarStatsListener);
+            if (mStatsClient != null) {
+                mStatsClient.unregisterListener(mCarStatsListener);
+            }
         }
     };
 
@@ -287,11 +319,19 @@ public class ReadingsViewFragment extends CarFragment {
                 ExlapItemDetailsFragment detailsFragment = new ExlapItemDetailsFragment();
                 detailsFragment.setArguments(bundle);
 
+                int containerId = (getView() != null && getView().getParent() instanceof View)
+                        ? ((View) getView().getParent()).getId()
+                        : R.id.fragment_container;
+                if (containerId == View.NO_ID) {
+                    containerId = R.id.fragment_container;
+                }
                 FragmentManager fragmentManager = getFragmentManager();
-                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-                fragmentTransaction.replace(R.id.fragment_container, detailsFragment);
-                fragmentTransaction.addToBackStack(null);
-                fragmentTransaction.commit();
+                if (fragmentManager != null) {
+                    FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                    fragmentTransaction.replace(containerId, detailsFragment);
+                    fragmentTransaction.addToBackStack(null);
+                    fragmentTransaction.commit();
+                }
             }
         }
     };

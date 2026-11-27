@@ -1,155 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/layoutDashboard"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="0dp">
-
-    <include
-        android:id="@+id/include"
-        layout="@layout/layout_dashboard_gauges"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="90dp"
-        android:background="#00000000"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <include
-        android:id="@+id/include_consumption"
-        layout="@layout/layout_dashboard_consumption"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="90dp"
-        android:background="#00000000"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/textTitle"
-        android:layout_width="580dp"
-        android:layout_height="0dp"
-        android:gravity="center_vertical"
-        android:maxLines="1"
-        android:text="@string/app_car_service_name"
-        android:textAlignment="center"
-        android:textAppearance="@style/CarBody2"
-        android:textColor="@android:color/white"
-        android:textSize="36sp"
-        app:layout_constraintBottom_toTopOf="@+id/include"
-        app:layout_constraintEnd_toStartOf="@+id/imageButton3"
-        app:layout_constraintStart_toEndOf="@+id/imageButton2"
-        app:layout_constraintTop_toBottomOf="@+id/textTitleElement" />
-
-    <TextView
-        android:id="@+id/textTitleNAVDestinationAddress"
-        android:layout_width="0dp"
-        android:layout_height="22dp"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="6dp"
-        android:ellipsize="marquee"
-        android:singleLine="true"
-        android:text=""
-        android:textAppearance="@style/CarBody2"
-        android:textColor="@android:color/white"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toStartOf="@+id/titleIcon1"
-        app:layout_constraintStart_toEndOf="@+id/textTitleElement"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/textTitleElement"
-        android:layout_width="wrap_content"
-        android:layout_height="30dp"
-        android:layout_marginStart="0dp"
-        android:layout_marginEnd="8dp"
-        android:textAppearance="@style/CarBody2"
-        android:textColor="@android:color/white"
-        android:textSize="28sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/textTitleElementLeft"
-        android:layout_width="0dp"
-        android:layout_height="22dp"
-        android:layout_marginStart="1dp"
-        android:layout_marginTop="6dp"
-        android:ellipsize="marquee"
-        android:singleLine="true"
-        android:text=""
-        android:textAppearance="@style/CarBody2"
-        android:textColor="@android:color/white"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toStartOf="@id/textTitleElement"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toEndOf="@id/titleIcon2"
-        app:layout_constraintTop_toTopOf="parent" />
-
-
-
-    <TextView
-        android:id="@+id/textTitleElementRight"
-        android:layout_width="0dp"
-        android:layout_height="30dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="8dp"
-        android:maxLines="1"
-        android:text=""
-        android:textAppearance="@style/CarBody2"
-        android:textColor="@android:color/white"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/textTitleNavDistance"
-        android:layout_width="0dp"
-        android:layout_height="30dp"
-        android:layout_marginTop="4dp"
-        android:maxLines="1"
-        android:text=""
-        android:textAppearance="@style/CarBody2"
-        android:textColor="@android:color/white"
-        android:textSize="20sp"
-        app:layout_constraintLeft_toRightOf="@id/titleIcon3"
-        app:layout_constraintTop_toTopOf="parent" />
-
-
-    <TextView
-        android:id="@+id/textTitleNavTime"
-        android:layout_width="0dp"
-        android:layout_height="30dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="8dp"
-        android:maxLines="1"
-        android:text=""
-        android:textAppearance="@style/CarBody2"
-        android:textColor="@android:color/white"
-        android:textSize="18sp"
-        app:layout_constraintLeft_toRightOf="@id/titleIcon4"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/titleIcon1"
-        android:layout_width="25dp"
-        android:layout_height="25dp"
-        android:layout_marginTop="4dp"
-        android:background="@drawable/ic_outsidetemperature"
-        android:visibility="invisible"
-        app:layout_constraintRight_toLeftOf="@id/textTitleElementRight"
-        app:layout_constraintTop_toTopOf="parent" />
+    android:paddingStart="8dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="4dp">
 
     <TextView
         android:id="@+id/titleIcon2"
-        android:layout_width="25dp"
-        android:layout_height="25dp"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:layout_marginTop="4dp"
         android:background="@drawable/ic_world"
         android:visibility="invisible"
@@ -157,52 +21,237 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
+        android:id="@+id/textTitleElementLeft"
+        android:layout_width="0dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:ellipsize="marquee"
+        android:gravity="center_vertical"
+        android:singleLine="true"
+        android:text=""
+        android:textAppearance="@style/CarBody2"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@id/textTitleElement"
+        app:layout_constraintStart_toEndOf="@id/titleIcon2"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textTitleElement"
+        android:layout_width="wrap_content"
+        android:layout_height="26dp"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        android:textAppearance="@style/CarBody2"
+        android:textColor="@android:color/white"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textTitleNAVDestinationAddress"
+        android:layout_width="0dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="4dp"
+        android:ellipsize="marquee"
+        android:gravity="center_vertical"
+        android:singleLine="true"
+        android:text=""
+        android:textAppearance="@style/CarBody2"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@+id/titleIcon1"
+        app:layout_constraintStart_toEndOf="@+id/textTitleElement"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
         android:id="@+id/titleIcon3"
-        android:layout_width="25dp"
-        android:layout_height="25dp"
-        android:layout_marginStart="50dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="8dp"
         android:layout_marginTop="4dp"
         android:background="@drawable/ic_distance"
         android:visibility="invisible"
-        app:layout_constraintLeft_toRightOf="@id/textTitleElement"
+        app:layout_constraintStart_toEndOf="@id/textTitleElement"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textTitleNavDistance"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        android:text=""
+        android:textAppearance="@style/CarBody2"
+        android:textColor="@android:color/white"
+        android:textSize="15sp"
+        app:layout_constraintStart_toEndOf="@id/titleIcon3"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/titleIcon4"
-        android:layout_width="25dp"
-        android:layout_height="25dp"
-        android:layout_marginStart="30dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="8dp"
         android:layout_marginTop="4dp"
         android:background="@drawable/ic_measurement"
         android:visibility="invisible"
-        app:layout_constraintLeft_toRightOf="@id/textTitleNavDistance"
+        app:layout_constraintStart_toEndOf="@id/textTitleNavDistance"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textTitleNavTime"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        android:text=""
+        android:textAppearance="@style/CarBody2"
+        android:textColor="@android:color/white"
+        android:textSize="15sp"
+        app:layout_constraintStart_toEndOf="@id/titleIcon4"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/titleIcon1"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/ic_outsidetemperature"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toStartOf="@id/textTitleElementRight"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textTitleElementRight"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="6dp"
+        android:maxLines="1"
+        android:text=""
+        android:textAppearance="@style/CarBody2"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@id/textSourceBadge"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textSourceBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="22dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_source_badge"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="@string/source_badge_exlap"
+        android:textColor="#93C5FD"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/imageButton2"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginStart="80dp"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="8dp"
         android:background="@drawable/actions_go_previous_view_icon"
         android:scaleType="centerCrop"
-        android:textAlignment="center"
         app:layout_constraintBottom_toBottomOf="@+id/textTitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/textTitle"
         app:srcCompat="@drawable/actions_go_previous_view_icon" />
 
+    <TextView
+        android:id="@+id/textTitle"
+        android:layout_width="0dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/app_car_service_name"
+        android:textAppearance="@style/CarBody2"
+        android:textColor="@android:color/white"
+        app:autoSizeMaxTextSize="28sp"
+        app:autoSizeMinTextSize="14sp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintEnd_toStartOf="@+id/imageButton3"
+        app:layout_constraintStart_toEndOf="@+id/imageButton2"
+        app:layout_constraintTop_toBottomOf="@+id/textTitleElement" />
+
     <Button
         android:id="@+id/imageButton3"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginEnd="80dp"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="8dp"
         android:background="@drawable/actions_go_next_view_icon"
         android:scaleType="centerCrop"
-        android:textAlignment="center"
         app:layout_constraintBottom_toBottomOf="@+id/textTitle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/textTitle"
         app:srcCompat="@drawable/actions_go_next_view_icon" />
 
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="2dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textTitle">
 
-</android.support.constraint.ConstraintLayout>
+        <TextView
+            android:id="@+id/alarmBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_alarm_banner"
+            android:elevation="10dp"
+            android:gravity="center"
+            android:minHeight="26dp"
+            android:paddingStart="12dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="3dp"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="ВНИМАНИЕ: перегрев масла ДВС (124 °C &gt; 120 °C)"
+            tools:visibility="visible" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="true"
+            android:clipToPadding="true">
+
+            <include
+                android:id="@+id/include"
+                layout="@layout/layout_dashboard_gauges"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#00000000" />
+
+            <include
+                android:id="@+id/include_consumption"
+                layout="@layout/layout_dashboard_consumption"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#00000000" />
+        </FrameLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

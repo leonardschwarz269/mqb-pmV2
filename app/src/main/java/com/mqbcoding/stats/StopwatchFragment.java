@@ -18,8 +18,11 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import android.graphics.drawable.Drawable;
+import androidx.core.content.ContextCompat;
 import com.github.anastr.speedviewlib.Speedometer;
-import com.github.anastr.speedviewlib.components.Indicators.ImageIndicator;
+import com.github.anastr.speedviewlib.components.Section;
+import com.github.anastr.speedviewlib.components.indicators.ImageIndicator;
 import com.google.android.apps.auto.sdk.StatusBarController;
 
 import java.util.ArrayList;
@@ -138,6 +141,10 @@ public class StopwatchFragment extends CarFragment {
 
         mStopwatch = rootView.findViewById(R.id.dialMeasStopWatch);
         mStopwatch.setSpeedTextTypeface(typeface);
+        mStopwatch.setSpeedometerWidth(0f);
+        for (Section sec : mStopwatch.getSections()) {
+            sec.setColor(android.graphics.Color.TRANSPARENT);
+        }
 
         mStopwatch.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
             @Override
@@ -152,10 +159,11 @@ public class StopwatchFragment extends CarFragment {
                 int resourceId = typedArray.getResourceId(0, 0);
                 typedArray.recycle();
 
-                ImageIndicator imageIndicator = new ImageIndicator(getContext(), resourceId, clockSize, clockSize);
-
-                //give clocks a custom image indicator
-                mStopwatch.setIndicator(imageIndicator);
+                Drawable needleDrawable = resourceId != 0 ? ContextCompat.getDrawable(getContext(), resourceId) : null;
+                if (needleDrawable != null) {
+                    ImageIndicator imageIndicator = new ImageIndicator(getContext(), needleDrawable);
+                    mStopwatch.setIndicator(imageIndicator);
+                }
             }
 
         });
@@ -170,8 +178,15 @@ public class StopwatchFragment extends CarFragment {
 
         ListElementsArrayList = new ArrayList<String>(Arrays.asList(ListElements));
 
-        adapter = new ArrayAdapter<String>(getContext(),android.R.layout.simple_list_item_1, ListElementsArrayList
-        );
+        adapter = new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, ListElementsArrayList) {
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                TextView tv = (TextView) super.getView(position, convertView, parent);
+                tv.setTextColor(android.graphics.Color.parseColor("#F8FAFC"));
+                tv.setTextSize(14f);
+                return tv;
+            }
+        };
 
         listView.setAdapter(adapter);
         btnStart.setOnClickListener(new View.OnClickListener(){
