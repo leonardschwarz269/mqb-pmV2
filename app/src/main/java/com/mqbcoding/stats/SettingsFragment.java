@@ -156,6 +156,8 @@ public class SettingsFragment extends PreferenceFragment {
         bindPreferenceSummaryToValue(findPreference("telemetrySource"));
         bindPreferenceSummaryToValue(findPreference("demoPreset"));
         bindPreferenceSummaryToValue(findPreference("selectedTheme"));
+        bindPreferenceSummaryToValue(findPreference("selectedFont"));
+        bindPreferenceSummaryToValue(findPreference("selectedBackground"));
         bindPreferenceSummaryToValue(findPreference("oilTempThreshold"));
         bindPreferenceSummaryToValue(findPreference("oilOverheatThreshold"));
         bindPreferenceSummaryToValue(findPreference("batteryLowThreshold"));

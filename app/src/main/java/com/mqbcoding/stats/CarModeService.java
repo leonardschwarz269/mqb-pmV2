@@ -29,8 +29,16 @@ public abstract class CarModeService extends Service {
 
     @Override
     public void onDestroy() {
-        unregisterReceiver(mBroadcastReceiver);
+        try {
+            unregisterReceiver(mBroadcastReceiver);
+        } catch (IllegalArgumentException ignored) {
+        }
         super.onDestroy();
+    }
+
+    @Override
+    public void onTimeout(int startId, int fgsType) {
+        stopSelf(startId);
     }
 
     @Override

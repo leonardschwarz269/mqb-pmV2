@@ -1241,8 +1241,9 @@ public class DashboardFragment extends CarFragment {
         //    if (tmp != null)
         //        sb.append("("+tmp+")");
             tmp = result.getUrl();  //URL -> Altitude
-            if (tmp != null)
-            sb.append("("+tmp+")");
+            if (tmp != null) {
+                sb.append("(").append(tmp).append(")");
+            }
 
             googleGeocodeLocationStr = sb.toString();
         }
