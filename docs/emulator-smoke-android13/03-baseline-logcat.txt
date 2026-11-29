@@ -1,0 +1,6 @@
+﻿
+11-29 13:55:17.311  3639  3639 D CarStatsService: Service starting...
+11-29 13:55:17.760  3639  3639 D CarStatsService: Service stopping.
+11-29 13:55:17.763  3639  3639 D CarStatsService: Service starting...
+
+

@@ -70,6 +70,7 @@
 | Юнит-тесты (`:app:testDebugUnitTest`) | Пройдено | 8 наборов, 15/15 тестов (`AlarmMonitor`, `ConfigBackupManager`, `DemoTelemetryProvider`, `TorqueMib3Profile`, `ModernArcGaugeFormatting`, `AndroidManifestQueriesTest`, `EngineSpeedMonitorKeyTest`, `TelemetryNumbersTest`) |
 | Паритет локализации EN/RU | Пройдено | `scripts/check_i18n.py`: 0 пропусков и расхождений |
 | Эмулятор Android 14/15 (`release APK`) | Пройдено | 8 живых сценариев UI, обновление поверх, SAF-экспорт JSON, полный цикл секундомера, `0` фатальных исключений в `logcat` |
+| Runtime-проверка фикса Android 13 (эмулятор API 35 + мост v2.4) | Пройдено | A/B: старый APK — 0 провайдеров и 0 `Binding to`; фикс — `VEX providers visible: 1` + bind/connect; живой диалог `POST_NOTIFICATIONS` → `granted=true`; FGS в car-режиме (`isForeground=true`, уведомление канала `car`); отчёт `docs/EMULATOR_ANDROID13_FIX_SMOKE.md` |
 | Проекция Android Auto (DHU / ГУ) и живые ЭБУ | Требует полевого теста | На x86_64-эмуляторе Google Play блокирует обновление системной заглушки Android Auto; финальная проверка проекции (`MainCarActivity`) и живых датчиков `ExLAP` / `Torque Pro` выполняется на физическом смартфоне и автомобиле VAG |
 
 ---

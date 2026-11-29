@@ -15,6 +15,7 @@ TASK T6 | diagnostics + docs + plan | status: verified
 VERIFIED T6 | README + STATUS + plan + i18n parity | 2026-11-29
 TASK VERIFY | independent verifier + full gates | status: verified
 VERIFIED VERIFY | independent verifier cycles 1-3; cycle3 ACCEPT; 15/15 tests, lint 0 errors, i18n 100%, apksigner Verifies, gradle --rerun-tasks exit 0 | 2026-11-29
+VERIFIED RUNTIME | emulator API 35 + bridge v2.4: A/B discovery 0 -> 1 provider + bind/connect; live POST_NOTIFICATIONS dialog -> granted=true; car-mode FGS isForeground=true + notification channel=car; app pid 0 FATAL; report docs/EMULATOR_ANDROID13_FIX_SMOKE.md | 2026-11-29
 Ruling: subagent cold-read gate / write workers initially blocked by Free usage limit; parent performed edits with direct read-back. Independent verifier ran 3 cycles and ACCEPTed. Auto-goal via agy auto_goal.py (no native Stop-hook in OpenCode), closed with AUTO-GOAL DONE.
 Limits: no field test on Android 13 + VAG + Android Auto; no API33 emulator image; customer symptom/logs absent; CAR_VENDOR_EXTENSION protectionLevel unverified.
 DONE | commits aa0b662 (code+tests+README), 06d965d (plan+ledger), final commit (ledger); pushed origin/fix/android13-exlap-aauto; master and origin/master at 6842338.
