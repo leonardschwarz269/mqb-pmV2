@@ -1,12 +1,12 @@
-# MQB Монитор v1.0.1 (MQB Performance Monitor V2)
+# MQB Монитор v1.0.2 (MQB Performance Monitor V2)
 
-Модернизированная версия приложения телеметрии для автомобилей концерна VAG (Volkswagen, Audi, Skoda, Seat, Cupra) на базе открытого проекта [jilleb/mqb-pm](https://github.com/jilleb/mqb-pm). Релиз `v1.0.1` переведён на современный стек Android 13–15 (`targetSdk 35`), адаптирован под интерфейс Android Auto Coolwalk, полностью переведён на русский язык и поддерживает работу как со штатной шиной MIB2/MIB2.5 (`ExLAP`), так и с мультимедиа MIB3 через связку `Torque Pro` + OBD2-адаптер. В `v1.0.1` исправлено обнаружение моста `aauto-vex-vag` на Android 11+ (включая 13), порядок запроса разрешений и устойчивость foreground-сервиса.
+Модернизированная версия приложения телеметрии для автомобилей концерна VAG (Volkswagen, Audi, Skoda, Seat, Cupra) на базе открытого проекта [jilleb/mqb-pm](https://github.com/jilleb/mqb-pm). Релиз `v1.0.2` переведён на современный стек Android 13–15 (`targetSdk 35`), адаптирован под интерфейс Android Auto Coolwalk, полностью переведён на русский язык и поддерживает работу как со штатной шиной MIB2/MIB2.5 (`ExLAP`), так и с мультимедиа MIB3 через связку `Torque Pro` + OBD2-адаптер. В `v1.0.2` исправлены два бага Torque-пути на Android 12+: падение при холодном старте из-за фонового `startService` и соединение без `BIND_AUTO_CREATE`, из-за которого датчики оставались пустыми даже с установленным Torque Pro.
 
 > *English summary:* Modernized fork of `jilleb/mqb-pm` upgraded to Gradle 8.11 / AGP 8.7.3 / `targetSdk 35` / AndroidX, with a responsive Android Auto Coolwalk Digital Cockpit UI, 100% RU/EN localization, MIB3 telemetry mode via Torque Pro OBD2, threshold alarms, JSON settings backup, and an on-device Car UI simulator.
 
 ---
 
-## Состав релиза v1.0.1
+## Состав релиза v1.0.2
 
 ### 1. Платформа и совместимость (Android 7.0 – Android 15)
 - Миграция с устаревшего стека 2019 года на Gradle `8.11.1`, AGP `8.7.3`, Kotlin `1.9.25`, Java 17, AndroidX, `minSdk 24`, `compileSdk 35`, `targetSdk 35`.
@@ -77,9 +77,9 @@
 
 ## Установка и первичный запуск
 
-1. Скачайте подписанный `MQB-Monitor-v1.0.1-release.apk` из раздела [Releases](../../releases) и сверьте SHA-256 по `SHA256SUMS.txt`.
+1. Скачайте подписанный `MQB-Monitor-v1.0.2-release.apk` из раздела [Releases](../../releases) и сверьте SHA-256 по `SHA256SUMS.txt`.
 
-   > Начиная с `v1.0.1` в опубликованный релиз входит исправление Android 13/ExLAP: видимость моста `aauto-vex-vag` через `<queries>`, порядок запроса разрешений, устойчивость foreground-сервиса и разбора телеметрии. Обновление встаёт поверх `v1.0.0` без удаления данных (тот же сертификат подписи).
+   > Начиная с `v1.0.1` в опубликованный релиз входит исправление Android 13/ExLAP: видимость моста `aauto-vex-vag` через `<queries>`, порядок запроса разрешений, устойчивость foreground-сервиса и разбора телеметрии. В `v1.0.2` добавлены исправления холодного старта и bind сервиса Torque на Android 12+. Обновление встаёт поверх `v1.0.0` и `v1.0.1` без удаления данных (тот же сертификат подписи).
 2. Установите APK на смартфон Android и предоставьте запрошенные приложением разрешения.
 3. **Для просмотра на телефоне без автомобиля**: откройте приложение, нажмите «Экран Coolwalk», затем «Живой экран авто».
 4. **Для отображения в Android Auto на магнитоле**:
@@ -87,7 +87,7 @@
    - В меню `⋮` -> «Для разработчиков» включите **«Неизвестные источники»**.
    - На некоторых прошивках Android 14–15 Android Auto скрывает приложения, установленные из файлового менеджера; в этом случае установите APK через `KingInstaller` или с ПК командой:
      ```bash
-     adb install -i com.android.vending MQB-Monitor-v1.0.1-release.apk
+     adb install -i com.android.vending MQB-Monitor-v1.0.2-release.apk
      ```
 5. **Подключение телеметрии**:
    - **MIB2 / MIB2.5**: установите **aauto-vex-vag v2.4** (`aauto-vex-vag-2.4.apk`, package `de.vw.exlap.android`, versionCode 2400) и выберите источник «Авто» или «VAG ExLAP». Другие версии моста не проверялись.
@@ -103,7 +103,7 @@
    adb logcat -d | findstr /C:"CarStatsClient" /C:"CarStatsService" /C:"CarModeService" /C:"AndroidRuntime"
    ```
    `VEX providers visible: 0` означает, что мост не установлен или не виден через `<queries>`: счётчик считает `PackageManager.queryIntentServices`, а не проверяет разрешения. `Binding to ...` подтверждает `bindService`. Если подключение есть, а `onNewMeasurements` не приходят — проверьте ExLAP-сессию и прошивку ГУ (известная проблема `Unparseable date` в aauto-vex-vag).
-5. Для MIB3 ExLAP недоступен: используйте Torque Pro + OBD2; проверьте `BLUETOOTH_CONNECT` и полный доступ плагинов в Torque.
+5. Для MIB3 ExLAP недоступен: используйте Torque Pro + OBD2; проверьте `BLUETOOTH_CONNECT` и полный доступ плагинов в Torque. На Android 12+ лог холодного старта должен содержать `Torque startService skipped` (фоновый старт запрещён системой) и `Connected to torque service!`, а в logcat мок-сервиса или Torque — вызовы `getValueForPid`. Если `getValueForPid` нет, соединение не установлено.
 
 ---
 
