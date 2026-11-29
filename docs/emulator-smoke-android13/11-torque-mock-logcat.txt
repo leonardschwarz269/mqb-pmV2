@@ -1,0 +1,60 @@
+﻿11-29 18:13:23.971  7859  7859 I DashboardFragment: onAttach
+11-29 18:13:23.971  7859  7859 I DashboardFragment: onCreate
+11-29 18:13:23.971  7859  7859 I DashboardFragment: onCreateView
+11-29 18:13:24.027  7859  7859 D DashboardFragment: font: modern
+11-29 18:13:24.027  7859  7859 D DashboardFragment: minmax speed: 0 100
+11-29 18:13:24.027  7859  7859 D DashboardFragment: icon: l.C{9f1c31c I.ED..... ......I. 0,0-0,0 #7f090166 app:id/icon_ClockLeft} iconDrawableName: ic_oil
+11-29 18:13:24.028  7859  7859 D DashboardFragment: minmax speed: 0 100
+11-29 18:13:24.028  7859  7859 D DashboardFragment: icon: l.C{90acb25 I.ED..... ......I. 0,0-0,0 #7f090165 app:id/icon_ClockCenter} iconDrawableName: ic_turbo
+11-29 18:13:24.038  7859  7859 D DashboardFragment: minmax speed: 0 100
+11-29 18:13:24.038  7859  7859 D DashboardFragment: icon: l.C{9e5f508 I.ED..... ......I. 0,0-0,0 #7f090167 app:id/icon_ClockRight} iconDrawableName: ic_gearbox
+11-29 18:13:24.039  7859  7859 D DashboardFragment: element 1 selected:1
+11-29 18:13:24.039  7859  7859 D DashboardFragment: element 2 selected:1
+11-29 18:13:24.039  7859  7859 D DashboardFragment: element 3 selected:1
+11-29 18:13:24.039  7859  7859 D DashboardFragment: element 4 selected:1
+11-29 18:13:24.039  7859  7859 D DashboardFragment: clock l selected:torque-oiltemperature_0x5c
+11-29 18:13:24.039  7859  7859 D DashboardFragment: clock c selected:torque-turboboost_0xff1202
+11-29 18:13:24.039  7859  7859 D DashboardFragment: clock r selected:torque-transmissiontemp_0x0105
+11-29 18:13:24.043  7859  7859 D DashboardFragment: Staging not done yet
+11-29 18:13:24.045  7859  7859 I DashboardFragment: onStart
+11-29 18:13:24.051  7859  7859 I DashboardFragment: onActivate
+11-29 18:13:24.055  7859  7859 W DashboardFragment: Torque startService skipped: Not allowed to start service Intent { cmp=org.prowl.torque/.remote.TorqueService }: app is in background uid null
+11-29 18:13:24.063  7859  7859 D DashboardFragment: Torque start
+11-29 18:13:24.134  7859  7859 D HU      : Connected to torque service!
+11-29 18:13:24.136  7859  7859 D DashboardFragment: element 1 selected:1
+11-29 18:13:24.136  7859  7859 D DashboardFragment: element 2 selected:1
+11-29 18:13:24.136  7859  7859 D DashboardFragment: element 3 selected:1
+11-29 18:13:24.136  7859  7859 D DashboardFragment: element 4 selected:1
+11-29 18:13:24.136  7859  7859 D DashboardFragment: clock l selected:torque-oiltemperature_0x5c
+11-29 18:13:24.136  7859  7859 D DashboardFragment: clock c selected:torque-turboboost_0xff1202
+11-29 18:13:24.136  7859  7859 D DashboardFragment: clock r selected:torque-transmissiontemp_0x0105
+11-29 18:13:24.249  7859  7859 I DashboardFragment: onDeactivate
+11-29 18:13:24.286  7859  7859 D DashboardFragment: Torque stop
+11-29 18:13:24.289  7859  7859 I DashboardFragment: onStop
+11-29 18:13:24.326  7859  7859 I DashboardFragment: onDestroyView
+11-29 18:13:24.328  7859  7859 I DashboardFragment: onDestroy
+11-29 18:13:24.330  7859  7859 I DashboardFragment: onDetach
+11-29 18:13:24.392  7859  7859 I DashboardFragment: onAttach
+11-29 18:13:24.392  7859  7859 I DashboardFragment: onCreate
+11-29 18:13:24.411  7859  7859 I DashboardFragment: onCreateView
+11-29 18:13:24.488  7859  7859 D DashboardFragment: font: modern
+11-29 18:13:24.490  7859  7859 D DashboardFragment: minmax speed: 0 100
+11-29 18:13:24.490  7859  7859 D DashboardFragment: icon: l.C{ad04d1 I.ED..... ......I. 0,0-0,0 #7f090166 app:id/icon_ClockLeft} iconDrawableName: ic_oil
+11-29 18:13:24.490  7859  7859 D DashboardFragment: minmax speed: 0 100
+11-29 18:13:24.490  7859  7859 D DashboardFragment: icon: l.C{bc8eb36 I.ED..... ......I. 0,0-0,0 #7f090165 app:id/icon_ClockCenter} iconDrawableName: ic_turbo
+11-29 18:13:24.491  7859  7859 D DashboardFragment: minmax speed: 0 100
+11-29 18:13:24.491  7859  7859 D DashboardFragment: icon: l.C{22c1d0d I.ED..... ......I. 0,0-0,0 #7f090167 app:id/icon_ClockRight} iconDrawableName: ic_gearbox
+11-29 18:13:24.494  7859  7859 D DashboardFragment: element 1 selected:1
+11-29 18:13:24.495  7859  7859 D DashboardFragment: element 2 selected:1
+11-29 18:13:24.495  7859  7859 D DashboardFragment: element 3 selected:1
+11-29 18:13:24.495  7859  7859 D DashboardFragment: element 4 selected:1
+11-29 18:13:24.495  7859  7859 D DashboardFragment: clock l selected:torque-oiltemperature_0x5c
+11-29 18:13:24.495  7859  7859 D DashboardFragment: clock c selected:torque-turboboost_0xff1202
+11-29 18:13:24.495  7859  7859 D DashboardFragment: clock r selected:torque-transmissiontemp_0x0105
+11-29 18:13:24.495  7859  7859 D DashboardFragment: Staging not done yet
+11-29 18:13:24.496  7859  7859 I DashboardFragment: onStart
+11-29 18:13:24.500  7859  7859 I DashboardFragment: onActivate
+11-29 18:13:24.503  7859  7859 W DashboardFragment: Torque startService skipped: Not allowed to start service Intent { cmp=org.prowl.torque/.remote.TorqueService }: app is in background uid UidRecord{e52fe8a u0a213 CEM  bg:+51ms idle change:idle|cached|procstate|procadj procs:0 seq(15131,15131)} caps=-------
+11-29 18:13:24.503  7859  7859 D DashboardFragment: Torque start
+11-29 18:13:24.504  7859  7859 D HU      : Connected to torque service!
+11-29 18:13:24.504  7859  7859 D DashboardFragment: element 1 selected:1

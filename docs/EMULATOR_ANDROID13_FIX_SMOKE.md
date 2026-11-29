@@ -71,6 +71,27 @@ Read-back по скиллу smoke-test: `adb install -r` → `pm path` → `adb 
 
 Вывод: вся живая цепочка телеметрии (discovery → bind → listener → нормализация → датчики → баннер → уведомление → авто-dismiss) работает end-to-end без автомобиля; единственный непроверенный участок — физическая шина VAG/ExLAP и OBD2-адаптер.
 
+## 8. Torque-путь: два реальных бага цепочки «адаптер не работает» (RC9, RC10) и мок ITorqueService
+
+Контекст: жалоба пользователя — в машине демо работает, а взаимодействия с адаптером нет. Torque-режим (MIB3/OBD2) проверен тестовым APK `org.prowl.torque` (scratch-мок, не входит в релиз): сервис `org.prowl.torque.remote.TorqueService` отдаёт синтетические OBD-значения через настоящий AIDL `ITorqueService` из репо (PID 0x5c масло, 0x0c обороты, 0x0d скорость, 0x05 ОЖ, 0x0105 DSG, 0xff1238 АКБ, 0xff1202 наддув; масло ramp 60→130 °C).
+
+- **RC9 (краш холодного старта).** С установленным Torque приложение падало в `onResume`: `startTorque()` вызывает `startService()` для чужого пакета, Android 12+ запрещает фоновый старт → `BackgroundServiceStartNotAllowedException`, FATAL. Без установленного Torque строка не крашится, поэтому прежние смоуки её не видели. Фикс: `try/catch (IllegalStateException | SecurityException)` + `Log.w`; сервис поднимает bind ниже.
+- **RC10 (bind никогда не соединялся).** `bindService(intent, torqueConnection, 0)` — flags=0 не создаёт сервис; единственным подъёмником был запрещённый `startService`. Следствие: даже с настоящим Torque Pro после холодного старта на Android 12+ соединение не устанавливалось и датчики оставались пустыми. Фикс: `Context.BIND_AUTO_CREATE`.
+
+Evidence: до фикса — FATAL в logcat, процесс мока не поднимался, стрелки на максимуме; после фикса — `Torque startService skipped` (guard сработал), процесс мока жив, `getValueForPid 0x5c = 66→67…`, датчики 83 °C / 1.20 бар / 85 °C, бейдж Torque OBD2 (`11-torque-mock-dashboard.png`, `11-torque-mock-logcat.txt`). 0 FATAL. Гейты после обоих фиксов: 15/15 юнит-тестов, lint 0 ошибок, assembleDebug/Release успешны.
+
+Ограничение: вкладка ПОКАЗАНИЯ в Torque-режиме пуста by design upstream (`ReadingsViewFragment` наполняется только vex-схемой и демо; в upstream-исходниках Torque там тоже нет) — `12-torque-mock-readings-upstream-limit.png`. Кандидат на отдельное улучшение, не регрессия модернизации.
+
+## 9. E1: тест-сборка моста с симулятором головной единицы ExLAP (настоящие ExlapReader/ExlapSessionService/ExlapCarStatsService)
+
+Мост открыт (GPL-3.0), поэтому вместо внешнего мока собрана тест-сборка из его исходников (scratch `exlap-bench`): `ExlapProxyService` заменён симулятором головной единицы, говорящим на XML-протоколе ExLAP по спецификации, снятой с `ExlapReader.java`: ConnectionRequest → ConnectionReturn → Init → Capabilities → Challenge → digest SHA-256 (AUTH_RSE_3) → UrlList → Interface → Subscribe → Dat каждые 500 мс. Оригинальные `ExlapReader`, `ExlapSessionService`, `ExlapCarStatsService` не менялись, кроме импортов support→androidx. Отклонения тест-сборки: классы `IVexProxy` взяты из jar (дубликаты aidl), permission-гейт `CAR_VENDOR_EXTENSION` снят с манифеста сервиса (только тест-сборка), добавлен `gradle.properties` с `android.useAndroidX`.
+
+Живая цепочка (`13-exlap-bench-logcat.txt`): `Binding to de.vw.exlap.android/…ExlapCarStatsService` → `ExlapReader: Connected to EXLAP server` → `digest OK` → `Discovered 7 URLs` → Interface/Subscribe → `ExlapCarStatsService: New schema.` → Dat-пакеты. Дашборд: бейдж VAG ExLAP, масло ramp до 130 °C, баннер «ВНИМАНИЕ: перегрев масла ДВС (130 °C > 120 °C)» (`13-exlap-bench-dashboard-alarm.png`). Вкладка ПОКАЗАНИЯ: живая схема с единицами из Interface (`14-exlap-bench-readings.png`; «Скорость … °C» — артефакт спеки симулятора, единицы всех числовых полей заданы как °C, не баг приложения). Уведомление «Температура масла» в канале «Автомобиль» + авто-dismiss через 60 с (`15-exlap-bench-oil-notification.txt`). 0 FATAL в процессах приложения и моста.
+
+Покрыто: сессии ExLAP, digest-авторизация, discovery схемы, единицы, нормализация, баннеры и уведомления — весь слой выше транспорта GMS/AA. Не покрыто: `VexProxyService` → GMS Car API → vendor-channel Android Auto и физическая шина. DHU vendor-extension не поддерживает вовсе (подтверждено по офдокам), поэтому этот слой на эмуляторе недоступен ничем, кроме тест-сборки.
+
+Рецепт повторного прогона: `adb uninstall de.vw.exlap.android` → `adb install` тест-APK из scratch `exlap-bench/build/outputs/apk/debug/` → prefs `telemetrySource=exlap` и exlap-запросы датчиков → после прогона вернуть официальный APK v2.4 и `pm disable-user`.
+
 ## Ограничения (честно)
 
 - API 35 вместо API 33: образа android-33 на машине нет; поведение package visibility и runtime-разрешений на 13 и 35 регулируется одними правилами (Android 11+ / 13+), но полевой тест на Android 13 + VAG + полноценный Android Auto остаётся обязательным.
@@ -78,7 +99,10 @@ Read-back по скиллу smoke-test: `adb install -r` → `pm path` → `adb 
 - Диалог выдачи `CAR_VENDOR_EXTENSION` от провайдера в этой среде не наблюдался (мост падает раньше); проверен только факт вызова `CarStatsClient.requestPermissions` без блокировки системного batch.
 - Эффект уведомлений алармов проверен вживую на мок-провайдере (§7: масло, порог 70, публикация и авто-dismiss). Уведомление по оборотам двигателя (`EngineSpeedMonitor`) вживую не triggering-лось: мок держит обороты ниже порога; покрыто юнит-тестами.
 - Мок-провайдер и отключённый мост — состояние тестовой среды эмулятора, не код приложения; на релизный APK не влияют.
+- Мок Torque (§8) покрывает нашу интеграцию с `ITorqueService`; настоящий Torque Pro против ELM327-эмулятора (Ircama, TCP 35000 → WiFi-адаптер 10.0.2.2) — следующий шаг, требует входа пользователя в Google Play и покупки Pro (plugin API только в Pro). Физический BT/CAN-уровень (pairing, обрывы, клоны ELM327, тайминги шины) на эмуляторе не покрывается ничем.
+- Тест-сборка моста (§9) не покрывает транспорт GMS/AA; реальная сессия ExLAP с магнитолой MIB2 проверяется только полевым тестом или железным стендом (ESP32 + MIB2).
+- Финальное состояние эмулятора: официальный мост v2.4 возвращён и отключён (`disabled-user`), мок Torque и mock-vex отключены, демо-режим включён для просмотра (`16-final-demo-state.png`). Краш моста `DynamicApiFactory` в этой среде — известное ограничение заглушки Android Auto (§4), не приложения.
 
 ## Итог
 
-RC1, RC2, RC4 подтверждены вживую на эмуляторе API 35 с установленным мостом aauto-vex-vag v2.4. Живая цепочка телеметрии и эффект уведомлений подтверждены end-to-end на мок-провайдере (§6–7). Остальные изменения покрыты компиляцией, 15/15 юнит-тестами, lint (0 ошибок), i18n-паритетом и независимой верификацией (cycle 3 ACCEPT). Evidence: файлы `03…10` в этом каталоге.
+RC1, RC2, RC4 подтверждены вживую на эмуляторе API 35 с установленным мостом aauto-vex-vag v2.4. Плюс RC9 и RC10 (§8) — два реальных бага Torque-пути, объясняющих «в машине адаптер не работает» на Android 12+: краш холодного старта и bind без `BIND_AUTO_CREATE`; оба исправлены и проверены вживую на моке ITorqueService. Внутренности моста (сессии ExLAP, авторизация, схема, единицы) проверены вживую на тест-сборке с симулятором головной единицы (§9). Живая цепочка телеметрии и эффект уведомлений подтверждены end-to-end (§6–9). Остальные изменения покрыты компиляцией, 15/15 юнит-тестами, lint (0 ошибок), i18n-паритетом и независимой верификацией (cycle 3 ACCEPT). Evidence: файлы `03…16` в этом каталоге. Непокрытое: транспорт GMS/AA, физическая шина VAG и OBD2-адаптер — полевой тест или железный стенд.

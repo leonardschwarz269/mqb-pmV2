@@ -1278,10 +1278,17 @@ public class DashboardFragment extends CarFragment {
     private void startTorque() {
         Intent intent = new Intent();
         intent.setClassName("org.prowl.torque", "org.prowl.torque.remote.TorqueService");
-        getContext().startService(intent);
+        try {
+            getContext().startService(intent);
+        } catch (IllegalStateException | SecurityException e) {
+            // Android 12+: фоновый старт сервиса чужого пакета запрещён
+            // (BackgroundServiceStartNotAllowedException extends IllegalStateException).
+            // bindService ниже с BIND_AUTO_CREATE сам поднимет сервис.
+            Log.w(TAG, "Torque startService skipped: " + e.getMessage());
+        }
         Log.d(TAG, "Torque start");
 
-        boolean successfulBind = getContext().bindService(intent, torqueConnection, 0);
+        boolean successfulBind = getContext().bindService(intent, torqueConnection, Context.BIND_AUTO_CREATE);
         if (successfulBind) {
             torqueBind = true;
             Log.d("HU", "Connected to torque service!");
