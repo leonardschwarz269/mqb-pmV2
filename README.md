@@ -67,7 +67,7 @@
 |---|---|---|
 | Сборка Debug и Release (R8) | Пройдено | Gradle `8.11.1`, `targetSdk 35`, `apksigner verify` подтверждён |
 | Android Lint (`:app:lintDebug`) | Пройдено | `0` ошибок (`Error`/`Fatal`) |
-| Юнит-тесты (`:app:testDebugUnitTest`) | Пройдено | 5 наборов, 10/10 тестов (`AlarmMonitor`, `ConfigBackupManager`, `DemoTelemetryProvider`, `TorqueMib3Profile`, `ModernArcGaugeFormatting`) |
+| Юнит-тесты (`:app:testDebugUnitTest`) | Пройдено | 8 наборов, 15/15 тестов (`AlarmMonitor`, `ConfigBackupManager`, `DemoTelemetryProvider`, `TorqueMib3Profile`, `ModernArcGaugeFormatting`, `AndroidManifestQueriesTest`, `EngineSpeedMonitorKeyTest`, `TelemetryNumbersTest`) |
 | Паритет локализации EN/RU | Пройдено | `scripts/check_i18n.py`: 0 пропусков и расхождений |
 | Эмулятор Android 14/15 (`release APK`) | Пройдено | 8 живых сценариев UI, обновление поверх, SAF-экспорт JSON, полный цикл секундомера, `0` фатальных исключений в `logcat` |
 | Проекция Android Auto (DHU / ГУ) и живые ЭБУ | Требует полевого теста | На x86_64-эмуляторе Google Play блокирует обновление системной заглушки Android Auto; финальная проверка проекции (`MainCarActivity`) и живых датчиков `ExLAP` / `Torque Pro` выполняется на физическом смартфоне и автомобиле VAG |
@@ -77,6 +77,8 @@
 ## Установка и первичный запуск
 
 1. Скачайте подписанный `MQB-Monitor-v1.0.0-release.apk` из раздела [Releases](../../releases) и сверьте SHA-256 по `SHA256SUMS.txt`.
+
+   > Исправление Android 13/ExLAP описано ниже пока не вошло в опубликованный v1.0.0. Для проверки фикса соберите release из ветки `fix/android13-exlap-aauto` (`:app:assembleRelease`); релизный APK будет обновлён отдельно.
 2. Установите APK на смартфон Android и предоставьте запрошенные приложением разрешения.
 3. **Для просмотра на телефоне без автомобиля**: откройте приложение, нажмите «Экран Coolwalk», затем «Живой экран авто».
 4. **Для отображения в Android Auto на магнитоле**:
@@ -87,8 +89,20 @@
      adb install -i com.android.vending MQB-Monitor-v1.0.0-release.apk
      ```
 5. **Подключение телеметрии**:
-   - **MIB2 / MIB2.5**: установите [aauto-vex-vag](https://github.com/martoreto/aauto-vex-vag/) и выберите источник «Авто» или «VAG ExLAP».
-   - **MIB3**: установите **Torque Pro**, включите полный доступ для плагинов в настройках Torque, подключите OBD2-адаптер и выберите источник «Torque Pro OBD2» (в приложении доступна встроенная «Памятка по MIB3»).
+   - **MIB2 / MIB2.5**: установите **aauto-vex-vag v2.4** (`aauto-vex-vag-2.4.apk`, package `de.vw.exlap.android`, versionCode 2400) и выберите источник «Авто» или «VAG ExLAP». Другие версии моста не проверялись.
+   - **MIB3**: установите **Torque Pro**, включите полный доступ для плагинов в настройках Torque, подключите OBD2-адаптер и выберите источник «Torque Pro OBD2» (в приложении доступна встроенная «Памятка по MIB3»). ExLAP на MIB3 недоступен; `TorqueMib3Profile` — это набор PID для Torque (проверен юнит-тестами), а не второй канал телеметрии в приложении.
+
+### Диагностика: приложение открывается, но данных нет (Android 13)
+
+1. Убедитесь, что установлен **aauto-vex-vag v2.4** именно с package `de.vw.exlap.android`. Это другой app id, чем java-пакет сервиса `com.github.martoreto.aauto.vex.vag.ExlapCarStatsService`. На Android 11+ (включая 13) мост виден только благодаря объявлениям `<queries>`: `de.vw.exlap.android` и action `com.github.martoreto.aauto.vex.CAR_STATS_PROVIDER`.
+2. Выдайте разрешения: `POST_NOTIFICATIONS` (Android 13), `BLUETOOTH_CONNECT` (Android 12+), локацию (если включена). `com.google.android.gms.permission.CAR_VENDOR_EXTENSION` выдаёт Android Auto; приложение запрашивает его через `CarStatsClient.requestPermissions()`, а не системным диалогом разрешений.
+3. Проверьте, что в Android Auto включены режим разработчика и «Неизвестные источники», и что **сам aauto-vex-vag** тоже виден в Android Auto. Без Android Auto и совместимой VAG-машины ExLAP-сессии не будет.
+4. Снимите логи и найдите строку `VEX providers visible: N` (тег `CarStatsService`):
+   ```bash
+   adb logcat -d | findstr /C:"CarStatsClient" /C:"CarStatsService" /C:"CarModeService" /C:"AndroidRuntime"
+   ```
+   `VEX providers visible: 0` означает, что мост не установлен или не виден через `<queries>`: счётчик считает `PackageManager.queryIntentServices`, а не проверяет разрешения. `Binding to ...` подтверждает `bindService`. Если подключение есть, а `onNewMeasurements` не приходят — проверьте ExLAP-сессию и прошивку ГУ (известная проблема `Unparseable date` в aauto-vex-vag).
+5. Для MIB3 ExLAP недоступен: используйте Torque Pro + OBD2; проверьте `BLUETOOTH_CONNECT` и полный доступ плагинов в Torque.
 
 ---
 

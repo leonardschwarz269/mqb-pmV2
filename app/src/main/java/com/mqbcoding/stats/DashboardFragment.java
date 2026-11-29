@@ -260,7 +260,7 @@ public class DashboardFragment extends CarFragment {
     private final CarStatsClient.Listener mCarStatsListener = new CarStatsClient.Listener() {
         @Override
         public void onNewMeasurements(String provider, Date timestamp, Map<String, Object> values) {
-            mLastMeasurements.putAll(values);
+            mLastMeasurements.putAll(TelemetryNumbers.normalize(values));
 
             postUpdate();
 
@@ -278,17 +278,28 @@ public class DashboardFragment extends CarFragment {
     private final ServiceConnection mVexServiceConnection = new ServiceConnection() {
         @Override
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+            if (!(iBinder instanceof CarStatsService.CarStatsBinder)) {
+                Log.w(TAG, "ServiceConnected with unexpected binder");
+                return;
+            }
             CarStatsService.CarStatsBinder carStatsBinder = (CarStatsService.CarStatsBinder) iBinder;
             Log.i(TAG, "ServiceConnected");
             mStatsClient = carStatsBinder.getStatsClient();
-            mLastMeasurements = mStatsClient.getMergedMeasurements();
+            if (mStatsClient == null) {
+                Log.w(TAG, "CarStatsClient is not ready");
+                return;
+            }
+            mLastMeasurements = TelemetryNumbers.normalize(mStatsClient.getMergedMeasurements());
             mStatsClient.registerListener(mCarStatsListener);
             doUpdate();
         }
 
         @Override
         public void onServiceDisconnected(ComponentName componentName) {
-            mStatsClient.unregisterListener(mCarStatsListener);
+            if (mStatsClient != null) {
+                mStatsClient.unregisterListener(mCarStatsListener);
+                mStatsClient = null;
+            }
             Log.i(TAG, "ServiceDisconnected");
         }
     };
@@ -635,7 +646,7 @@ public class DashboardFragment extends CarFragment {
         useGoogleGeocoding = sharedPreferences.getBoolean("useGoogleGeocoding", false);
         forceGoogleGeocoding = sharedPreferences.getBoolean("forceGoogleGeocoding", false);
         sourceLocation = sharedPreferences.getString("locationSourceData","Geocoding");
-        fueltanksize = Float.parseFloat(sharedPreferences.getString("fueltanksize", "50"));
+        fueltanksize = TelemetryNumbers.safeFloat(sharedPreferences.getString("fueltanksize", "50"), 50f);
 
         float speedLeft = MaxspeedLeft[dashboardNum];
         float speedCenter = MaxspeedCenter[dashboardNum];
@@ -1312,19 +1323,31 @@ public class DashboardFragment extends CarFragment {
         Log.i(TAG, "onDeactivate");
         updateTimer.cancel();
 
-        mStatsClient.unregisterListener(mCarStatsListener);
-        getContext().unbindService(mVexServiceConnection);
+        if (mStatsClient != null) {
+            mStatsClient.unregisterListener(mCarStatsListener);
+            mStatsClient = null;
+        }
+        try {
+            getContext().unbindService(mVexServiceConnection);
+        } catch (IllegalArgumentException e) {
+            Log.w(TAG, "VEX service was not bound", e);
+        }
         if (useGoogleGeocoding) {
-            getContext().unbindService(mGeocodingServiceConnection);
+            try {
+                getContext().unbindService(mGeocodingServiceConnection);
+            } catch (IllegalArgumentException e) {
+                Log.w(TAG, "Geocoding service was not bound", e);
+            }
         }
 
-        if (torqueBind)
+        if (torqueBind) {
             try {
                 getContext().unbindService(torqueConnection);
                 stopTorque();
-            } catch (Exception E) {
-                throw E;
+            } catch (Exception e) {
+                Log.w(TAG, "Unable to unbind Torque service", e);
             }
+        }
 
 
         LocalBroadcastManager.getInstance(getContext())

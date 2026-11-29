@@ -60,7 +60,7 @@ public class OilTempMonitor implements CarStatsClient.Listener {
 
     private void readPreferences(SharedPreferences preferences) {
         mIsEnabled = preferences.getBoolean(PREF_ENABLED, true);
-        mHighThreshold = Float.parseFloat(preferences.getString(PREF_THRESHOLD, "70"));
+        mHighThreshold = TelemetryNumbers.safeFloat(preferences.getString(PREF_THRESHOLD, "70"), 70f);
         mLowThreshold = mHighThreshold - HYSTERESIS;
         if (!mIsEnabled) {
             mHandler.post(mDismissNotification);
@@ -114,9 +114,10 @@ public class OilTempMonitor implements CarStatsClient.Listener {
             return;
         }
         if (values.containsKey(EXLAP_KEY)) {
-            Float measurement = (Float) values.get(EXLAP_KEY);
-            Log.d(TAG, "Oil: " + (measurement == null ? "NONE" : measurement));
-            if (measurement == null) {
+            Object raw = values.get(EXLAP_KEY);
+            float measurement = TelemetryNumbers.safeFloat(raw, Float.NaN);
+            Log.d(TAG, "Oil: " + raw);
+            if (Float.isNaN(measurement)) {
                 mState = State.UNKNOWN;
             } else if (mState == State.UNKNOWN && measurement >= mHighThreshold) {
                 mState = State.TEMP_REACHED;

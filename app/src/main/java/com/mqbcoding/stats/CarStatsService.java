@@ -77,7 +77,12 @@ public class CarStatsService extends CarModeService {
         mWheelStateMonitor = new WheelStateMonitor(this, new Handler());
         mStatsClient.registerListener(mWheelStateMonitor);
 
-        mStatsClient.start();
+        try {
+            Log.i(TAG, "VEX providers visible: " + CarStatsClient.getProviderInfos(this).size());
+            mStatsClient.start();
+        } catch (Exception e) {
+            Log.e(TAG, "Unable to start CarStatsClient", e);
+        }
     }
 
     @Override
@@ -122,7 +127,11 @@ public class CarStatsService extends CarModeService {
         }
 
         if (mStatsClient != null) {
-            mStatsClient.stop();
+            try {
+                mStatsClient.stop();
+            } catch (Exception e) {
+                Log.w(TAG, "Unable to stop CarStatsClient", e);
+            }
             mStatsClient = null;
         }
 

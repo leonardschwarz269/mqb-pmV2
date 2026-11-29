@@ -63,7 +63,7 @@ class WheelStateMonitor implements CarStatsClient.Listener {
 
     @Override
     public void onNewMeasurements(String provider, Date timestamp, Map<String, Object> values) {
-        mLastMeasurements.putAll(values);
+        mLastMeasurements.putAll(TelemetryNumbers.normalize(values));
         postUpdate();
     }
 

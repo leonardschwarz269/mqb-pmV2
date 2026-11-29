@@ -64,8 +64,10 @@ public class GeocodeLocationService extends Service {
 
     @Override
     public void onDestroy() {
-        geocodingTimer.cancel();
-        geocodingTimer = null;
+        if (geocodingTimer != null) {
+            geocodingTimer.cancel();
+            geocodingTimer = null;
+        }
         super.onDestroy();
     }
 
@@ -105,8 +107,12 @@ public class GeocodeLocationService extends Service {
             Location lastLocation = null;
             int lastAltitude = 0;
             try {
-                lastLocation = mLocationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
-                lastAltitude = (int) lastLocation.getAltitude();
+                if (mLocationManager != null) {
+                    lastLocation = mLocationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+                }
+                if (lastLocation != null) {
+                    lastAltitude = (int) lastLocation.getAltitude();
+                }
                 Log.d(TAG,"Received location: " + lastLocation);
                 Log.d(TAG,"Received Altitude: " + lastAltitude);
             } catch (SecurityException ex) {

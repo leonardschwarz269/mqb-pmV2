@@ -10,11 +10,14 @@ import android.content.IntentFilter;
 import android.content.pm.ServiceInfo;
 import android.content.res.Configuration;
 import android.os.Build;
+import android.util.Log;
 
 import androidx.annotation.CallSuper;
 import androidx.core.content.ContextCompat;
 
 public abstract class CarModeService extends Service {
+
+    private static final String TAG = "CarModeService";
 
     private boolean mForegroundStarted;
 
@@ -44,11 +47,8 @@ public abstract class CarModeService extends Service {
     @Override
     @CallSuper
     public int onStartCommand(Intent intent, int flags, int startId) {
-        UiModeManager uiModeManager = (UiModeManager) getSystemService(Context.UI_MODE_SERVICE);
-        if (uiModeManager != null && uiModeManager.getCurrentModeType() != Configuration.UI_MODE_TYPE_CAR) {
-            stopSelf();
-        }
-
+        // FGS должен быть объявлен до stopSelf(): на Android 12+ вызов
+        // startForegroundService без timely startForeground приводит к крашу.
         if (!mForegroundStarted) {
             try {
                 Notification notification = buildNotification();
@@ -61,9 +61,15 @@ public abstract class CarModeService extends Service {
                 }
                 mForegroundStarted = true;
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.e(TAG, "Unable to start foreground service", e);
                 mForegroundStarted = false;
+                return START_NOT_STICKY;
             }
+        }
+
+        UiModeManager uiModeManager = (UiModeManager) getSystemService(Context.UI_MODE_SERVICE);
+        if (uiModeManager != null && uiModeManager.getCurrentModeType() != Configuration.UI_MODE_TYPE_CAR) {
+            stopSelf(startId);
         }
 
         return START_STICKY;

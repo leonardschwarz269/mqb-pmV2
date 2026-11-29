@@ -271,14 +271,15 @@ public class ReadingsViewFragment extends CarFragment {
     private final CarStatsClient.Listener mCarStatsListener = new CarStatsClient.Listener() {
         @Override
         public void onNewMeasurements(String provider, Date timestamp, final Map<String, Object> values) {
+            Map<String, Object> normalized = TelemetryNumbers.normalize(values);
             if (mOmitEmptyEntries) {
-                for (Map.Entry<String, Object> item : values.entrySet()) {
+                for (Map.Entry<String, Object> item : normalized.entrySet()) {
                     if (item.getValue() != null && !item.getValue().toString().isEmpty()) {
                         mLastMeasurements.put(item.getKey(), item.getValue());
                     }
                 }
             } else {
-                mLastMeasurements.putAll(values);
+                mLastMeasurements.putAll(normalized);
             }
         }
 
@@ -295,7 +296,7 @@ public class ReadingsViewFragment extends CarFragment {
             Log.i(TAG, "ServiceConnected");
             CarStatsService.CarStatsBinder carStatsBinder = (CarStatsService.CarStatsBinder) iBinder;
             mStatsClient = carStatsBinder.getStatsClient();
-            mLastMeasurements.putAll(mStatsClient.getMergedMeasurements());
+            mLastMeasurements.putAll(TelemetryNumbers.normalize(mStatsClient.getMergedMeasurements()));
             mStatsClient.registerListener(mCarStatsListener);
         }
 
