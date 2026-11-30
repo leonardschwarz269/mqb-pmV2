@@ -47,6 +47,41 @@ def main():
     if "(DSG)" in full or "DSG" in full:
         errors.append(f"RU element_gearboxOilTemperature={full!r}")
 
+    gauges = ET.parse(os.path.join(RES, "layout", "layout_dashboard_gauges.xml")).getroot()
+    for n in range(1, 5):
+        key = f"value_Element{n}"
+        tv = None
+        for node in gauges.iter("TextView"):
+            if node.attrib.get(f"{ANDROID}id", "").endswith(key):
+                tv = node
+                break
+        if tv is None:
+            errors.append(f"{key}: not found")
+            continue
+        if tv.attrib.get(f"{ANDROID}layout_width") != "96dp":
+            errors.append(f"{key}: layout_width={tv.attrib.get(f'{ANDROID}layout_width')}")
+        if tv.attrib.get(f"{ANDROID}textSize") != "11sp":
+            errors.append(f"{key}: textSize={tv.attrib.get(f'{ANDROID}textSize')}")
+        if tv.attrib.get(f"{ANDROID}maxLines") != "1":
+            errors.append(f"{key}: maxLines missing")
+        if tv.attrib.get(f"{ANDROID}ellipsize") != "end":
+            errors.append(f"{key}: ellipsize missing")
+
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    arrays = ET.parse(os.path.join(RES, "values", "arrays.xml")).getroot()
+    small_values = []
+    for arr in arrays.findall("string-array"):
+        if arr.attrib.get("name") == "TextDataElementsValues":
+            small_values = [i.text for i in arr.findall("item")]
+    src = open(os.path.join(base, "app", "src", "main", "java", "com", "mqbcoding",
+                            "stats", "DashboardFragment.java"), encoding="utf-8").read()
+    import re
+    body = src[src.index("private void updateElement"):]
+    cases = set(re.findall(r'case "([^"]+)"', body))
+    for value in small_values:
+        if value not in cases:
+            errors.append(f"small sensor value not rendered: {value}")
+
     if errors:
         print("UI POLISH CHECK FAILED:")
         for e in errors:

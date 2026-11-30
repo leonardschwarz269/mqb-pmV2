@@ -3217,6 +3217,12 @@ public class DashboardFragment extends CarFragment {
                         value.setText(String.format(Locale.US, FORMAT_NO_DECIMALS, mPowermeter));
                     }
                     break;
+                case "blinking_State":
+                    Object blinkingState = mLastMeasurements.get(queryElement);
+                    if (blinkingState != null) {
+                        value.setText(String.valueOf(blinkingState));
+                    }
+                    break;
 
                 // eco values
                 case "EcoHMI_Score.AvgShort":
