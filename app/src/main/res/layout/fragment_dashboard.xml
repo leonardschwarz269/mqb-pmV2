@@ -32,7 +32,7 @@
         android:text=""
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
-        android:textSize="16sp"
+        android:textSize="18sp"
         app:layout_constraintEnd_toStartOf="@id/textTitleElement"
         app:layout_constraintStart_toEndOf="@id/titleIcon2"
         app:layout_constraintTop_toTopOf="parent" />
@@ -46,7 +46,7 @@
         android:gravity="center"
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
-        android:textSize="16sp"
+        android:textSize="18sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -89,7 +89,7 @@
         android:text=""
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
-        android:textSize="15sp"
+        android:textSize="17sp"
         app:layout_constraintStart_toEndOf="@id/titleIcon3"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -114,7 +114,7 @@
         android:text=""
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
-        android:textSize="15sp"
+        android:textSize="17sp"
         app:layout_constraintStart_toEndOf="@id/titleIcon4"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -139,7 +139,7 @@
         android:text=""
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
-        android:textSize="16sp"
+        android:textSize="18sp"
         app:layout_constraintEnd_toStartOf="@id/textSourceBadge"
         app:layout_constraintTop_toTopOf="parent" />
 

@@ -1,12 +1,12 @@
-# MQB Монитор v1.0.0 (MQB Performance Monitor V2)
+# MQB Монитор v1.0.3 (MQB Performance Monitor V2)
 
-Модернизированная версия приложения телеметрии для автомобилей концерна VAG (Volkswagen, Audi, Skoda, Seat, Cupra) на базе открытого проекта [jilleb/mqb-pm](https://github.com/jilleb/mqb-pm). Релиз `v1.0.0` переведён на современный стек Android 13–15 (`targetSdk 35`), адаптирован под интерфейс Android Auto Coolwalk, полностью переведён на русский язык и поддерживает работу как со штатной шиной MIB2/MIB2.5 (`ExLAP`), так и с мультимедиа MIB3 через связку `Torque Pro` + OBD2-адаптер.
+Модернизированная версия приложения телеметрии для автомобилей концерна VAG (Volkswagen, Audi, Skoda, Seat, Cupra) на базе открытого проекта [jilleb/mqb-pm](https://github.com/jilleb/mqb-pm). Релиз `v1.0.3` переведён на современный стек Android 13–15 (`targetSdk 35`), адаптирован под интерфейс Android Auto Coolwalk, полностью переведён на русский язык и поддерживает работу как со штатной шиной MIB2/MIB2.5 (`ExLAP`), так и с мультимедиа MIB3 через связку `Torque Pro` + OBD2-адаптер. В `v1.0.2` исправлены два бага Torque-пути на Android 12+: падение при холодном старте из-за фонового `startService` и соединение без `BIND_AUTO_CREATE`, из-за которого датчики оставались пустыми даже с установленным Torque Pro. В `v1.0.3` по отзыву заказчика увеличен шрифт верхней строки и подпись датчика КПП изменена на «Масло КПП».
 
 > *English summary:* Modernized fork of `jilleb/mqb-pm` upgraded to Gradle 8.11 / AGP 8.7.3 / `targetSdk 35` / AndroidX, with a responsive Android Auto Coolwalk Digital Cockpit UI, 100% RU/EN localization, MIB3 telemetry mode via Torque Pro OBD2, threshold alarms, JSON settings backup, and an on-device Car UI simulator.
 
 ---
 
-## Состав релиза v1.0.0
+## Состав релиза v1.0.3
 
 ### 1. Платформа и совместимость (Android 7.0 – Android 15)
 - Миграция с устаревшего стека 2019 года на Gradle `8.11.1`, AGP `8.7.3`, Kotlin `1.9.25`, Java 17, AndroidX, `minSdk 24`, `compileSdk 35`, `targetSdk 35`.
@@ -67,16 +67,19 @@
 |---|---|---|
 | Сборка Debug и Release (R8) | Пройдено | Gradle `8.11.1`, `targetSdk 35`, `apksigner verify` подтверждён |
 | Android Lint (`:app:lintDebug`) | Пройдено | `0` ошибок (`Error`/`Fatal`) |
-| Юнит-тесты (`:app:testDebugUnitTest`) | Пройдено | 5 наборов, 10/10 тестов (`AlarmMonitor`, `ConfigBackupManager`, `DemoTelemetryProvider`, `TorqueMib3Profile`, `ModernArcGaugeFormatting`) |
+| Юнит-тесты (`:app:testDebugUnitTest`) | Пройдено | 8 наборов, 15/15 тестов (`AlarmMonitor`, `ConfigBackupManager`, `DemoTelemetryProvider`, `TorqueMib3Profile`, `ModernArcGaugeFormatting`, `AndroidManifestQueriesTest`, `EngineSpeedMonitorKeyTest`, `TelemetryNumbersTest`) |
 | Паритет локализации EN/RU | Пройдено | `scripts/check_i18n.py`: 0 пропусков и расхождений |
 | Эмулятор Android 14/15 (`release APK`) | Пройдено | 8 живых сценариев UI, обновление поверх, SAF-экспорт JSON, полный цикл секундомера, `0` фатальных исключений в `logcat` |
+| Runtime-проверка фикса Android 13 (эмулятор API 35 + мост v2.4) | Пройдено | A/B: старый APK — 0 провайдеров и 0 `Binding to`; фикс — `VEX providers visible: 1` + bind/connect; живой диалог `POST_NOTIFICATIONS` → `granted=true`; FGS в car-режиме (`isForeground=true`, уведомление канала `car`); отчёт `docs/EMULATOR_ANDROID13_FIX_SMOKE.md` |
 | Проекция Android Auto (DHU / ГУ) и живые ЭБУ | Требует полевого теста | На x86_64-эмуляторе Google Play блокирует обновление системной заглушки Android Auto; финальная проверка проекции (`MainCarActivity`) и живых датчиков `ExLAP` / `Torque Pro` выполняется на физическом смартфоне и автомобиле VAG |
 
 ---
 
 ## Установка и первичный запуск
 
-1. Скачайте подписанный `MQB-Monitor-v1.0.0-release.apk` из раздела [Releases](../../releases) и сверьте SHA-256 по `SHA256SUMS.txt`.
+1. Скачайте подписанный `MQB-Monitor-v1.0.3-release.apk` из раздела [Releases](../../releases) и сверьте SHA-256 по `SHA256SUMS.txt`.
+
+   > Начиная с `v1.0.1` в опубликованный релиз входит исправление Android 13/ExLAP: видимость моста `aauto-vex-vag` через `<queries>`, порядок запроса разрешений, устойчивость foreground-сервиса и разбора телеметрии. В `v1.0.2` добавлены исправления холодного старта и bind сервиса Torque на Android 12+, в `v1.0.3` — правки верхней строки и подписи датчика КПП. Обновление встаёт поверх `v1.0.0` и предыдущих версий без удаления данных (тот же сертификат подписи).
 2. Установите APK на смартфон Android и предоставьте запрошенные приложением разрешения.
 3. **Для просмотра на телефоне без автомобиля**: откройте приложение, нажмите «Экран Coolwalk», затем «Живой экран авто».
 4. **Для отображения в Android Auto на магнитоле**:
@@ -84,11 +87,23 @@
    - В меню `⋮` -> «Для разработчиков» включите **«Неизвестные источники»**.
    - На некоторых прошивках Android 14–15 Android Auto скрывает приложения, установленные из файлового менеджера; в этом случае установите APK через `KingInstaller` или с ПК командой:
      ```bash
-     adb install -i com.android.vending MQB-Monitor-v1.0.0-release.apk
+     adb install -i com.android.vending MQB-Monitor-v1.0.3-release.apk
      ```
 5. **Подключение телеметрии**:
-   - **MIB2 / MIB2.5**: установите [aauto-vex-vag](https://github.com/martoreto/aauto-vex-vag/) и выберите источник «Авто» или «VAG ExLAP».
-   - **MIB3**: установите **Torque Pro**, включите полный доступ для плагинов в настройках Torque, подключите OBD2-адаптер и выберите источник «Torque Pro OBD2» (в приложении доступна встроенная «Памятка по MIB3»).
+   - **MIB2 / MIB2.5**: установите **aauto-vex-vag v2.4** (`aauto-vex-vag-2.4.apk`, package `de.vw.exlap.android`, versionCode 2400) и выберите источник «Авто» или «VAG ExLAP». Другие версии моста не проверялись.
+   - **MIB3**: установите **Torque Pro**, включите полный доступ для плагинов в настройках Torque, подключите OBD2-адаптер и выберите источник «Torque Pro OBD2» (в приложении доступна встроенная «Памятка по MIB3»). ExLAP на MIB3 недоступен; `TorqueMib3Profile` — это набор PID для Torque (проверен юнит-тестами), а не второй канал телеметрии в приложении.
+
+### Диагностика: приложение открывается, но данных нет (Android 13)
+
+1. Убедитесь, что установлен **aauto-vex-vag v2.4** именно с package `de.vw.exlap.android`. Это другой app id, чем java-пакет сервиса `com.github.martoreto.aauto.vex.vag.ExlapCarStatsService`. На Android 11+ (включая 13) мост виден только благодаря объявлениям `<queries>`: `de.vw.exlap.android` и action `com.github.martoreto.aauto.vex.CAR_STATS_PROVIDER`.
+2. Выдайте разрешения: `POST_NOTIFICATIONS` (Android 13), `BLUETOOTH_CONNECT` (Android 12+), локацию (если включена). `com.google.android.gms.permission.CAR_VENDOR_EXTENSION` выдаёт Android Auto; приложение запрашивает его через `CarStatsClient.requestPermissions()`, а не системным диалогом разрешений.
+3. Проверьте, что в Android Auto включены режим разработчика и «Неизвестные источники», и что **сам aauto-vex-vag** тоже виден в Android Auto. Без Android Auto и совместимой VAG-машины ExLAP-сессии не будет.
+4. Снимите логи и найдите строку `VEX providers visible: N` (тег `CarStatsService`):
+   ```bash
+   adb logcat -d | findstr /C:"CarStatsClient" /C:"CarStatsService" /C:"CarModeService" /C:"AndroidRuntime"
+   ```
+   `VEX providers visible: 0` означает, что мост не установлен или не виден через `<queries>`: счётчик считает `PackageManager.queryIntentServices`, а не проверяет разрешения. `Binding to ...` подтверждает `bindService`. Если подключение есть, а `onNewMeasurements` не приходят — проверьте ExLAP-сессию и прошивку ГУ (известная проблема `Unparseable date` в aauto-vex-vag).
+5. Для MIB3 ExLAP недоступен: используйте Torque Pro + OBD2; проверьте `BLUETOOTH_CONNECT` и полный доступ плагинов в Torque. На Android 12+ лог холодного старта должен содержать `Torque startService skipped` (фоновый старт запрещён системой) и `Connected to torque service!`, а в logcat мок-сервиса или Torque — вызовы `getValueForPid`. Если `getValueForPid` нет, соединение не установлено.
 
 ---
 

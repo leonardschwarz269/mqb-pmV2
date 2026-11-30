@@ -1,0 +1,381 @@
+﻿11-29 18:24:15.505  8378  8378 D CarStatsClient: Binding to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService
+11-29 18:24:15.523   611   647 I ActivityManager: Start proc 8409:de.vw.exlap.android/u0a215 for service {de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService}
+11-29 18:24:15.709  8378  8378 D CarStatsClient: Binding to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService
+11-29 18:24:15.768  8378  8378 D OilTempMonitor: Dismissing oil temperature notification
+11-29 18:24:16.097  8378  8378 V CarStatsClient: Connected to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService
+11-29 18:24:16.109  8409  8409 I ExlapBench: Simulator service created
+11-29 18:24:16.118  8409  8409 I ExlapBench: registerListener
+11-29 18:24:16.129  8409  8409 I ExlapBench: onConnected sent to listener
+11-29 18:24:16.129  8409  8409 D ExlapReader: Starting connection, session id is zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7
+11-29 18:24:16.130  8409  8409 D ExlapReader: -> EXLAP: <ExlapConnectionRequest session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7" />
+11-29 18:24:16.131  8409  8409 I ExlapBench: ConnectionRequest session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 -> ConnectionReturn connected=true + Init
+11-29 18:24:16.138  8409  8409 D ExlapReader: <- EXLAP: <ExlapConnectionReturn session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7" connected="true"/>
+11-29 18:24:16.147  8409  8409 I ExlapReader: Connected to EXLAP server
+11-29 18:24:16.148  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Status><Init/></Status></ExlapStatement>
+11-29 18:24:16.149  8409  8409 D ExlapReader: Got <Init/>
+11-29 18:24:16.149  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="42"><Protocol version="1" returnCapabilities="true"/></Req></ExlapStatement>
+11-29 18:24:16.172  8409  8409 I ExlapBench: Protocol req id=42 -> Capabilities
+11-29 18:24:16.174  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="42"><Capabilities><Capability name="x"/></Capabilities></Rsp></ExlapStatement>
+11-29 18:24:16.175  8409  8409 D ExlapReader: Got <Capabilities/>
+11-29 18:24:16.175  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="43"><Authenticate phase="challenge"/></Req></ExlapStatement>
+11-29 18:24:16.181  8409  8409 I ExlapBench: Authenticate challenge req id=43 -> Challenge nonce=Y/N7H4G1eZYI7zpzCY8oMg==
+11-29 18:24:16.182  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="43"><Challenge nonce="Y/N7H4G1eZYI7zpzCY8oMg=="/></Rsp></ExlapStatement>
+11-29 18:24:16.184  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="44"><Authenticate phase="response" user="RSE_3-DE1400" cnonce="PVyXPEx1GF/Nj3cTbyJi1w==" digest="TPqZ5yhOUzjOXl0IC+SkMsIMjQS3JyGMGwA+YLy5Xog="/></Req></ExlapStatement>
+11-29 18:24:16.186  8409  8409 I ExlapBench: Authenticate response user=RSE_3-DE1400 digest OK -> empty Rsp (success)
+11-29 18:24:16.186  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="44"/></ExlapStatement>
+11-29 18:24:16.187  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="45"><Dir/></Req></ExlapStatement>
+11-29 18:24:16.187  8409  8409 I ExlapBench: Dir req id=45 -> UrlList (7 urls)
+11-29 18:24:16.188  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="45"><UrlList><Match url="oilTemperature"/><Match url="engineSpeed"/><Match url="vehicleSpeed"/><Match url="currentGear"/><Match url="relChargingAirPressure"/><Match url="gearboxOilTemperature"/><Match url="vehicleSpeed.unit"/></UrlList></Rsp></ExlapStatement>
+11-29 18:24:16.189  8409  8409 I ExlapReader: Discovered 7 URLs
+11-29 18:24:16.190  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="46"><Interface url="oilTemperature"/></Req></ExlapStatement>
+11-29 18:24:16.191  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="47"><Interface url="engineSpeed"/></Req></ExlapStatement>
+11-29 18:24:16.191  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="48"><Interface url="vehicleSpeed"/></Req></ExlapStatement>
+11-29 18:24:16.192  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="49"><Interface url="currentGear"/></Req></ExlapStatement>
+11-29 18:24:16.192  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="50"><Interface url="relChargingAirPressure"/></Req></ExlapStatement>
+11-29 18:24:16.192  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="51"><Interface url="gearboxOilTemperature"/></Req></ExlapStatement>
+11-29 18:24:16.192  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="52"><Interface url="vehicleSpeed.unit"/></Req></ExlapStatement>
+11-29 18:24:16.193  8409  8409 I ExlapBench: Interface req id=46 url=oilTemperature -> Object
+11-29 18:24:16.193  8409  8409 I ExlapBench: Interface req id=47 url=engineSpeed -> Object
+11-29 18:24:16.198  8409  8409 I ExlapBench: Interface req id=48 url=vehicleSpeed -> Object
+11-29 18:24:16.199  8409  8409 I ExlapBench: Interface req id=49 url=currentGear -> Object
+11-29 18:24:16.200  8409  8409 I ExlapBench: Interface req id=50 url=relChargingAirPressure -> Object
+11-29 18:24:16.200  8409  8409 I ExlapBench: Interface req id=51 url=gearboxOilTemperature -> Object
+11-29 18:24:16.201  8409  8409 I ExlapBench: Interface req id=52 url=vehicleSpeed.unit -> Object
+11-29 18:24:16.202  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="46"><!--@description Bench value oilTemperature--><Object url="oilTemperature"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:24:16.203  8409  8409 D ExlapReader: oilTemperature: FLOAT
+11-29 18:24:16.244  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="oilTemperature" description="Bench value oilTemperature"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:24:16.245  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="47"><!--@description Bench value engineSpeed--><Object url="engineSpeed"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:24:16.246  8409  8409 D ExlapReader: engineSpeed: FLOAT
+11-29 18:24:16.255  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="engineSpeed" description="Bench value engineSpeed"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:24:16.256  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="48"><!--@description Bench value vehicleSpeed--><Object url="vehicleSpeed"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:24:16.257  8409  8409 D ExlapReader: vehicleSpeed: FLOAT
+11-29 18:24:16.259  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="vehicleSpeed" description="Bench value vehicleSpeed"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:24:16.263  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="49"><!--@description Current gear--><Object url="currentGear"><Text name="value"/></Object></Rsp></ExlapStatement>
+11-29 18:24:16.263  8409  8409 D ExlapReader: currentGear: STRING
+11-29 18:24:16.264  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="currentGear" description="Current gear"><Text name="value"/></Object>
+11-29 18:24:16.265  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="50"><!--@description Bench value relChargingAirPressure--><Object url="relChargingAirPressure"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:24:16.266  8409  8409 D ExlapReader: relChargingAirPressure: FLOAT
+11-29 18:24:16.268  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="relChargingAirPressure" description="Bench value relChargingAirPressure"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:24:16.268  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="51"><!--@description Bench value gearboxOilTemperature--><Object url="gearboxOilTemperature"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:24:16.271  8409  8409 D ExlapReader: gearboxOilTemperature: FLOAT
+11-29 18:24:16.272  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="gearboxOilTemperature" description="Bench value gearboxOilTemperature"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:24:16.278  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Rsp id="52"><!--@description Speed unit--><Object url="vehicleSpeed.unit"><Text name="value"/></Object></Rsp></ExlapStatement>
+11-29 18:24:16.279  8409  8409 D ExlapReader: vehicleSpeed.unit: STRING
+11-29 18:24:16.281  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="vehicleSpeed.unit" description="Speed unit"><Text name="value"/></Object>
+11-29 18:24:16.283  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="53"><Subscribe url="oilTemperature" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:24:16.283  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="54"><Subscribe url="engineSpeed" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:24:16.284  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="55"><Subscribe url="vehicleSpeed" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:24:16.284  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="56"><Subscribe url="currentGear" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:24:16.285  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="57"><Subscribe url="relChargingAirPressure" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:24:16.285  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="58"><Subscribe url="gearboxOilTemperature" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:24:16.289  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7"><Req id="59"><Subscribe url="vehicleSpeed.unit" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:24:16.291  8409  8409 D ExlapCarStatsService: New schema.
+11-29 18:24:16.295  8409  8409 I ExlapBench: Subscribe session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 url=oilTemperature (total 1)
+11-29 18:24:16.297  8409  8409 I ExlapBench: Subscribe session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 url=engineSpeed (total 2)
+11-29 18:24:16.299  8409  8409 I ExlapBench: Subscribe session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 url=vehicleSpeed (total 3)
+11-29 18:24:16.299  8409  8409 I ExlapBench: Subscribe session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 url=currentGear (total 4)
+11-29 18:24:16.300  8409  8409 I ExlapBench: Subscribe session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 url=relChargingAirPressure (total 5)
+11-29 18:24:16.301  8409  8409 I ExlapBench: Subscribe session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 url=gearboxOilTemperature (total 6)
+11-29 18:24:16.302  8409  8409 I ExlapBench: Subscribe session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 url=vehicleSpeed.unit (total 7)
+11-29 18:24:16.800  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=0 urls=7 ts=2026-11-29T18:24:16.000797+00:00
+11-29 18:24:17.303  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=1 urls=7 ts=2026-11-29T18:24:17.000302+00:00
+11-29 18:24:17.313  8378  8393 D OilTempMonitor: Oil: 60.0
+11-29 18:24:17.806  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=2 urls=7 ts=2026-11-29T18:24:17.000805+00:00
+11-29 18:24:17.807  8378  8393 D OilTempMonitor: Oil: 61.0
+11-29 18:24:18.309  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=3 urls=7 ts=2026-11-29T18:24:18.000308+00:00
+11-29 18:24:18.310  8378  8393 D OilTempMonitor: Oil: 62.0
+11-29 18:24:18.811  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=4 urls=7 ts=2026-11-29T18:24:18.000811+00:00
+11-29 18:24:18.812  8378  8393 D OilTempMonitor: Oil: 63.0
+11-29 18:24:19.315  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=5 urls=7 ts=2026-11-29T18:24:19.000314+00:00
+11-29 18:24:19.316  8378  8393 D OilTempMonitor: Oil: 64.0
+11-29 18:24:19.817  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=6 urls=7 ts=2026-11-29T18:24:19.000817+00:00
+11-29 18:24:19.819  8378  8393 D OilTempMonitor: Oil: 65.0
+11-29 18:24:20.320  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=7 urls=7 ts=2026-11-29T18:24:20.000319+00:00
+11-29 18:24:20.322  8378  8400 D OilTempMonitor: Oil: 66.0
+11-29 18:24:20.821  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=8 urls=7 ts=2026-11-29T18:24:20.000821+00:00
+11-29 18:24:20.823  8378  8393 D OilTempMonitor: Oil: 67.0
+11-29 18:24:21.324  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=9 urls=7 ts=2026-11-29T18:24:21.000323+00:00
+11-29 18:24:21.325  8378  8393 D OilTempMonitor: Oil: 68.0
+11-29 18:24:21.826  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=10 urls=7 ts=2026-11-29T18:24:21.000826+00:00
+11-29 18:24:21.829  8378  8400 D OilTempMonitor: Oil: 69.0
+11-29 18:24:22.329  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=11 urls=7 ts=2026-11-29T18:24:22.000328+00:00
+11-29 18:24:22.335  8378  8400 D OilTempMonitor: Oil: 70.0
+11-29 18:24:22.345  8378  8400 W CAR.SUPPORT.LIB.CAR: 	at com.github.martoreto.aauto.vex.CarStatsClient$2.onNewMeasurements(SourceFile:38)
+11-29 18:24:22.346  8378  8400 E CarStatsClient: Error calling listener
+11-29 18:24:22.346  8378  8400 E CarStatsClient: java.lang.NullPointerException: Attempt to invoke virtual method 'void android.support.car.Car.connect()' on a null object reference
+11-29 18:24:22.346  8378  8400 E CarStatsClient: 	at com.mqbcoding.stats.c.a(SourceFile:16)
+11-29 18:24:22.346  8378  8400 E CarStatsClient: 	at com.mqbcoding.stats.s.onNewMeasurements(SourceFile:814)
+11-29 18:24:22.346  8378  8400 E CarStatsClient: 	at com.github.martoreto.aauto.vex.CarStatsClient$2.onNewMeasurements(SourceFile:38)
+11-29 18:24:22.346  8378  8400 E CarStatsClient: 	at com.github.martoreto.aauto.vex.ICarStatsListener$Stub.onTransact(SourceFile:49)
+11-29 18:24:22.346  8378  8400 E CarStatsClient: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+11-29 18:24:22.346  8378  8400 E CarStatsClient: 	at android.os.Binder.execTransact(Binder.java:1444)
+11-29 18:24:22.830  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=12 urls=7 ts=2026-11-29T18:24:22.000829+00:00
+11-29 18:24:22.831  8378  8400 D OilTempMonitor: Oil: 71.0
+11-29 18:24:23.332  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=13 urls=7 ts=2026-11-29T18:24:23.000332+00:00
+11-29 18:24:23.334  8378  8393 D OilTempMonitor: Oil: 72.0
+11-29 18:24:23.835  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=14 urls=7 ts=2026-11-29T18:24:23.000834+00:00
+11-29 18:24:23.838  8378  8393 D OilTempMonitor: Oil: 73.0
+11-29 18:24:24.338  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=15 urls=7 ts=2026-11-29T18:24:24.000337+00:00
+11-29 18:24:24.339  8378  8393 D OilTempMonitor: Oil: 74.0
+11-29 18:24:24.840  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=16 urls=7 ts=2026-11-29T18:24:24.000839+00:00
+11-29 18:24:24.841  8378  8400 D OilTempMonitor: Oil: 75.0
+11-29 18:24:25.342  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=17 urls=7 ts=2026-11-29T18:24:25.000342+00:00
+11-29 18:24:25.343  8378  8393 D OilTempMonitor: Oil: 76.0
+11-29 18:24:25.847  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=18 urls=7 ts=2026-11-29T18:24:25.000846+00:00
+11-29 18:24:25.847  8378  8400 D OilTempMonitor: Oil: 77.0
+11-29 18:24:26.349  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=19 urls=7 ts=2026-11-29T18:24:26.000349+00:00
+11-29 18:24:26.350  8378  8393 D OilTempMonitor: Oil: 78.0
+11-29 18:24:26.850  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=20 urls=7 ts=2026-11-29T18:24:26.000850+00:00
+11-29 18:24:26.851  8378  8393 D OilTempMonitor: Oil: 79.0
+11-29 18:24:27.353  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=21 urls=7 ts=2026-11-29T18:24:27.000353+00:00
+11-29 18:24:27.354  8378  8393 D OilTempMonitor: Oil: 80.0
+11-29 18:24:27.856  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=22 urls=7 ts=2026-11-29T18:24:27.000856+00:00
+11-29 18:24:27.857  8378  8400 D OilTempMonitor: Oil: 81.0
+11-29 18:24:28.357  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=23 urls=7 ts=2026-11-29T18:24:28.000357+00:00
+11-29 18:24:28.358  8378  8393 D OilTempMonitor: Oil: 82.0
+11-29 18:24:28.858  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=24 urls=7 ts=2026-11-29T18:24:28.000858+00:00
+11-29 18:24:28.859  8378  8393 D OilTempMonitor: Oil: 83.0
+11-29 18:24:29.360  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=25 urls=7 ts=2026-11-29T18:24:29.000360+00:00
+11-29 18:24:29.363  8378  8400 D OilTempMonitor: Oil: 84.0
+11-29 18:24:29.864  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=26 urls=7 ts=2026-11-29T18:24:29.000864+00:00
+11-29 18:24:29.866  8378  8400 D OilTempMonitor: Oil: 85.0
+11-29 18:24:30.366  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=27 urls=7 ts=2026-11-29T18:24:30.000366+00:00
+11-29 18:24:30.367  8378  8400 D OilTempMonitor: Oil: 86.0
+11-29 18:24:30.869  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=28 urls=7 ts=2026-11-29T18:24:30.000868+00:00
+11-29 18:24:30.870  8378  8400 D OilTempMonitor: Oil: 87.0
+11-29 18:24:31.371  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=29 urls=7 ts=2026-11-29T18:24:31.000371+00:00
+11-29 18:24:31.372  8378  8400 D OilTempMonitor: Oil: 88.0
+11-29 18:24:31.874  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=30 urls=7 ts=2026-11-29T18:24:31.000874+00:00
+11-29 18:24:31.875  8378  8393 D OilTempMonitor: Oil: 89.0
+11-29 18:24:32.376  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=31 urls=7 ts=2026-11-29T18:24:32.000375+00:00
+11-29 18:24:32.377  8378  8393 D OilTempMonitor: Oil: 90.0
+11-29 18:24:32.879  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=32 urls=7 ts=2026-11-29T18:24:32.000879+00:00
+11-29 18:24:32.881  8378  8393 D OilTempMonitor: Oil: 91.0
+11-29 18:24:33.380  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=33 urls=7 ts=2026-11-29T18:24:33.000380+00:00
+11-29 18:24:33.381  8378  8393 D OilTempMonitor: Oil: 92.0
+11-29 18:24:33.882  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=34 urls=7 ts=2026-11-29T18:24:33.000881+00:00
+11-29 18:24:33.882  8378  8400 D OilTempMonitor: Oil: 93.0
+11-29 18:24:34.383  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=35 urls=7 ts=2026-11-29T18:24:34.000383+00:00
+11-29 18:24:34.385  8378  8393 D OilTempMonitor: Oil: 94.0
+11-29 18:24:34.885  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=36 urls=7 ts=2026-11-29T18:24:34.000885+00:00
+11-29 18:24:34.887  8378  8393 D OilTempMonitor: Oil: 95.0
+11-29 18:24:35.387  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=37 urls=7 ts=2026-11-29T18:24:35.000387+00:00
+11-29 18:24:35.392  8378  8400 D OilTempMonitor: Oil: 96.0
+11-29 18:24:35.888  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=38 urls=7 ts=2026-11-29T18:24:35.000888+00:00
+11-29 18:24:35.889  8378  8393 D OilTempMonitor: Oil: 97.0
+11-29 18:24:36.391  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=39 urls=7 ts=2026-11-29T18:24:36.000391+00:00
+11-29 18:24:36.392  8378  8400 D OilTempMonitor: Oil: 98.0
+11-29 18:24:36.894  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=40 urls=7 ts=2026-11-29T18:24:36.000893+00:00
+11-29 18:24:36.895  8378  8393 D OilTempMonitor: Oil: 99.0
+11-29 18:24:37.397  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=41 urls=7 ts=2026-11-29T18:24:37.000396+00:00
+11-29 18:24:37.398  8378  8400 D OilTempMonitor: Oil: 100.0
+11-29 18:24:37.899  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=42 urls=7 ts=2026-11-29T18:24:37.000898+00:00
+11-29 18:24:37.900  8378  8400 D OilTempMonitor: Oil: 101.0
+11-29 18:24:38.400  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=43 urls=7 ts=2026-11-29T18:24:38.000400+00:00
+11-29 18:24:38.402  8378  8393 D OilTempMonitor: Oil: 102.0
+11-29 18:24:38.901  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=44 urls=7 ts=2026-11-29T18:24:38.000901+00:00
+11-29 18:24:38.902  8378  8393 D OilTempMonitor: Oil: 103.0
+11-29 18:24:39.403  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=45 urls=7 ts=2026-11-29T18:24:39.000403+00:00
+11-29 18:24:39.404  8378  8386 D OilTempMonitor: Oil: 104.0
+11-29 18:24:39.906  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=46 urls=7 ts=2026-11-29T18:24:39.000906+00:00
+11-29 18:24:39.908  8378  8393 D OilTempMonitor: Oil: 105.0
+11-29 18:24:40.408  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=47 urls=7 ts=2026-11-29T18:24:40.000408+00:00
+11-29 18:24:40.410  8378  8393 D OilTempMonitor: Oil: 106.0
+11-29 18:24:40.911  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=48 urls=7 ts=2026-11-29T18:24:40.000911+00:00
+11-29 18:24:40.912  8378  8386 D OilTempMonitor: Oil: 107.0
+11-29 18:24:41.414  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=49 urls=7 ts=2026-11-29T18:24:41.000413+00:00
+11-29 18:24:41.415  8378  8393 D OilTempMonitor: Oil: 108.0
+11-29 18:24:41.916  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=50 urls=7 ts=2026-11-29T18:24:41.000915+00:00
+11-29 18:24:41.917  8378  8393 D OilTempMonitor: Oil: 109.0
+11-29 18:24:42.418  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=51 urls=7 ts=2026-11-29T18:24:42.000417+00:00
+11-29 18:24:42.419  8378  8393 D OilTempMonitor: Oil: 110.0
+11-29 18:24:42.920  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=52 urls=7 ts=2026-11-29T18:24:42.000919+00:00
+11-29 18:24:42.921  8378  8393 D OilTempMonitor: Oil: 111.0
+11-29 18:24:43.423  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=53 urls=7 ts=2026-11-29T18:24:43.000423+00:00
+11-29 18:24:43.424  8378  8393 D OilTempMonitor: Oil: 112.0
+11-29 18:24:43.926  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=54 urls=7 ts=2026-11-29T18:24:43.000926+00:00
+11-29 18:24:43.927  8378  8393 D OilTempMonitor: Oil: 113.0
+11-29 18:24:44.429  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=55 urls=7 ts=2026-11-29T18:24:44.000429+00:00
+11-29 18:24:44.431  8378  8393 D OilTempMonitor: Oil: 114.0
+11-29 18:24:44.933  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=56 urls=7 ts=2026-11-29T18:24:44.000932+00:00
+11-29 18:24:44.935  8378  8393 D OilTempMonitor: Oil: 115.0
+11-29 18:24:45.433  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=57 urls=7 ts=2026-11-29T18:24:45.000433+00:00
+11-29 18:24:45.434  8378  8393 D OilTempMonitor: Oil: 116.0
+11-29 18:24:45.936  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=58 urls=7 ts=2026-11-29T18:24:45.000935+00:00
+11-29 18:24:45.937  8378  8393 D OilTempMonitor: Oil: 117.0
+11-29 18:24:46.437  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=59 urls=7 ts=2026-11-29T18:24:46.000436+00:00
+11-29 18:24:46.438  8378  8393 D OilTempMonitor: Oil: 118.0
+11-29 18:24:46.940  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=60 urls=7 ts=2026-11-29T18:24:46.000940+00:00
+11-29 18:24:46.941  8378  8386 D OilTempMonitor: Oil: 119.0
+11-29 18:24:47.443  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=61 urls=7 ts=2026-11-29T18:24:47.000442+00:00
+11-29 18:24:47.444  8378  8393 D OilTempMonitor: Oil: 120.0
+11-29 18:24:47.945  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=62 urls=7 ts=2026-11-29T18:24:47.000944+00:00
+11-29 18:24:47.945  8378  8393 D OilTempMonitor: Oil: 121.0
+11-29 18:24:48.446  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=63 urls=7 ts=2026-11-29T18:24:48.000445+00:00
+11-29 18:24:48.446  8378  8393 D OilTempMonitor: Oil: 122.0
+11-29 18:24:48.949  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=64 urls=7 ts=2026-11-29T18:24:48.000948+00:00
+11-29 18:24:48.950  8378  8386 D OilTempMonitor: Oil: 123.0
+11-29 18:24:49.451  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=65 urls=7 ts=2026-11-29T18:24:49.000451+00:00
+11-29 18:24:49.452  8378  8393 D OilTempMonitor: Oil: 124.0
+11-29 18:24:49.954  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=66 urls=7 ts=2026-11-29T18:24:49.000953+00:00
+11-29 18:24:49.956  8378  8400 D OilTempMonitor: Oil: 125.0
+11-29 18:24:50.456  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=67 urls=7 ts=2026-11-29T18:24:50.000456+00:00
+11-29 18:24:50.457  8378  8400 D OilTempMonitor: Oil: 126.0
+11-29 18:24:50.958  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=68 urls=7 ts=2026-11-29T18:24:50.000957+00:00
+11-29 18:24:50.959  8378  8400 D OilTempMonitor: Oil: 127.0
+11-29 18:24:51.459  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=69 urls=7 ts=2026-11-29T18:24:51.000459+00:00
+11-29 18:24:51.461  8378  8386 D OilTempMonitor: Oil: 128.0
+11-29 18:24:51.961  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=70 urls=7 ts=2026-11-29T18:24:51.000961+00:00
+11-29 18:24:51.962  8378  8386 D OilTempMonitor: Oil: 129.0
+11-29 18:24:52.463  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=71 urls=7 ts=2026-11-29T18:24:52.000463+00:00
+11-29 18:24:52.464  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:24:52.965  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=72 urls=7 ts=2026-11-29T18:24:52.000965+00:00
+11-29 18:24:52.967  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:24:53.468  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=73 urls=7 ts=2026-11-29T18:24:53.000468+00:00
+11-29 18:24:53.469  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:24:53.970  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=74 urls=7 ts=2026-11-29T18:24:53.000970+00:00
+11-29 18:24:53.971  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:24:54.472  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=75 urls=7 ts=2026-11-29T18:24:54.000472+00:00
+11-29 18:24:54.473  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:24:54.975  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=76 urls=7 ts=2026-11-29T18:24:54.000974+00:00
+11-29 18:24:54.975  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:24:55.478  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=77 urls=7 ts=2026-11-29T18:24:55.000477+00:00
+11-29 18:24:55.479  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:24:55.979  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=78 urls=7 ts=2026-11-29T18:24:55.000979+00:00
+11-29 18:24:55.980  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:24:56.482  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=79 urls=7 ts=2026-11-29T18:24:56.000481+00:00
+11-29 18:24:56.483  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:24:56.985  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=80 urls=7 ts=2026-11-29T18:24:56.000984+00:00
+11-29 18:24:56.986  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:24:57.485  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=81 urls=7 ts=2026-11-29T18:24:57.000485+00:00
+11-29 18:24:57.487  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:24:57.987  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=82 urls=7 ts=2026-11-29T18:24:57.000987+00:00
+11-29 18:24:57.988  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:24:58.489  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=83 urls=7 ts=2026-11-29T18:24:58.000489+00:00
+11-29 18:24:58.490  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:24:58.993  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=84 urls=7 ts=2026-11-29T18:24:58.000992+00:00
+11-29 18:24:58.993  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:24:59.495  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=85 urls=7 ts=2026-11-29T18:24:59.000495+00:00
+11-29 18:24:59.496  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:24:59.996  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=86 urls=7 ts=2026-11-29T18:24:59.000996+00:00
+11-29 18:24:59.997  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:00.498  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=87 urls=7 ts=2026-11-29T18:25:00.000498+00:00
+11-29 18:25:00.499  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:01.002  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=88 urls=7 ts=2026-11-29T18:25:01.000001+00:00
+11-29 18:25:01.003  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:01.503  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=89 urls=7 ts=2026-11-29T18:25:01.000502+00:00
+11-29 18:25:01.503  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:02.005  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=90 urls=7 ts=2026-11-29T18:25:02.000004+00:00
+11-29 18:25:02.006  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:02.507  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=91 urls=7 ts=2026-11-29T18:25:02.000506+00:00
+11-29 18:25:02.508  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:03.010  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=92 urls=7 ts=2026-11-29T18:25:03.000009+00:00
+11-29 18:25:03.010  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:03.510  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=93 urls=7 ts=2026-11-29T18:25:03.000510+00:00
+11-29 18:25:03.511  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:25:04.012  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=94 urls=7 ts=2026-11-29T18:25:04.000011+00:00
+11-29 18:25:04.014  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:04.514  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=95 urls=7 ts=2026-11-29T18:25:04.000514+00:00
+11-29 18:25:04.515  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:05.015  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=96 urls=7 ts=2026-11-29T18:25:05.000015+00:00
+11-29 18:25:05.016  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:05.517  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=97 urls=7 ts=2026-11-29T18:25:05.000517+00:00
+11-29 18:25:05.519  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:06.020  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=98 urls=7 ts=2026-11-29T18:25:06.000020+00:00
+11-29 18:25:06.021  8378  8400 D OilTempMonitor: Oil: 130.0
+11-29 18:25:06.524  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=99 urls=7 ts=2026-11-29T18:25:06.000523+00:00
+11-29 18:25:06.525  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:25:07.026  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=100 urls=7 ts=2026-11-29T18:25:07.000025+00:00
+11-29 18:25:07.027  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:25:07.527  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=101 urls=7 ts=2026-11-29T18:25:07.000527+00:00
+11-29 18:25:07.528  8378  8386 D OilTempMonitor: Oil: 130.0
+11-29 18:25:08.030  8378  8378 D OilTempMonitor: Dismissing oil temperature notification
+11-29 18:25:08.035  8409  8409 I ExlapBench: Dat packet session=zMIbpMLaQRYUcyz8uok0pXQhHb9TidW7 tick=102 urls=7 ts=2026-11-29T18:25:08.000035+00:00
+11-29 18:25:08.035  8409  8409 I ExlapBench: Simulator service destroyed
+11-29 18:25:08.048  8378  8378 D CarStatsClient: Binding to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService
+11-29 18:25:08.083  8378  8378 V CarStatsClient: Connected to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService
+11-29 18:25:08.091  8409  8409 I ExlapBench: Simulator service created
+11-29 18:25:08.092  8409  8409 I ExlapBench: registerListener
+11-29 18:25:08.092  8409  8409 I ExlapBench: onConnected sent to listener
+11-29 18:25:08.092  8409  8409 D ExlapReader: Starting connection, session id is qkqzgygj1DPmBdXAN046Qh6mC3oGcLho
+11-29 18:25:08.092  8409  8409 D ExlapReader: -> EXLAP: <ExlapConnectionRequest session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho" />
+11-29 18:25:08.092  8409  8409 I ExlapBench: ConnectionRequest session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho -> ConnectionReturn connected=true + Init
+11-29 18:25:08.092  8409  8409 D ExlapReader: <- EXLAP: <ExlapConnectionReturn session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho" connected="true"/>
+11-29 18:25:08.092  8409  8409 I ExlapReader: Connected to EXLAP server
+11-29 18:25:08.092  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Status><Init/></Status></ExlapStatement>
+11-29 18:25:08.092  8409  8409 D ExlapReader: Got <Init/>
+11-29 18:25:08.092  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="42"><Protocol version="1" returnCapabilities="true"/></Req></ExlapStatement>
+11-29 18:25:08.092  8409  8409 I ExlapBench: Protocol req id=42 -> Capabilities
+11-29 18:25:08.092  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="42"><Capabilities><Capability name="x"/></Capabilities></Rsp></ExlapStatement>
+11-29 18:25:08.092  8409  8409 D ExlapReader: Got <Capabilities/>
+11-29 18:25:08.092  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="43"><Authenticate phase="challenge"/></Req></ExlapStatement>
+11-29 18:25:08.092  8409  8409 I ExlapBench: Authenticate challenge req id=43 -> Challenge nonce=iuvSmL1mSsQQiLFnH+Tqng==
+11-29 18:25:08.092  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="43"><Challenge nonce="iuvSmL1mSsQQiLFnH+Tqng=="/></Rsp></ExlapStatement>
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="44"><Authenticate phase="response" user="RSE_3-DE1400" cnonce="fR9Y1sq76tjR5JpGrKTKdw==" digest="gEv72b7Vt4hFAvW4EPlk4RrykacImLgvuyBuywj/UhE="/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 I ExlapBench: Authenticate response user=RSE_3-DE1400 digest OK -> empty Rsp (success)
+11-29 18:25:08.093  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="44"/></ExlapStatement>
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="45"><Dir/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 I ExlapBench: Dir req id=45 -> UrlList (7 urls)
+11-29 18:25:08.093  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="45"><UrlList><Match url="oilTemperature"/><Match url="engineSpeed"/><Match url="vehicleSpeed"/><Match url="currentGear"/><Match url="relChargingAirPressure"/><Match url="gearboxOilTemperature"/><Match url="vehicleSpeed.unit"/></UrlList></Rsp></ExlapStatement>
+11-29 18:25:08.093  8409  8409 I ExlapReader: Discovered 7 URLs
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="46"><Interface url="oilTemperature"/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="47"><Interface url="engineSpeed"/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="48"><Interface url="vehicleSpeed"/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="49"><Interface url="currentGear"/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="50"><Interface url="relChargingAirPressure"/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="51"><Interface url="gearboxOilTemperature"/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="52"><Interface url="vehicleSpeed.unit"/></Req></ExlapStatement>
+11-29 18:25:08.093  8409  8409 I ExlapBench: Interface req id=46 url=oilTemperature -> Object
+11-29 18:25:08.093  8409  8409 I ExlapBench: Interface req id=47 url=engineSpeed -> Object
+11-29 18:25:08.093  8409  8409 I ExlapBench: Interface req id=48 url=vehicleSpeed -> Object
+11-29 18:25:08.093  8409  8409 I ExlapBench: Interface req id=49 url=currentGear -> Object
+11-29 18:25:08.093  8409  8409 I ExlapBench: Interface req id=50 url=relChargingAirPressure -> Object
+11-29 18:25:08.093  8409  8409 I ExlapBench: Interface req id=51 url=gearboxOilTemperature -> Object
+11-29 18:25:08.093  8409  8409 I ExlapBench: Interface req id=52 url=vehicleSpeed.unit -> Object
+11-29 18:25:08.094  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="46"><!--@description Bench value oilTemperature--><Object url="oilTemperature"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:25:08.094  8409  8409 D ExlapReader: oilTemperature: FLOAT
+11-29 18:25:08.098  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="oilTemperature" description="Bench value oilTemperature"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:25:08.099  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="47"><!--@description Bench value engineSpeed--><Object url="engineSpeed"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:25:08.099  8409  8409 D ExlapReader: engineSpeed: FLOAT
+11-29 18:25:08.099  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="engineSpeed" description="Bench value engineSpeed"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:25:08.099  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="48"><!--@description Bench value vehicleSpeed--><Object url="vehicleSpeed"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:25:08.099  8409  8409 D ExlapReader: vehicleSpeed: FLOAT
+11-29 18:25:08.100  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="vehicleSpeed" description="Bench value vehicleSpeed"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:25:08.100  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="49"><!--@description Current gear--><Object url="currentGear"><Text name="value"/></Object></Rsp></ExlapStatement>
+11-29 18:25:08.100  8409  8409 D ExlapReader: currentGear: STRING
+11-29 18:25:08.100  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="currentGear" description="Current gear"><Text name="value"/></Object>
+11-29 18:25:08.100  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="50"><!--@description Bench value relChargingAirPressure--><Object url="relChargingAirPressure"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:25:08.100  8409  8409 D ExlapReader: relChargingAirPressure: FLOAT
+11-29 18:25:08.101  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="relChargingAirPressure" description="Bench value relChargingAirPressure"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:25:08.101  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="51"><!--@description Bench value gearboxOilTemperature--><Object url="gearboxOilTemperature"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object></Rsp></ExlapStatement>
+11-29 18:25:08.101  8409  8409 D ExlapReader: gearboxOilTemperature: FLOAT
+11-29 18:25:08.101  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="gearboxOilTemperature" description="Bench value gearboxOilTemperature"><Absolute name="value" unit="┬░C" min="-40" max="150" resolution="0.1"/></Object>
+11-29 18:25:08.101  8409  8409 D ExlapReader: <- EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Rsp id="52"><!--@description Speed unit--><Object url="vehicleSpeed.unit"><Text name="value"/></Object></Rsp></ExlapStatement>
+11-29 18:25:08.101  8409  8409 D ExlapReader: vehicleSpeed.unit: STRING
+11-29 18:25:08.103  8409  8409 I ExlapReader: Interface: <?xml version="1.0" encoding="UTF-8"?><Object url="vehicleSpeed.unit" description="Speed unit"><Text name="value"/></Object>
+11-29 18:25:08.103  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="53"><Subscribe url="oilTemperature" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:25:08.103  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="54"><Subscribe url="engineSpeed" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:25:08.103  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="55"><Subscribe url="vehicleSpeed" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:25:08.103  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="56"><Subscribe url="currentGear" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:25:08.103  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="57"><Subscribe url="relChargingAirPressure" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:25:08.103  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="58"><Subscribe url="gearboxOilTemperature" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:25:08.103  8409  8409 D ExlapReader: -> EXLAP: <ExlapStatement session_id="qkqzgygj1DPmBdXAN046Qh6mC3oGcLho"><Req id="59"><Subscribe url="vehicleSpeed.unit" timeStamp="true"/></Req></ExlapStatement>
+11-29 18:25:08.103  8409  8409 D ExlapCarStatsService: New schema.
+11-29 18:25:08.104  8409  8409 I ExlapBench: Subscribe session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho url=oilTemperature (total 1)
+11-29 18:25:08.104  8409  8409 I ExlapBench: Subscribe session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho url=engineSpeed (total 2)
+11-29 18:25:08.104  8409  8409 I ExlapBench: Subscribe session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho url=vehicleSpeed (total 3)
+11-29 18:25:08.104  8409  8409 I ExlapBench: Subscribe session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho url=currentGear (total 4)
+11-29 18:25:08.104  8409  8409 I ExlapBench: Subscribe session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho url=relChargingAirPressure (total 5)
+11-29 18:25:08.104  8409  8409 I ExlapBench: Subscribe session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho url=gearboxOilTemperature (total 6)
+11-29 18:25:08.104  8409  8409 I ExlapBench: Subscribe session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho url=vehicleSpeed.unit (total 7)
+11-29 18:25:08.605  8409  8409 I ExlapBench: Dat packet session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho tick=0 urls=7 ts=2026-11-29T18:25:08.000605+00:00
+11-29 18:25:09.105  8409  8409 I ExlapBench: Dat packet session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho tick=1 urls=7 ts=2026-11-29T18:25:09.000105+00:00
+11-29 18:25:09.110  8378  8393 D OilTempMonitor: Oil: 60.0
+11-29 18:25:09.606  8409  8409 I ExlapBench: Dat packet session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho tick=2 urls=7 ts=2026-11-29T18:25:09.000606+00:00
+11-29 18:25:09.608  8378  8393 D OilTempMonitor: Oil: 61.0
+11-29 18:25:10.109  8409  8409 I ExlapBench: Dat packet session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho tick=3 urls=7 ts=2026-11-29T18:25:10.000109+00:00
+11-29 18:25:10.110  8378  8470 D OilTempMonitor: Oil: 62.0
+11-29 18:25:10.611  8409  8409 I ExlapBench: Dat packet session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho tick=4 urls=7 ts=2026-11-29T18:25:10.000610+00:00
+11-29 18:25:10.611  8378  8393 D OilTempMonitor: Oil: 63.0
+11-29 18:25:11.113  8409  8409 I ExlapBench: Dat packet session=qkqzgygj1DPmBdXAN046Qh6mC3oGcLho tick=5 urls=7 ts=2026-11-29T18:25:11.000113+00:00
+11-29 18:25:11.114  8378  8470 D OilTempMonitor: Oil: 64.0

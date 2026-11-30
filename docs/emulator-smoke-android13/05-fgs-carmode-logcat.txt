@@ -1,0 +1,33 @@
+﻿
+11-29 14:25:28.056  4620  4620 V CarModeAMR: intent: Intent { act=android.intent.action.BOOT_COMPLETED flg=0x400010 cmp
+=com.mqbcoding.stats/.CarModeActiveMonitoringReceiver }
+11-29 14:25:28.057   611  2203 I ActivityManager: Background started FGS: Allowed [callingPackage: com.mqbcoding.stats;
+ callingUid: 10210; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.mqbcoding.stats/.CarStatsService }; code:
+PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bin
+dFromPackage:null: isBindService:false]
+11-29 14:25:28.059  4620  4620 D CarStatsService: Service starting...
+11-29 14:25:28.062  4620  4620 I CarStatsService: VEX providers visible: 1
+11-29 14:25:28.062  4620  4620 D CarStatsClient: Binding to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.Exla
+pCarStatsService
+11-29 14:25:28.066   611  2203 W ForegroundServiceTypeLoggerModule: Foreground service start for UID: 10210 does not ha
+ve any types
+11-29 14:25:28.069   611   647 I ActivityManager: Start proc 4967:de.vw.exlap.android/u0a211 for service {de.vw.exlap.a
+ndroid/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService}
+11-29 14:25:28.122  4620  4620 V CarStatsClient: Connected to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.Ex
+lapCarStatsService
+11-29 14:25:28.128  4967  4980 E AndroidRuntime: FATAL EXCEPTION: VexProxy
+11-29 14:25:28.133  4620  4620 V CarStatsClient: Disconnected from de.vw.exlap.android/com.github.martoreto.aauto.vex.v
+ag.ExlapCarStatsService
+11-29 14:25:28.134   611   629 W ActivityManager: Scheduling restart of crashed service de.vw.exlap.android/com.github.
+martoreto.aauto.vex.vag.ExlapCarStatsService in 1000ms for connection
+11-29 14:25:29.140   611   647 I ActivityManager: Start proc 4985:de.vw.exlap.android/u0a211 for service {de.vw.exlap.a
+ndroid/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService}
+11-29 14:25:29.172  4620  4620 V CarStatsClient: Connected to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.Ex
+lapCarStatsService
+11-29 14:25:29.179  4985  4998 E AndroidRuntime: FATAL EXCEPTION: VexProxy
+11-29 14:25:29.184  4620  4620 V CarStatsClient: Disconnected from de.vw.exlap.android/com.github.martoreto.aauto.vex.v
+ag.ExlapCarStatsService
+11-29 14:25:29.184   611  1857 W ActivityManager: Scheduling restart of crashed service de.vw.exlap.android/com.github.
+martoreto.aauto.vex.vag.ExlapCarStatsService in 1800000ms for connection
+
+

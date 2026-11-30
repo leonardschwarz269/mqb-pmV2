@@ -1,0 +1,482 @@
+﻿11-29 17:36:26.910  6908  6908 D CarStatsService: Service starting...
+11-29 17:36:26.914  6908  6908 I CarStatsService: VEX providers visible: 1
+11-29 17:36:26.921  6908  6908 D CarStatsClient: Binding to com.mqbcoding.mockvex/.MockVexService
+11-29 17:36:26.931  6830  6830 I MockVexService: Mock VEX provider starting
+11-29 17:36:26.932  6830  6830 I MockVexService: onBind: Intent { act=com.github.martoreto.aauto.vex.CAR_STATS_PROVIDER cmp=com.mqbcoding.mockvex/.MockVexService }
+11-29 17:36:28.722  6908  6908 D CarStatsService: Service stopping.
+11-29 17:36:28.727  6908  6908 D CarStatsService: Service starting...
+11-29 17:36:28.752  6908  6908 I CarStatsService: VEX providers visible: 1
+11-29 17:36:28.754  6908  6908 D CarStatsClient: Binding to com.mqbcoding.mockvex/.MockVexService
+11-29 17:36:28.759  6830  6830 I MockVexService: Mock VEX provider starting
+11-29 17:36:28.761  6830  6830 I MockVexService: onBind: Intent { act=com.github.martoreto.aauto.vex.CAR_STATS_PROVIDER cmp=com.mqbcoding.mockvex/.MockVexService }
+11-29 17:36:28.771  6908  6908 D OilTempMonitor: Dismissing oil temperature notification
+11-29 17:36:28.771  6908  6908 V CarStatsClient: Connected to com.mqbcoding.mockvex/.MockVexService
+11-29 17:36:28.772  6830  6844 I MockVexService: registerListener, total=1
+11-29 17:36:29.272  6908  6938 D OilTempMonitor: Oil: 62.0
+11-29 17:36:29.272  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:29.766  6908  6938 D OilTempMonitor: Oil: 63.0
+11-29 17:36:29.766  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:30.267  6908  6938 D OilTempMonitor: Oil: 64.0
+11-29 17:36:30.267  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:30.769  6908  6938 D OilTempMonitor: Oil: 65.0
+11-29 17:36:30.770  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:31.270  6908  6938 D OilTempMonitor: Oil: 66.0
+11-29 17:36:31.270  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:31.772  6908  6938 D OilTempMonitor: Oil: 67.0
+11-29 17:36:31.772  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:32.274  6908  6919 D OilTempMonitor: Oil: 68.0
+11-29 17:36:32.274  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:32.776  6908  6919 D OilTempMonitor: Oil: 69.0
+11-29 17:36:32.776  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:33.282  6908  6919 D OilTempMonitor: Oil: 70.0
+11-29 17:36:33.294  6908  6919 W CAR.SUPPORT.LIB.CAR: 	at com.github.martoreto.aauto.vex.CarStatsClient$2.onNewMeasurements(SourceFile:38)
+11-29 17:36:33.294  6908  6919 E CarStatsClient: Error calling listener
+11-29 17:36:33.294  6908  6919 E CarStatsClient: java.lang.NullPointerException: Attempt to invoke virtual method 'void android.support.car.Car.connect()' on a null object reference
+11-29 17:36:33.294  6908  6919 E CarStatsClient: 	at com.mqbcoding.stats.c.a(SourceFile:16)
+11-29 17:36:33.294  6908  6919 E CarStatsClient: 	at com.mqbcoding.stats.s.onNewMeasurements(SourceFile:814)
+11-29 17:36:33.294  6908  6919 E CarStatsClient: 	at com.github.martoreto.aauto.vex.CarStatsClient$2.onNewMeasurements(SourceFile:38)
+11-29 17:36:33.294  6908  6919 E CarStatsClient: 	at com.github.martoreto.aauto.vex.ICarStatsListener$Stub.onTransact(SourceFile:49)
+11-29 17:36:33.294  6908  6919 E CarStatsClient: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+11-29 17:36:33.294  6908  6919 E CarStatsClient: 	at android.os.Binder.execTransact(Binder.java:1444)
+11-29 17:36:33.294  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:33.783  6908  6938 D OilTempMonitor: Oil: 71.0
+11-29 17:36:33.783  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:34.284  6908  6938 D OilTempMonitor: Oil: 72.0
+11-29 17:36:34.284  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:34.786  6908  6938 D OilTempMonitor: Oil: 73.0
+11-29 17:36:34.786  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:35.288  6908  6938 D OilTempMonitor: Oil: 74.0
+11-29 17:36:35.288  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:35.790  6908  6919 D OilTempMonitor: Oil: 75.0
+11-29 17:36:35.790  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:36.291  6908  6938 D OilTempMonitor: Oil: 76.0
+11-29 17:36:36.291  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:36.793  6908  6919 D OilTempMonitor: Oil: 77.0
+11-29 17:36:36.793  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:37.295  6908  6919 D OilTempMonitor: Oil: 78.0
+11-29 17:36:37.295  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:37.795  6908  6919 D OilTempMonitor: Oil: 79.0
+11-29 17:36:37.795  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:38.298  6908  6919 D OilTempMonitor: Oil: 80.0
+11-29 17:36:38.298  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:38.800  6908  6938 D OilTempMonitor: Oil: 81.0
+11-29 17:36:38.800  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:39.303  6908  6919 D OilTempMonitor: Oil: 82.0
+11-29 17:36:39.304  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:39.805  6908  6919 D OilTempMonitor: Oil: 83.0
+11-29 17:36:39.805  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:40.306  6908  6938 D OilTempMonitor: Oil: 84.0
+11-29 17:36:40.306  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:40.808  6908  6938 D OilTempMonitor: Oil: 85.0
+11-29 17:36:40.808  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:41.310  6908  6919 D OilTempMonitor: Oil: 86.0
+11-29 17:36:41.310  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:41.812  6908  6919 D OilTempMonitor: Oil: 87.0
+11-29 17:36:41.812  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:42.313  6908  6919 D OilTempMonitor: Oil: 88.0
+11-29 17:36:42.313  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:42.814  6908  6919 D OilTempMonitor: Oil: 89.0
+11-29 17:36:42.814  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:43.317  6908  6938 D OilTempMonitor: Oil: 90.0
+11-29 17:36:43.317  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:43.819  6908  6919 D OilTempMonitor: Oil: 91.0
+11-29 17:36:43.819  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:44.320  6908  6919 D OilTempMonitor: Oil: 92.0
+11-29 17:36:44.321  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:44.822  6908  6919 D OilTempMonitor: Oil: 93.0
+11-29 17:36:44.822  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:45.324  6908  6919 D OilTempMonitor: Oil: 94.0
+11-29 17:36:45.324  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:45.825  6908  6919 D OilTempMonitor: Oil: 95.0
+11-29 17:36:45.825  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:46.325  6908  6919 D OilTempMonitor: Oil: 96.0
+11-29 17:36:46.325  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:46.826  6908  6938 D OilTempMonitor: Oil: 97.0
+11-29 17:36:46.826  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:47.327  6908  6919 D OilTempMonitor: Oil: 98.0
+11-29 17:36:47.327  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:47.828  6908  6919 D OilTempMonitor: Oil: 99.0
+11-29 17:36:47.828  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:48.330  6908  6919 D OilTempMonitor: Oil: 100.0
+11-29 17:36:48.330  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:48.834  6908  6919 D OilTempMonitor: Oil: 101.0
+11-29 17:36:48.835  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:49.337  6908  6919 D OilTempMonitor: Oil: 102.0
+11-29 17:36:49.337  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:49.846  6908  6919 D OilTempMonitor: Oil: 103.0
+11-29 17:36:49.846  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:50.347  6908  6938 D OilTempMonitor: Oil: 104.0
+11-29 17:36:50.347  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:50.851  6908  6938 D OilTempMonitor: Oil: 105.0
+11-29 17:36:50.851  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:51.355  6908  6919 D OilTempMonitor: Oil: 106.0
+11-29 17:36:51.355  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:51.382  6908  6908 D CarStatsService: Service stopping.
+11-29 17:36:51.382  6908  6908 D CarStatsService: Telemetry log completed: /storage/emulated/0/Android/data/com.mqbcoding.stats/files/CarLogs/car-20261129173629.log.gz
+11-29 17:36:51.389  6908  6908 D CarStatsService: Service starting...
+11-29 17:36:51.392  6908  6908 I CarStatsService: VEX providers visible: 1
+11-29 17:36:51.392  6908  6908 D CarStatsClient: Binding to com.mqbcoding.mockvex/.MockVexService
+11-29 17:36:51.397  6908  6908 D OilTempMonitor: Dismissing oil temperature notification
+11-29 17:36:51.397  6830  6830 I MockVexService: Mock VEX provider starting
+11-29 17:36:51.398  6830  6830 I MockVexService: onBind: Intent { act=com.github.martoreto.aauto.vex.CAR_STATS_PROVIDER cmp=com.mqbcoding.mockvex/.MockVexService }
+11-29 17:36:51.407  6908  6908 V CarStatsClient: Connected to com.mqbcoding.mockvex/.MockVexService
+11-29 17:36:51.408  6830  6842 I MockVexService: registerListener, total=1
+11-29 17:36:51.908  6908  6919 D OilTempMonitor: Oil: 62.0
+11-29 17:36:51.909  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:52.406  6908  6938 D OilTempMonitor: Oil: 63.0
+11-29 17:36:52.407  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:52.908  6908  6938 D OilTempMonitor: Oil: 64.0
+11-29 17:36:52.908  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:53.410  6908  6938 D OilTempMonitor: Oil: 65.0
+11-29 17:36:53.410  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:53.912  6908  6916 D OilTempMonitor: Oil: 66.0
+11-29 17:36:53.912  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:54.414  6908  6919 D OilTempMonitor: Oil: 67.0
+11-29 17:36:54.415  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:54.916  6908  6919 D OilTempMonitor: Oil: 68.0
+11-29 17:36:54.916  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:55.421  6908  7003 D OilTempMonitor: Oil: 69.0
+11-29 17:36:55.421  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:55.921  6908  6919 D OilTempMonitor: Oil: 70.0
+11-29 17:36:55.939  6908  6919 W CAR.SUPPORT.LIB.CAR: 	at com.github.martoreto.aauto.vex.CarStatsClient$2.onNewMeasurements(SourceFile:38)
+11-29 17:36:55.939  6908  6919 E CarStatsClient: Error calling listener
+11-29 17:36:55.939  6908  6919 E CarStatsClient: java.lang.NullPointerException: Attempt to invoke virtual method 'void android.support.car.Car.connect()' on a null object reference
+11-29 17:36:55.939  6908  6919 E CarStatsClient: 	at com.mqbcoding.stats.c.a(SourceFile:16)
+11-29 17:36:55.939  6908  6919 E CarStatsClient: 	at com.mqbcoding.stats.s.onNewMeasurements(SourceFile:814)
+11-29 17:36:55.939  6908  6919 E CarStatsClient: 	at com.github.martoreto.aauto.vex.CarStatsClient$2.onNewMeasurements(SourceFile:38)
+11-29 17:36:55.939  6908  6919 E CarStatsClient: 	at com.github.martoreto.aauto.vex.ICarStatsListener$Stub.onTransact(SourceFile:49)
+11-29 17:36:55.939  6908  6919 E CarStatsClient: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+11-29 17:36:55.939  6908  6919 E CarStatsClient: 	at android.os.Binder.execTransact(Binder.java:1444)
+11-29 17:36:55.939  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:56.423  6908  6919 D OilTempMonitor: Oil: 71.0
+11-29 17:36:56.424  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:56.923  6908  6938 D OilTempMonitor: Oil: 72.0
+11-29 17:36:56.923  6908  6938 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:57.426  6908  6919 D OilTempMonitor: Oil: 73.0
+11-29 17:36:57.426  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:57.927  6908  6919 D OilTempMonitor: Oil: 74.0
+11-29 17:36:57.927  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:58.430  6908  6919 D OilTempMonitor: Oil: 75.0
+11-29 17:36:58.430  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:58.931  6908  6916 D OilTempMonitor: Oil: 76.0
+11-29 17:36:58.932  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:59.434  6908  6916 D OilTempMonitor: Oil: 77.0
+11-29 17:36:59.434  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:36:59.937  6908  6919 D OilTempMonitor: Oil: 78.0
+11-29 17:36:59.937  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:00.440  6908  6919 D OilTempMonitor: Oil: 79.0
+11-29 17:37:00.440  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:00.942  6908  6919 D OilTempMonitor: Oil: 80.0
+11-29 17:37:00.942  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:01.444  6908  6916 D OilTempMonitor: Oil: 81.0
+11-29 17:37:01.444  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:01.945  6908  6919 D OilTempMonitor: Oil: 82.0
+11-29 17:37:01.945  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:02.446  6908  6916 D OilTempMonitor: Oil: 83.0
+11-29 17:37:02.446  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:02.948  6908  6919 D OilTempMonitor: Oil: 84.0
+11-29 17:37:02.948  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:03.450  6908  6919 D OilTempMonitor: Oil: 85.0
+11-29 17:37:03.450  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:03.951  6908  6919 D OilTempMonitor: Oil: 86.0
+11-29 17:37:03.951  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:04.452  6908  6919 D OilTempMonitor: Oil: 87.0
+11-29 17:37:04.452  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:04.954  6908  6919 D OilTempMonitor: Oil: 88.0
+11-29 17:37:04.954  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:05.456  6908  6919 D OilTempMonitor: Oil: 89.0
+11-29 17:37:05.457  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:05.958  6908  6919 D OilTempMonitor: Oil: 90.0
+11-29 17:37:05.958  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:06.459  6908  6916 D OilTempMonitor: Oil: 91.0
+11-29 17:37:06.460  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:06.961  6908  6919 D OilTempMonitor: Oil: 92.0
+11-29 17:37:06.962  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:07.464  6908  6916 D OilTempMonitor: Oil: 93.0
+11-29 17:37:07.464  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:07.966  6908  6916 D OilTempMonitor: Oil: 94.0
+11-29 17:37:07.966  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:08.467  6908  6916 D OilTempMonitor: Oil: 95.0
+11-29 17:37:08.468  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:08.970  6908  7003 D OilTempMonitor: Oil: 96.0
+11-29 17:37:08.970  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:09.472  6908  7003 D OilTempMonitor: Oil: 97.0
+11-29 17:37:09.472  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:09.974  6908  6919 D OilTempMonitor: Oil: 98.0
+11-29 17:37:09.974  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:10.476  6908  6919 D OilTempMonitor: Oil: 99.0
+11-29 17:37:10.476  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:10.977  6908  6916 D OilTempMonitor: Oil: 100.0
+11-29 17:37:10.977  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:11.478  6908  6919 D OilTempMonitor: Oil: 101.0
+11-29 17:37:11.478  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:11.980  6908  6919 D OilTempMonitor: Oil: 102.0
+11-29 17:37:11.980  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:12.482  6908  6919 D OilTempMonitor: Oil: 103.0
+11-29 17:37:12.482  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:12.985  6908  6916 D OilTempMonitor: Oil: 104.0
+11-29 17:37:12.985  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:13.486  6908  6916 D OilTempMonitor: Oil: 105.0
+11-29 17:37:13.486  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:13.987  6908  6919 D OilTempMonitor: Oil: 106.0
+11-29 17:37:13.987  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:14.489  6908  6919 D OilTempMonitor: Oil: 107.0
+11-29 17:37:14.489  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:14.992  6908  6916 D OilTempMonitor: Oil: 108.0
+11-29 17:37:14.992  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:15.495  6908  6919 D OilTempMonitor: Oil: 109.0
+11-29 17:37:15.495  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:15.996  6908  6919 D OilTempMonitor: Oil: 110.0
+11-29 17:37:15.996  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:16.498  6908  6919 D OilTempMonitor: Oil: 111.0
+11-29 17:37:16.498  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:17.001  6908  6919 D OilTempMonitor: Oil: 112.0
+11-29 17:37:17.001  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:17.502  6908  6916 D OilTempMonitor: Oil: 113.0
+11-29 17:37:17.502  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:18.003  6908  6919 D OilTempMonitor: Oil: 114.0
+11-29 17:37:18.003  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:18.504  6908  6916 D OilTempMonitor: Oil: 115.0
+11-29 17:37:18.504  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:19.006  6908  6919 D OilTempMonitor: Oil: 116.0
+11-29 17:37:19.006  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:19.507  6908  6919 D OilTempMonitor: Oil: 117.0
+11-29 17:37:19.507  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:20.009  6908  6919 D OilTempMonitor: Oil: 118.0
+11-29 17:37:20.009  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:20.512  6908  6919 D OilTempMonitor: Oil: 119.0
+11-29 17:37:20.512  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:21.014  6908  6916 D OilTempMonitor: Oil: 120.0
+11-29 17:37:21.014  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:21.515  6908  6919 D OilTempMonitor: Oil: 121.0
+11-29 17:37:21.515  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:22.017  6908  6916 D OilTempMonitor: Oil: 122.0
+11-29 17:37:22.017  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:22.519  6908  6916 D OilTempMonitor: Oil: 123.0
+11-29 17:37:22.519  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:23.021  6908  6916 D OilTempMonitor: Oil: 124.0
+11-29 17:37:23.021  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:23.523  6908  6919 D OilTempMonitor: Oil: 125.0
+11-29 17:37:23.523  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:24.026  6908  6916 D OilTempMonitor: Oil: 126.0
+11-29 17:37:24.026  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:24.528  6908  6919 D OilTempMonitor: Oil: 127.0
+11-29 17:37:24.528  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:25.030  6908  6916 D OilTempMonitor: Oil: 128.0
+11-29 17:37:25.031  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:25.533  6908  7003 D OilTempMonitor: Oil: 129.0
+11-29 17:37:25.533  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:26.034  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:26.034  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:26.536  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:26.536  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:27.037  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:27.037  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:27.539  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:27.540  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:28.042  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:28.042  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:28.544  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:28.544  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:29.045  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:29.045  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:29.546  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:29.546  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:30.048  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:30.048  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:30.549  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:30.550  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:31.050  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:31.051  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:31.551  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:31.552  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:32.053  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:32.054  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:32.556  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:32.556  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:33.058  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:33.058  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:33.290  6908  6908 D OilTempMonitor: Dismissing oil temperature notification
+11-29 17:37:33.559  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:33.559  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:34.061  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:34.061  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:34.563  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:34.563  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:35.064  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:35.064  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:35.566  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:35.566  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:36.068  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:36.068  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:36.569  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:36.569  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:37.071  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:37.071  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:37.572  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:37.572  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:38.074  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:38.074  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:38.575  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:38.575  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:39.076  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:39.076  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:39.578  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:39.578  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:40.079  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:40.079  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:40.580  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:40.581  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:41.082  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:41.082  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:41.584  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:41.584  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:42.086  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:42.086  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:42.588  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:42.588  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:43.090  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:43.090  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:43.592  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:43.592  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:44.093  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:44.093  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:44.595  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:44.595  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:45.097  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:45.097  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:45.599  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:45.599  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:46.102  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:46.102  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:46.604  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:46.604  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:47.106  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:47.106  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:47.609  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:47.610  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:48.111  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:48.111  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:48.613  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:48.613  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:49.114  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:49.114  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:49.617  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:49.617  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:50.119  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:50.119  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:50.621  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:50.621  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:51.122  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:51.122  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:51.623  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:51.623  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:52.125  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:52.125  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:52.626  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:52.626  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:53.127  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:53.127  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:53.629  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:53.629  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:54.130  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:54.130  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:54.631  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:37:54.631  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:55.133  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:55.133  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:55.635  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:55.635  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:55.933  6908  6908 D OilTempMonitor: Dismissing oil temperature notification
+11-29 17:37:56.136  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:56.136  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:56.638  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:56.638  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:57.140  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:57.141  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:57.643  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:57.643  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:58.144  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:58.144  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:58.645  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:37:58.645  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:59.147  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:59.147  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:37:59.648  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:37:59.648  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:00.150  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:00.150  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:00.653  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:00.653  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:01.154  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:01.154  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:01.655  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:01.655  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:02.157  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:02.157  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:02.659  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:02.659  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:03.162  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:03.162  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:03.664  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:03.664  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:04.166  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:04.166  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:04.667  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:04.667  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:05.170  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:05.170  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:05.671  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:05.671  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:06.172  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:06.172  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:06.673  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:06.673  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:07.175  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:07.175  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:07.676  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:07.677  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:08.178  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:08.178  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:08.680  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:08.680  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:09.181  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:09.181  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:09.682  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:09.682  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:10.185  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:10.185  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:10.685  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:10.686  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:11.187  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:11.187  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:11.690  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:11.690  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:12.191  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:12.192  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:12.693  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:38:12.694  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:13.195  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:13.195  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:13.696  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:38:13.696  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:14.197  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:38:14.197  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:14.700  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:14.700  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:15.202  6908  6916 D OilTempMonitor: Oil: 130.0
+11-29 17:38:15.202  6908  6916 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:15.704  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:38:15.704  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:16.207  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:16.207  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:16.708  6908  6919 D OilTempMonitor: Oil: 130.0
+11-29 17:38:16.708  6908  6919 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:17.210  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:38:17.210  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:17.711  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:38:17.711  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:18.212  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:38:18.212  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647
+11-29 17:38:18.714  6908  7003 D OilTempMonitor: Oil: 130.0
+11-29 17:38:18.715  6908  7003 I EngineSpeedMonitor: Current gear: 2147483647

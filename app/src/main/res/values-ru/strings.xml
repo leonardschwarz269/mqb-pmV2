@@ -30,7 +30,7 @@
     <string name="element_cycleConsumptionPrimary">Расход за поездку (осн. топливо)</string>
     <string name="element_cycleConsumptionSecondary">Расход за поездку (доп. топливо)</string>
     <string name="element_engineSpeed">Обороты двигателя</string>
-    <string name="element_gearboxOilTemperature">Температура масла КПП (DSG)</string>
+    <string name="element_gearboxOilTemperature">Температура масла КПП</string>
     <string name="element_lateralAcceleration">Боковое ускорение (G)</string>
     <string name="element_longitudinalAcceleration">Продольное ускорение (G)</string>
     <string name="element_navAltitude">Высота над уровнем моря</string>

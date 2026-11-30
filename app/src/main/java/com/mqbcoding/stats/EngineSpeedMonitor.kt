@@ -121,7 +121,11 @@ class EngineSpeedMonitor(private val mContext: Context, private val mHandler: Ha
         }
 
         if (values.containsKey("engineSpeed")) {
-            val measurement = values["engineSpeed"] as? Float ?: -1f
+            val measurement = when (val value = values["engineSpeed"]) {
+                is Number -> value.toFloat()
+                is String -> value.toFloatOrNull() ?: -1f
+                else -> -1f
+            }
 
 
             val newState = when {
@@ -164,7 +168,7 @@ class EngineSpeedMonitor(private val mContext: Context, private val mHandler: Ha
 
         const val PREF_ES_INFORM = "engineSpeedESInform"
         const val PREF_ES_HINT = "engineSpeedESHint"
-        const val PREF_ES_WARN = "engineSpeedESWarm"
+        const val PREF_ES_WARN = "engineSpeedESWarn"
 
         private const val NOTIFICATION_ID = 22
 

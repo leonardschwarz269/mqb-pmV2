@@ -18,9 +18,15 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- aauto-vex-vag v2.4: app id de.vw.exlap.android; java-пакет сервиса
+         com.github.martoreto.aauto.vex.vag НЕ совпадает с app id. На Android 11+
+         PackageManager.queryIntentServices видит только объявленное здесь. -->
     <queries>
+        <package android:name="de.vw.exlap.android" />
         <package android:name="org.prowl.torque" />
-        <package android:name="com.github.martoreto.aauto.vex.vag" />
+        <intent>
+            <action android:name="com.github.martoreto.aauto.vex.CAR_STATS_PROVIDER" />
+        </intent>
     </queries>
 
     <application

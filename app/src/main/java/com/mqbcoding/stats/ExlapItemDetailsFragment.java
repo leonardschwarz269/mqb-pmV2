@@ -159,7 +159,7 @@ public class ExlapItemDetailsFragment extends CarFragment {
             CarStatsService.CarStatsBinder carStatsBinder = (CarStatsService.CarStatsBinder) iBinder;
             mStatsClient = carStatsBinder.getStatsClient();
             mStatsClient.registerListener(mCarStatsListener);
-            Map<String, Object> currentValues = mStatsClient.getMergedMeasurements();
+            Map<String, Object> currentValues = TelemetryNumbers.normalize(mStatsClient.getMergedMeasurements());
             if (currentValues.containsKey(selectedKey)) {
                 currentValue = (String)currentValues.get(selectedKey);
             }

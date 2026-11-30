@@ -1,0 +1,139 @@
+﻿
+11-29 13:56:41.229  3994  3994 D CarStatsService: Service starting...
+11-29 13:56:41.236  3994  3994 I CarStatsService: VEX providers visible: 1
+11-29 13:56:41.237  3994  3994 D CarStatsClient: Binding to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.Exla
+pCarStatsService
+11-29 13:56:41.258   611   647 I ActivityManager: Start proc 4014:de.vw.exlap.android/u0a211 for service {de.vw.exlap.a
+ndroid/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService}
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: FATAL EXCEPTION: VexProxy
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: Process: de.vw.exlap.android, PID: 4014
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: java.lang.RuntimeException: com.google.android.gms.car.b: java.lang.Cl
+assNotFoundException: Didn't find class "com.google.android.gms.car.DynamicApiFactory" on path: DexPathList[[zip file "
+/product/priv-app/AndroidAutoStubPrebuilt/AndroidAutoStubPrebuilt.apk"],nativeLibraryDirectories=[/product/priv-app/And
+roidAutoStubPrebuilt/lib/x86_64, /system/lib64, /system_ext/lib64]]
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at com.google.android.apps.auto.sdk.service.CarServiceLoaderGms.creat
+eApiConnectionInstance(Unknown Source:31)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at com.google.android.apps.auto.sdk.service.CarServiceLoaderGms.conne
+ct(Unknown Source:8)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at android.support.a.a.a(Unknown Source:18)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at com.github.martoreto.aauto.vex.f$1.run(Unknown Source:6)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: Caused by: com.google.android.gms.car.b: java.lang.ClassNotFoundExcept
+ion: Didn't find class "com.google.android.gms.car.DynamicApiFactory" on path: DexPathList[[zip file "/product/priv-app
+/AndroidAutoStubPrebuilt/AndroidAutoStubPrebuilt.apk"],nativeLibraryDirectories=[/product/priv-app/AndroidAutoStubPrebu
+ilt/lib/x86_64, /system/lib64, /system_ext/lib64]]
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at com.google.android.gms.car.a.a(Unknown Source:47)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at com.google.android.apps.auto.sdk.service.CarServiceLoaderGms.creat
+eApiConnectionInstance(Unknown Source:20)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	... 8 more
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.go
+ogle.android.gms.car.DynamicApiFactory" on path: DexPathList[[zip file "/product/priv-app/AndroidAutoStubPrebuilt/Andro
+idAutoStubPrebuilt.apk"],nativeLibraryDirectories=[/product/priv-app/AndroidAutoStubPrebuilt/lib/x86_64, /system/lib64,
+ /system_ext/lib64]]
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java
+:259)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at com.google.android.gms.car.a.b(Unknown Source:18)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	at com.google.android.gms.car.a.a(Unknown Source:0)
+11-29 13:56:41.450  4014  4027 E AndroidRuntime: 	... 9 more
+11-29 13:56:41.497   611   971 W ActivityManager: Scheduling restart of crashed service de.vw.exlap.android/com.github.
+martoreto.aauto.vex.vag.ExlapCarStatsService in 1000ms for connection
+11-29 13:56:42.530   611   647 I ActivityManager: Start proc 4040:de.vw.exlap.android/u0a211 for service {de.vw.exlap.a
+ndroid/com.github.martoreto.aauto.vex.vag.ExlapCarStatsService}
+11-29 13:56:42.545  3994  3994 V CarStatsClient: Connected to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.Ex
+lapCarStatsService
+11-29 13:56:42.546  3994  3994 W CarStatsClient: de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.ExlapCarStatsSe
+rvice: Error registering listener
+11-29 13:56:42.546  3994  3994 W CarStatsClient: android.os.DeadObjectException
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.github.martoreto.aauto.vex.ICarStats$Stub$Proxy.registerListen
+er(SourceFile:31)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.github.martoreto.aauto.vex.CarStatsClient$1.onServiceConnected
+(SourceFile:56)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java
+:2210)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedAp
+k.java:2243)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.Looper.loop(Looper.java:317)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at java.lang.reflect.Method.invoke(Native Method)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(Runtim
+eInit.java:580)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.ExlapCarStatsSe
+rvice: Error getting schema
+11-29 13:56:42.546  3994  3994 W CarStatsClient: android.os.DeadObjectException
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.github.martoreto.aauto.vex.ICarStats$Stub$Proxy.getSchema(Sour
+ceFile:18)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.github.martoreto.aauto.vex.CarStatsClient.updateSchema(SourceF
+ile:41)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.github.martoreto.aauto.vex.CarStatsClient.access$300(SourceFil
+e:1)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.github.martoreto.aauto.vex.CarStatsClient$1.onServiceConnected
+(SourceFile:85)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java
+:2210)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedAp
+k.java:2243)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.os.Looper.loop(Looper.java:317)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at java.lang.reflect.Method.invoke(Native Method)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(Runtim
+eInit.java:580)
+11-29 13:56:42.546  3994  3994 W CarStatsClient: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+11-29 13:56:42.550  3994  3994 V CarStatsClient: Disconnected from de.vw.exlap.android/com.github.martoreto.aauto.vex.v
+ag.ExlapCarStatsService
+11-29 13:56:42.746  3994  3994 V CarStatsClient: Connected to de.vw.exlap.android/com.github.martoreto.aauto.vex.vag.Ex
+lapCarStatsService
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: FATAL EXCEPTION: VexProxy
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: Process: de.vw.exlap.android, PID: 4040
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: java.lang.RuntimeException: com.google.android.gms.car.b: java.lang.Cl
+assNotFoundException: Didn't find class "com.google.android.gms.car.DynamicApiFactory" on path: DexPathList[[zip file "
+/product/priv-app/AndroidAutoStubPrebuilt/AndroidAutoStubPrebuilt.apk"],nativeLibraryDirectories=[/product/priv-app/And
+roidAutoStubPrebuilt/lib/x86_64, /system/lib64, /system_ext/lib64]]
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at com.google.android.apps.auto.sdk.service.CarServiceLoaderGms.creat
+eApiConnectionInstance(Unknown Source:31)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at com.google.android.apps.auto.sdk.service.CarServiceLoaderGms.conne
+ct(Unknown Source:8)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at android.support.a.a.a(Unknown Source:18)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at com.github.martoreto.aauto.vex.f$1.run(Unknown Source:6)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: Caused by: com.google.android.gms.car.b: java.lang.ClassNotFoundExcept
+ion: Didn't find class "com.google.android.gms.car.DynamicApiFactory" on path: DexPathList[[zip file "/product/priv-app
+/AndroidAutoStubPrebuilt/AndroidAutoStubPrebuilt.apk"],nativeLibraryDirectories=[/product/priv-app/AndroidAutoStubPrebu
+ilt/lib/x86_64, /system/lib64, /system_ext/lib64]]
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at com.google.android.gms.car.a.a(Unknown Source:47)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at com.google.android.apps.auto.sdk.service.CarServiceLoaderGms.creat
+eApiConnectionInstance(Unknown Source:20)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	... 8 more
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.go
+ogle.android.gms.car.DynamicApiFactory" on path: DexPathList[[zip file "/product/priv-app/AndroidAutoStubPrebuilt/Andro
+idAutoStubPrebuilt.apk"],nativeLibraryDirectories=[/product/priv-app/AndroidAutoStubPrebuilt/lib/x86_64, /system/lib64,
+ /system_ext/lib64]]
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java
+:259)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at com.google.android.gms.car.a.b(Unknown Source:18)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	at com.google.android.gms.car.a.a(Unknown Source:0)
+11-29 13:56:42.778  4040  4055 E AndroidRuntime: 	... 9 more
+
+

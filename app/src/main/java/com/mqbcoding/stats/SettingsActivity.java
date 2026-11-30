@@ -14,6 +14,7 @@ import android.os.Looper;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.Toast;
 
@@ -41,10 +42,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SettingsActivity extends AppCompatActivity {
+    private static final String TAG = "SettingsActivity";
     private static final int REQUEST_PERMISSIONS = 0;
     private static final int REQUEST_LOCATION_PERMISSION = 5;
 
-    private static final String PERMISSION_CAR_VENDOR_EXTENSION = "com.google.android.gms.permission.CAR_VENDOR_EXTENSION";
     public static final String PREF_LOCATION = "useGoogleGeocoding";
     public static final String PREF_NOTIF_PROMPT_SHOWN = "pref_notif_prompt_shown";
 
@@ -55,6 +56,7 @@ public class SettingsActivity extends AppCompatActivity {
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private boolean mDemoTicking = false;
     private boolean mAlarmTestActive = false;
+    private boolean mVexPermissionsRequested;
 
     private final ActivityResultLauncher<String> mExportLauncher = registerForActivityResult(
             new ActivityResultContracts.CreateDocument("application/json"),
@@ -269,10 +271,6 @@ public class SettingsActivity extends AppCompatActivity {
                 permissionsToRequest.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
             }
         }
-        if (ContextCompat.checkSelfPermission(this, PERMISSION_CAR_VENDOR_EXTENSION)
-                != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(PERMISSION_CAR_VENDOR_EXTENSION);
-        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED) {
@@ -286,19 +284,34 @@ public class SettingsActivity extends AppCompatActivity {
             }
         }
 
+        // CAR_VENDOR_EXTENSION — не обычное runtime-разрешение: его выдаёт Android Auto.
+        // Его запрашивает провайдер через CarStatsClient. Раньше permission лежал в
+        // этом batch, а return пропускал вызов провайдера на Android 13.
+        requestVexProviderPermissions();
+
         if (!permissionsToRequest.isEmpty()) {
             ActivityCompat.requestPermissions(this,
                     permissionsToRequest.toArray(new String[0]),
                     REQUEST_PERMISSIONS);
             return;
         }
-
-        try {
-            CarStatsClient.requestPermissions(this);
-        } catch (Exception ignored) {
-        }
-
         checkLocationPermissions();
+    }
+
+    private void requestVexProviderPermissions() {
+        if (mVexPermissionsRequested) {
+            return;
+        }
+        try {
+            // Провайдера ещё нет — нечего запрашивать и нечего фиксировать флагом.
+            if (CarStatsClient.getProviderInfos(this).isEmpty()) {
+                return;
+            }
+            CarStatsClient.requestPermissions(this);
+            mVexPermissionsRequested = true;
+        } catch (Exception e) {
+            Log.w(TAG, "Unable to request VEX provider permissions", e);
+        }
     }
 
     @Override
@@ -314,6 +327,10 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_PERMISSIONS) {
+            // Локацию запросит onResume после обработки результата, чтобы не держать два диалога одновременно.
+            return;
+        }
         if (requestCode == REQUEST_LOCATION_PERMISSION) {
             if (grantResults.length == 1 && grantResults[0] != PackageManager.PERMISSION_GRANTED) {
                 Toast.makeText(getApplicationContext(),
