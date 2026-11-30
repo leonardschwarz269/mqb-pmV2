@@ -15,7 +15,8 @@
         app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.32">
+        app:layout_constraintWidth_percent="0.32"
+        android:layout_marginEnd="96dp">
 
         <TextView
             android:id="@+id/textTitleLabel1"
@@ -126,7 +127,9 @@
         app:layout_constraintEnd_toStartOf="@+id/constraintClockRight"
         app:layout_constraintStart_toEndOf="@+id/constraintClockLeft"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.34">
+        app:layout_constraintWidth_percent="0.34"
+        android:layout_marginStart="96dp"
+        android:layout_marginEnd="96dp">
 
         <TextView
             android:id="@+id/textTitleLabel2"
@@ -240,7 +243,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/constraintClockCenter"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.32">
+        app:layout_constraintWidth_percent="0.32"
+        android:layout_marginStart="96dp">
 
         <TextView
             android:id="@+id/textTitleLabel3"
@@ -542,12 +546,16 @@
 
     <TextView
         android:id="@+id/value_Element1"
-        android:layout_width="0dp"
+        android:layout_width="96dp"
         android:layout_height="26dp"
         android:layout_marginTop="24dp"
         android:gravity="center"
+        android:singleLine="true"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
+        android:textSize="11sp"
         app:layout_constraintEnd_toStartOf="@+id/constraintClockCenter"
         app:layout_constraintStart_toEndOf="@+id/constraintClockLeft"
         app:layout_constraintTop_toTopOf="parent"
@@ -568,11 +576,15 @@
 
     <TextView
         android:id="@+id/value_Element2"
-        android:layout_width="0dp"
+        android:layout_width="96dp"
         android:layout_height="26dp"
         android:gravity="center"
+        android:singleLine="true"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
+        android:textSize="11sp"
         app:layout_constraintEnd_toStartOf="@+id/constraintClockRight"
         app:layout_constraintStart_toEndOf="@+id/constraintClockCenter"
         app:layout_constraintTop_toTopOf="@+id/value_Element1"
@@ -593,13 +605,14 @@
 
     <TextView
         android:id="@+id/value_Element3"
-        android:layout_width="0dp"
+        android:layout_width="96dp"
         android:layout_height="26dp"
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
+        android:textSize="11sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/constraintClockCenter"
         app:layout_constraintStart_toEndOf="@+id/constraintClockLeft"
@@ -620,11 +633,15 @@
 
     <TextView
         android:id="@+id/value_Element4"
-        android:layout_width="0dp"
+        android:layout_width="96dp"
         android:layout_height="26dp"
         android:gravity="center"
+        android:singleLine="true"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
+        android:textSize="11sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/constraintClockRight"
         app:layout_constraintStart_toEndOf="@+id/constraintClockCenter"
