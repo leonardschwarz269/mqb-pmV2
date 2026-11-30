@@ -91,7 +91,7 @@
     <string name="coolwalk_media_artist">Музыка · Поток</string>
     <string name="label_oil_short">Масло ДВС</string>
     <string name="label_boost_short">Наддув</string>
-    <string name="label_dsg_short">Масло DSG</string>
+    <string name="label_dsg_short">Масло КПП</string>
     <string name="label_coolant_short">ОЖ</string>
     <string name="label_battery_short">АКБ</string>
     <string name="label_torque_short">Момент</string>
