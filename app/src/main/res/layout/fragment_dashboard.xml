@@ -12,8 +12,8 @@
 
     <TextView
         android:id="@+id/titleIcon2"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginTop="4dp"
         android:background="@drawable/ic_world"
         android:visibility="invisible"
@@ -70,8 +70,8 @@
 
     <TextView
         android:id="@+id/titleIcon3"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginStart="8dp"
         android:layout_marginTop="4dp"
         android:background="@drawable/ic_distance"
@@ -95,8 +95,8 @@
 
     <TextView
         android:id="@+id/titleIcon4"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginStart="8dp"
         android:layout_marginTop="4dp"
         android:background="@drawable/ic_measurement"
@@ -120,8 +120,8 @@
 
     <TextView
         android:id="@+id/titleIcon1"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginTop="4dp"
         android:layout_marginEnd="4dp"
         android:background="@drawable/ic_outsidetemperature"

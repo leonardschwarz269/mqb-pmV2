@@ -345,8 +345,8 @@
 
     <TextView
         android:id="@+id/icon_ClockLeft"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="@drawable/ic_oil"
         android:backgroundTint="@color/car_primary"
         android:elevation="5dp"
@@ -361,8 +361,8 @@
 
     <TextView
         android:id="@+id/icon_ClockCenter"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="@drawable/ic_oil"
         android:backgroundTint="@color/car_primary"
         android:elevation="5dp"
@@ -377,8 +377,8 @@
 
     <TextView
         android:id="@+id/icon_ClockRight"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="@drawable/ic_oil"
         android:backgroundTint="@color/car_primary"
         android:elevation="5dp"

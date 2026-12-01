@@ -84,6 +84,34 @@ def main():
             if actual != expected:
                 errors.append(f"{key}: {attr}={actual}, expected {expected}")
 
+    for key in ("icon_ClockLeft", "icon_ClockCenter", "icon_ClockRight"):
+        tv = None
+        for node in gauges.iter("TextView"):
+            if node.attrib.get(f"{ANDROID}id", "").endswith(key):
+                tv = node
+                break
+        if tv is None:
+            errors.append(f"{key}: not found")
+            continue
+        for attr in ("layout_width", "layout_height"):
+            actual = tv.attrib.get(f"{ANDROID}{attr}")
+            if actual != "40dp":
+                errors.append(f"{key}: {attr}={actual}, expected 40dp")
+
+    for key in ("titleIcon1", "titleIcon2", "titleIcon3", "titleIcon4"):
+        tv = None
+        for node in layout.iter("TextView"):
+            if node.attrib.get(f"{ANDROID}id", "").endswith(key):
+                tv = node
+                break
+        if tv is None:
+            errors.append(f"{key}: not found")
+            continue
+        for attr in ("layout_width", "layout_height"):
+            actual = tv.attrib.get(f"{ANDROID}{attr}")
+            if actual != "40dp":
+                errors.append(f"{key}: {attr}={actual}, expected 40dp")
+
     app_ns = "{http://schemas.android.com/apk/res-auto}"
     for clock in ("constraintClockLeft", "constraintClockCenter", "constraintClockRight"):
         for node in gauges.iter("androidx.constraintlayout.widget.ConstraintLayout"):
