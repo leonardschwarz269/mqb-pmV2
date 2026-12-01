@@ -67,6 +67,23 @@ def main():
         if tv.attrib.get(f"{ANDROID}ellipsize") != "end":
             errors.append(f"{key}: ellipsize missing")
 
+    for n in range(1, 5):
+        key = f"icon_Element{n}"
+        tv = None
+        for node in gauges.iter("TextView"):
+            if node.attrib.get(f"{ANDROID}id", "").endswith(key):
+                tv = node
+                break
+        if tv is None:
+            errors.append(f"{key}: not found")
+            continue
+        for attr, expected in (("layout_width", "40dp"),
+                               ("layout_height", "40dp"),
+                               ("textSize", "14sp")):
+            actual = tv.attrib.get(f"{ANDROID}{attr}")
+            if actual != expected:
+                errors.append(f"{key}: {attr}={actual}, expected {expected}")
+
     app_ns = "{http://schemas.android.com/apk/res-auto}"
     for clock in ("constraintClockLeft", "constraintClockCenter", "constraintClockRight"):
         for node in gauges.iter("androidx.constraintlayout.widget.ConstraintLayout"):

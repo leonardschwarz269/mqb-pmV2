@@ -559,13 +559,13 @@
 
     <TextView
         android:id="@+id/icon_Element1"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="@drawable/ic_none"
         android:backgroundTint="@color/car_primary"
         android:gravity="center"
         android:textColor="@android:color/white"
-        android:textSize="12sp"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="@+id/value_Element1"
         app:layout_constraintStart_toStartOf="@+id/value_Element1"
         app:layout_constraintTop_toBottomOf="@+id/value_Element1" />
@@ -588,13 +588,13 @@
 
     <TextView
         android:id="@+id/icon_Element2"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="@drawable/ic_none"
         android:backgroundTint="@color/car_primary"
         android:gravity="center"
         android:textColor="@android:color/white"
-        android:textSize="12sp"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="@+id/value_Element2"
         app:layout_constraintStart_toStartOf="@+id/value_Element2"
         app:layout_constraintTop_toBottomOf="@+id/value_Element2" />
@@ -617,13 +617,13 @@
 
     <TextView
         android:id="@+id/icon_Element3"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="@drawable/ic_none"
         android:backgroundTint="@color/car_primary"
         android:gravity="center"
         android:textColor="@android:color/white"
-        android:textSize="12sp"
+        android:textSize="14sp"
         app:layout_constraintBottom_toTopOf="@+id/value_Element3"
         app:layout_constraintEnd_toEndOf="@+id/value_Element3"
         app:layout_constraintStart_toStartOf="@+id/value_Element3" />
@@ -646,13 +646,13 @@
 
     <TextView
         android:id="@+id/icon_Element4"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="@drawable/ic_none"
         android:backgroundTint="@color/car_primary"
         android:gravity="center"
         android:textColor="@android:color/white"
-        android:textSize="12sp"
+        android:textSize="14sp"
         app:layout_constraintBottom_toTopOf="@+id/value_Element4"
         app:layout_constraintEnd_toEndOf="@+id/value_Element4"
         app:layout_constraintStart_toStartOf="@+id/value_Element4" />
