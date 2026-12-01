@@ -67,6 +67,16 @@ def main():
         if tv.attrib.get(f"{ANDROID}ellipsize") != "end":
             errors.append(f"{key}: ellipsize missing")
 
+    app_ns = "{http://schemas.android.com/apk/res-auto}"
+    for clock in ("constraintClockLeft", "constraintClockCenter", "constraintClockRight"):
+        for node in gauges.iter("androidx.constraintlayout.widget.ConstraintLayout"):
+            if node.attrib.get(f"{ANDROID}id", "").endswith(clock):
+                if node.attrib.get(f"{ANDROID}layout_marginStart") or node.attrib.get(f"{ANDROID}layout_marginEnd"):
+                    errors.append(f"{clock}: main gauge margin added, would shrink gauge")
+                expected_pct = "0.34" if clock == "constraintClockCenter" else "0.32"
+                if node.attrib.get(f"{app_ns}layout_constraintWidth_percent") != expected_pct:
+                    errors.append(f"{clock}: width_percent changed")
+
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     arrays = ET.parse(os.path.join(RES, "values", "arrays.xml")).getroot()
     small_values = []
