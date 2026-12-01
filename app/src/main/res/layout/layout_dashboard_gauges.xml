@@ -15,8 +15,7 @@
         app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.32"
-        android:layout_marginEnd="96dp">
+        app:layout_constraintWidth_percent="0.32">
 
         <TextView
             android:id="@+id/textTitleLabel1"
@@ -127,9 +126,7 @@
         app:layout_constraintEnd_toStartOf="@+id/constraintClockRight"
         app:layout_constraintStart_toEndOf="@+id/constraintClockLeft"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.34"
-        android:layout_marginStart="96dp"
-        android:layout_marginEnd="96dp">
+        app:layout_constraintWidth_percent="0.34">
 
         <TextView
             android:id="@+id/textTitleLabel2"
@@ -243,8 +240,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/constraintClockCenter"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.32"
-        android:layout_marginStart="96dp">
+        app:layout_constraintWidth_percent="0.32">
 
         <TextView
             android:id="@+id/textTitleLabel3"
@@ -610,6 +606,7 @@
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
+        android:singleLine="true"
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
         android:textSize="11sp"
