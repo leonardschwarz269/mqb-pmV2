@@ -552,9 +552,9 @@
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
         android:textSize="11sp"
-        app:layout_constraintEnd_toStartOf="@+id/constraintClockCenter"
-        app:layout_constraintStart_toEndOf="@+id/constraintClockLeft"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/constraintClockLeft"
+        app:layout_constraintEnd_toEndOf="@+id/constraintClockLeft"
+        app:layout_constraintTop_toTopOf="@+id/constraintClockLeft"
         tools:ignore="HardcodedText" />
 
     <TextView
@@ -581,9 +581,9 @@
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
         android:textSize="11sp"
-        app:layout_constraintEnd_toStartOf="@+id/constraintClockRight"
-        app:layout_constraintStart_toEndOf="@+id/constraintClockCenter"
-        app:layout_constraintTop_toTopOf="@+id/value_Element1"
+        app:layout_constraintStart_toStartOf="@+id/constraintClockRight"
+        app:layout_constraintEnd_toEndOf="@+id/constraintClockRight"
+        app:layout_constraintTop_toTopOf="@+id/constraintClockRight"
         tools:ignore="HardcodedText" />
 
     <TextView
@@ -610,9 +610,9 @@
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
         android:textSize="11sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/constraintClockCenter"
-        app:layout_constraintStart_toEndOf="@+id/constraintClockLeft"
+        app:layout_constraintBottom_toBottomOf="@+id/constraintClockLeft"
+        app:layout_constraintStart_toStartOf="@+id/constraintClockLeft"
+        app:layout_constraintEnd_toEndOf="@+id/constraintClockLeft"
         tools:ignore="HardcodedText" />
 
     <TextView
@@ -639,9 +639,9 @@
         android:textAppearance="@style/CarBody2"
         android:textColor="@android:color/white"
         android:textSize="11sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/constraintClockRight"
-        app:layout_constraintStart_toEndOf="@+id/constraintClockCenter"
+        app:layout_constraintBottom_toBottomOf="@+id/constraintClockRight"
+        app:layout_constraintStart_toStartOf="@+id/constraintClockRight"
+        app:layout_constraintEnd_toEndOf="@+id/constraintClockRight"
         tools:ignore="HardcodedText" />
 
     <TextView
