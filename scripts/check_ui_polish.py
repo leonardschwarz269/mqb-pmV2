@@ -122,6 +122,27 @@ def main():
                 if node.attrib.get(f"{app_ns}layout_constraintWidth_percent") != expected_pct:
                     errors.append(f"{clock}: width_percent changed")
 
+    # Classic SpeedView: readouts are bigger than 18sp, unit smaller but readable,
+    # main scale slightly reduced, icons keep room. `sv_speedTextSize` is not `icon_Element*`.
+    for key in ("dial_Left", "dial_Center", "dial_Right"):
+        tv = None
+        for node in gauges.iter():
+            if node.attrib.get(f"{ANDROID}id", "").endswith(key):
+                tv = node
+                break
+        if tv is None:
+            errors.append(f"{key}: not found")
+            continue
+        for attr, expected in ((f"{app_ns}sv_speedTextSize", "22sp"),
+                               (f"{app_ns}sv_unitTextSize", "14sp"),
+                               (f"{app_ns}sv_speedTextPadding", "14dp"),
+                               (f"{app_ns}sv_unitSpeedInterval", "2dp"),
+                               (f"{ANDROID}padding", "16dp"),
+                               (f"{app_ns}layout_constraintDimensionRatio", "1:1")):
+            actual = tv.attrib.get(attr)
+            if actual != expected:
+                errors.append(f"{key}: {attr.split('}')[-1]}={actual}, expected {expected}")
+
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     arrays = ET.parse(os.path.join(RES, "values", "arrays.xml")).getroot()
     small_values = []
@@ -133,6 +154,10 @@ def main():
     import re
     body = src[src.index("private void updateElement"):]
     cases = set(re.findall(r'case "([^"]+)"', body))
+    if "params.width = 40;" in src:
+        errors.append("params.width=40px: icon width must use dp, not raw pixels")
+    if "Math.round(48 * getResources().getDisplayMetrics().density)" in src:
+        errors.append("setupClock icon width 48dp conflicts with 40dp small icons")
     for value in small_values:
         if value not in cases:
             errors.append(f"small sensor value not rendered: {value}")

@@ -5,7 +5,7 @@ plugins {
 
 def versionMajor = 1
 def versionMinor = 0
-def versionPatch = 6
+def versionPatch = 7
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
