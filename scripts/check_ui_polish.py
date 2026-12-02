@@ -133,15 +133,23 @@ def main():
         if tv is None:
             errors.append(f"{key}: not found")
             continue
+        speed_text_padding = "10dp" if key in ("dial_Left", "dial_Right") else "14dp"
         for attr, expected in ((f"{app_ns}sv_speedTextSize", "22sp"),
                                (f"{app_ns}sv_unitTextSize", "14sp"),
-                               (f"{app_ns}sv_speedTextPadding", "14dp"),
+                               (f"{app_ns}sv_speedTextPadding", speed_text_padding),
                                (f"{app_ns}sv_unitSpeedInterval", "2dp"),
                                (f"{ANDROID}padding", "16dp"),
                                (f"{app_ns}layout_constraintDimensionRatio", "1:1")):
             actual = tv.attrib.get(attr)
             if actual != expected:
                 errors.append(f"{key}: {attr.split('}')[-1]}={actual}, expected {expected}")
+
+        if key in ("dial_Left", "dial_Right"):
+            for attr, expected in ((f"{app_ns}sv_speedTextPosition", "CENTER"),
+                                   (f"{app_ns}sv_unitUnderSpeedText", "true")):
+                actual = tv.attrib.get(attr)
+                if actual != expected:
+                    errors.append(f"{key}: {attr.split('}')[-1]}={actual}, expected {expected}")
 
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     arrays = ET.parse(os.path.join(RES, "values", "arrays.xml")).getroot()
@@ -154,6 +162,8 @@ def main():
     import re
     body = src[src.index("private void updateElement"):]
     cases = set(re.findall(r'case "([^"]+)"', body))
+    if 'turnMinMaxTextViewsEnabled(boolean enabled)' not in src or 'enabled && !mModernGaugesActive' not in src:
+        errors.append("maxValuesActive must not re-show textMax* in modern gauges")
     if "params.width = 40;" in src:
         errors.append("params.width=40px: icon width must use dp, not raw pixels")
     if "Math.round(48 * getResources().getDisplayMetrics().density)" in src:

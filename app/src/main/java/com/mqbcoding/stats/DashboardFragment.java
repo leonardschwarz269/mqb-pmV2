@@ -999,9 +999,10 @@ public class DashboardFragment extends CarFragment {
     }
 
     private void turnMinMaxTextViewsEnabled(boolean enabled) {
-        mTextMaxLeft.setVisibility(enabled ? View.VISIBLE : View.INVISIBLE);
-        mTextMaxCenter.setVisibility(enabled ? View.VISIBLE : View.INVISIBLE);
-        mTextMaxRight.setVisibility(enabled ? View.VISIBLE : View.INVISIBLE);
+        boolean visible = enabled && !mModernGaugesActive;
+        mTextMaxLeft.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
+        mTextMaxCenter.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
+        mTextMaxRight.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
     }
 
     private void turnRaysEnabled(boolean enabled) {
