@@ -167,10 +167,11 @@ class ModernArcGaugeView @JvmOverloads constructor(
         val cy = h * 0.47f
         val availW = w - paddingLeft - paddingRight
         val availH = h - paddingTop - paddingBottom
-        val radius = min(availW, availH) * 0.41f
+        val radius = min(availW, availH) * 0.39f
         if (radius <= 8f) return
 
-        val strokeW = (radius * 0.135f).coerceIn(8f, 24f)
+        // Slightly thinner arc leaves more room for readable readouts and small icons.
+        val strokeW = (radius * 0.115f).coerceIn(8f, 18f)
         val activeColor = if (isAlert) Color.parseColor("#EF4444") else p.accent
         val glowColor = if (isAlert) Color.parseColor("#44EF4444") else p.glow
 
@@ -209,7 +210,7 @@ class ModernArcGaugeView @JvmOverloads constructor(
 
         // Soft outer glow + crisp active arc
         glowPaint.color = glowColor
-        glowPaint.strokeWidth = strokeW * 1.45f
+        glowPaint.strokeWidth = strokeW * 1.25f
         canvas.drawArc(arcRect, 135f, sweep, false, glowPaint)
 
         arcPaint.color = activeColor
@@ -245,9 +246,9 @@ class ModernArcGaugeView @JvmOverloads constructor(
 
         // Primary numeric readout
         val mainStr = customValueText ?: formatGaugeValue(currentValue, decimals)
-        var valueSize = radius * 0.50f
+        var valueSize = radius * 0.54f
         valuePaint.textSize = valueSize
-        val maxTextWidth = radius * 1.38f
+        val maxTextWidth = radius * 1.30f
         val measured = valuePaint.measureText(mainStr)
         if (measured > maxTextWidth && measured > 0f) {
             valueSize *= (maxTextWidth / measured)
@@ -259,7 +260,7 @@ class ModernArcGaugeView @JvmOverloads constructor(
 
         // Unit directly under value
         if (unitText.isNotEmpty()) {
-            val unitSize = radius * 0.19f
+            val unitSize = radius * 0.20f
             unitPaint.textSize = unitSize
             unitPaint.color = p.textSecondary
             canvas.drawText(unitText, cx, valueY + unitSize * 1.35f, unitPaint)

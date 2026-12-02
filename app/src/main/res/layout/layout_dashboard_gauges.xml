@@ -40,7 +40,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="?attr/themedDialBackground"
-            android:padding="12dp"
+            android:padding="16dp"
             app:layout_constrainedHeight="true"
             app:layout_constrainedWidth="true"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -49,12 +49,12 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textTitleLabel1"
             app:layout_constraintVertical_bias="0.5"
-            app:sv_speedTextPadding="10dp"
-            app:sv_speedTextSize="18sp"
+            app:sv_speedTextPadding="14dp"
+            app:sv_speedTextSize="22sp"
             app:sv_textColor="@android:color/transparent"
             app:sv_unit=""
-            app:sv_unitSpeedInterval="1dp"
-            app:sv_unitTextSize="11sp" />
+            app:sv_unitSpeedInterval="2dp"
+            app:sv_unitTextSize="14sp" />
 
         <com.github.anastr.speedviewlib.RaySpeedometer
             android:id="@+id/rayLeft"
@@ -151,7 +151,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="?attr/themedDialBackground"
-            android:padding="12dp"
+            android:padding="16dp"
             app:layout_constrainedHeight="true"
             app:layout_constrainedWidth="true"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -161,12 +161,12 @@
             app:layout_constraintTop_toBottomOf="@+id/textTitleLabel2"
             app:layout_constraintVertical_bias="0.5"
             app:sv_maxSpeed="2"
-            app:sv_speedTextPadding="10dp"
-            app:sv_speedTextSize="18sp"
+            app:sv_speedTextPadding="14dp"
+            app:sv_speedTextSize="22sp"
             app:sv_textColor="@android:color/transparent"
             app:sv_unit=""
-            app:sv_unitSpeedInterval="1dp"
-            app:sv_unitTextSize="11sp"
+            app:sv_unitSpeedInterval="2dp"
+            app:sv_unitTextSize="14sp"
             app:sv_withTremble="false" />
 
         <com.github.anastr.speedviewlib.RaySpeedometer
@@ -265,7 +265,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="?attr/themedDialBackground"
-            android:padding="12dp"
+            android:padding="16dp"
             app:layout_constrainedHeight="true"
             app:layout_constrainedWidth="true"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -274,11 +274,11 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textTitleLabel3"
             app:layout_constraintVertical_bias="0.5"
-            app:sv_speedTextPadding="10dp"
-            app:sv_speedTextSize="18sp"
+            app:sv_speedTextPadding="14dp"
+            app:sv_speedTextSize="22sp"
             app:sv_textColor="@android:color/transparent"
-            app:sv_unitSpeedInterval="1dp"
-            app:sv_unitTextSize="11sp" />
+            app:sv_unitSpeedInterval="2dp"
+            app:sv_unitTextSize="14sp" />
 
         <com.github.anastr.speedviewlib.RaySpeedometer
             android:id="@+id/rayRight"

@@ -28,6 +28,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -1958,7 +1959,10 @@ public class DashboardFragment extends CarFragment {
         if (icon.equals("empty")) {
             label.setBackgroundResource(0);
             ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) label.getLayoutParams();
-            params.width = 40;
+            int iconPx = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 40f,
+                    getResources().getDisplayMetrics()));
+            params.width = iconPx;
+            params.height = iconPx;
             label.setLayoutParams(params);
 
         }
@@ -3324,7 +3328,7 @@ public class DashboardFragment extends CarFragment {
         //dynamically scale the icon_space in case there's only an icon, and no text
         if (!iconText.equals("") && resId == resIdEmpty) {
             ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) icon.getLayoutParams();
-            params.width = Math.round(48 * getResources().getDisplayMetrics().density);
+            params.width = Math.round(40 * getResources().getDisplayMetrics().density);
             icon.setLayoutParams(params);
         }
 
