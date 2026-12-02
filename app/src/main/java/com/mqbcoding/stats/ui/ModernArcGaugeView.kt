@@ -46,6 +46,7 @@ class ModernArcGaugeView @JvmOverloads constructor(
     private var peakText: String = ""
     private var customValueText: String? = null
     private var isAlert: Boolean = false
+    private var showPeak: Boolean = false
     private var showInnerTicks: Boolean = true
 
     private val bgCirclePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -156,6 +157,14 @@ class ModernArcGaugeView @JvmOverloads constructor(
         }
     }
 
+    /** Показывать ли максимум (peak-метку и строку «макс.»), управляется настройкой maxValuesActive. */
+    fun setShowPeak(show: Boolean) {
+        if (showPeak != show) {
+            showPeak = show
+            invalidate()
+        }
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val w = width.toFloat()
@@ -217,9 +226,9 @@ class ModernArcGaugeView @JvmOverloads constructor(
         arcPaint.strokeWidth = strokeW
         canvas.drawArc(arcRect, 135f, sweep, false, arcPaint)
 
-        // Peak marker dot along ring
+        // Peak marker dot along ring (только при включённом показе максимумов)
         peakValue?.let { pv ->
-            if (pv > currentValue && pv <= maxValue * 1.05f) {
+            if (shouldDrawPeak(showPeak, pv, currentValue, maxValue)) {
                 val peakRatio = normalizeProgress(pv, minValue, maxValue)
                 val peakRad = Math.toRadians((135f + peakRatio * 270f).toDouble())
                 dotPaint.color = if (isAlert) Color.parseColor("#FCA5A5") else p.textSecondary
@@ -280,7 +289,7 @@ class ModernArcGaugeView @JvmOverloads constructor(
             val labelY = cy + radius * 0.86f
             canvas.drawText(labelText, cx, labelY, labelPaint)
 
-            if (peakText.isNotEmpty()) {
+            if (peakText.isNotEmpty() && showPeak) {
                 val peakSize = radius * 0.145f
                 peakPaint.textSize = peakSize
                 peakPaint.color = p.textMuted
@@ -294,6 +303,18 @@ class ModernArcGaugeView @JvmOverloads constructor(
         fun normalizeProgress(value: Float, min: Float, max: Float): Float {
             if (value.isNaN() || value.isInfinite() || max <= min) return 0f
             return ((value - min) / (max - min)).coerceIn(0f, 1f)
+        }
+
+        /**
+         * Рисовать ли peak-метку на кольце. Управляется настройкой maxValuesActive (showPeak):
+         * при выключенном показе максимумов метка не рисуется. Метка только если пик выше текущего
+         * и не далеко за пределом шкалы.
+         */
+        @JvmStatic
+        fun shouldDrawPeak(showPeak: Boolean, peakValue: Float, currentValue: Float, maxValue: Float): Boolean {
+            if (!showPeak) return false
+            if (peakValue.isNaN() || peakValue.isInfinite()) return false
+            return peakValue > currentValue && peakValue <= maxValue * 1.05f
         }
 
         @JvmStatic
