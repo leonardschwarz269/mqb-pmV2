@@ -49,12 +49,14 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textTitleLabel1"
             app:layout_constraintVertical_bias="0.5"
-            app:sv_speedTextPadding="14dp"
+            app:sv_speedTextPadding="10dp"
+            app:sv_speedTextPosition="CENTER"
             app:sv_speedTextSize="22sp"
             app:sv_textColor="@android:color/transparent"
             app:sv_unit=""
             app:sv_unitSpeedInterval="2dp"
-            app:sv_unitTextSize="14sp" />
+            app:sv_unitTextSize="14sp"
+            app:sv_unitUnderSpeedText="true" />
 
         <com.github.anastr.speedviewlib.RaySpeedometer
             android:id="@+id/rayLeft"
@@ -274,11 +276,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textTitleLabel3"
             app:layout_constraintVertical_bias="0.5"
-            app:sv_speedTextPadding="14dp"
+            app:sv_speedTextPadding="10dp"
+            app:sv_speedTextPosition="CENTER"
             app:sv_speedTextSize="22sp"
             app:sv_textColor="@android:color/transparent"
             app:sv_unitSpeedInterval="2dp"
-            app:sv_unitTextSize="14sp" />
+            app:sv_unitTextSize="14sp"
+            app:sv_unitUnderSpeedText="true" />
 
         <com.github.anastr.speedviewlib.RaySpeedometer
             android:id="@+id/rayRight"
@@ -661,14 +665,14 @@
         android:id="@+id/textMaxLeft"
         android:layout_width="wrap_content"
         android:layout_height="26dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="4dp"
         android:drawableStart="@drawable/ic_max_text"
         android:elevation="1dp"
         android:gravity="center"
         android:text=""
         android:textColor="@android:color/white"
         android:textSize="18sp"
-        app:layout_constraintBottom_toBottomOf="@+id/constraintClockLeft"
+        app:layout_constraintBottom_toTopOf="@+id/value_Element1"
         app:layout_constraintEnd_toEndOf="@+id/constraintClockLeft"
         app:layout_constraintStart_toStartOf="@+id/constraintClockLeft" />
 
@@ -676,14 +680,14 @@
         android:id="@+id/textMaxCenter"
         android:layout_width="wrap_content"
         android:layout_height="26dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="4dp"
         android:drawableStart="@drawable/ic_max_text"
         android:elevation="1dp"
         android:gravity="center"
         android:text=""
         android:textColor="@android:color/white"
         android:textSize="18sp"
-        app:layout_constraintBottom_toBottomOf="@+id/constraintClockCenter"
+        app:layout_constraintBottom_toTopOf="@+id/icon_ClockCenter"
         app:layout_constraintEnd_toEndOf="@+id/constraintClockCenter"
         app:layout_constraintStart_toStartOf="@+id/constraintClockCenter" />
 
@@ -691,14 +695,14 @@
         android:id="@+id/textMaxRight"
         android:layout_width="wrap_content"
         android:layout_height="26dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="48dp"
         android:drawableStart="@drawable/ic_max_text"
         android:elevation="1dp"
         android:gravity="center"
         android:text=""
         android:textColor="@android:color/white"
         android:textSize="18sp"
-        app:layout_constraintBottom_toBottomOf="@+id/constraintClockRight"
+        app:layout_constraintBottom_toTopOf="@+id/value_Element4"
         app:layout_constraintEnd_toEndOf="@+id/constraintClockRight"
         app:layout_constraintStart_toStartOf="@+id/constraintClockRight" />
 
