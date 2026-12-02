@@ -2663,7 +2663,8 @@ public class DashboardFragment extends CarFragment {
         String label = getShortLabelClock(queryLong);
         float peakRaw = maxArr[dashboardNum];
         String peakFormatted = "";
-        if (peakRaw > minVal) {
+        boolean maxOnEnabled = Boolean.TRUE.equals(maxOn);
+        if (maxOnEnabled && peakRaw > minVal) {
             String peakValStr = ModernArcGaugeView.formatGaugeValue(peakRaw, decimals);
             String peakWithUnit = unit.isEmpty() ? peakValStr : (peakValStr + " " + unit);
             peakFormatted = getString(R.string.gauge_peak_format, peakWithUnit);
@@ -2675,7 +2676,8 @@ public class DashboardFragment extends CarFragment {
 
         target.setThemeName(selectedTheme);
         target.setRange(minVal, maxVal, decimals);
-        target.setReading(clockValue, unit, label, peakFormatted, peakRaw > minVal ? peakRaw : null, isAlert);
+        target.setShowPeak(maxOnEnabled);
+        target.setReading(clockValue, unit, label, peakFormatted, maxOnEnabled && peakRaw > minVal ? peakRaw : null, isAlert);
     }
 
     private String getShortLabelClock(String queryClock) {
