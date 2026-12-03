@@ -60,7 +60,7 @@ def main():
             continue
         if tv.attrib.get(f"{ANDROID}layout_width") != "96dp":
             errors.append(f"{key}: layout_width={tv.attrib.get(f'{ANDROID}layout_width')}")
-        if tv.attrib.get(f"{ANDROID}textSize") != "11sp":
+        if tv.attrib.get(f"{ANDROID}textSize") != "13sp":
             errors.append(f"{key}: textSize={tv.attrib.get(f'{ANDROID}textSize')}")
         if tv.attrib.get(f"{ANDROID}maxLines") != "1":
             errors.append(f"{key}: maxLines missing")
@@ -77,8 +77,8 @@ def main():
         if tv is None:
             errors.append(f"{key}: not found")
             continue
-        for attr, expected in (("layout_width", "40dp"),
-                               ("layout_height", "40dp"),
+        for attr, expected in (("layout_width", "52dp"),
+                               ("layout_height", "52dp"),
                                ("textSize", "14sp")):
             actual = tv.attrib.get(f"{ANDROID}{attr}")
             if actual != expected:
