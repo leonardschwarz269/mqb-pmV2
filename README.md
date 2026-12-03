@@ -1,12 +1,12 @@
-# MQB Монитор v1.0.8 (MQB Performance Monitor V2)
+# MQB Монитор v1.0.11 (MQB Performance Monitor V2)
 
-Модернизированная версия приложения телеметрии для автомобилей концерна VAG (Volkswagen, Audi, Skoda, Seat, Cupra) на базе открытого проекта [jilleb/mqb-pm](https://github.com/jilleb/mqb-pm). Релиз `v1.0.8` переведён на современный стек Android 13–15 (`targetSdk 35`), адаптирован под интерфейс Android Auto Coolwalk, полностью переведён на русский язык и поддерживает работу как со штатной шиной MIB2/MIB2.5 (`ExLAP`), так и с мультимедиа MIB3 через связку `Torque Pro` + OBD2-адаптер. В `v1.0.2` исправлены два бага Torque-пути на Android 12+: падение при холодном старте из-за фонового `startService` и соединение без `BIND_AUTO_CREATE`, из-за которого датчики оставались пустыми даже с установленным Torque Pro. В `v1.0.4` по отзыву заказчика увеличен шрифт верхней строки и подпись датчика КПП изменена на «Масло КПП». В `v1.0.5` исправлена регрессия `v1.0.4`: три главных циферблата вернулись к размеру `v1.0.3`, а четыре маленьких датчика остались читаемыми и больше не перекрывают циферблаты. Версию `v1.0.4` использовать не рекомендуется. В `v1.0.6` все мелкие значки (`icon_Element1..4`, `icon_Clock*`, `titleIcon1..4`) доведены до `40dp`, одинаково во всех 23 темах. В `v1.0.7` увеличены внутренние числа `SpeedView`/`ModernArcGaugeView` и уменьшена основная шкала для зазора под значки; `params.width=40px` исправлено на `40dp`. В `v1.0.8` левый `SpeedView`-текст `dial_Left` и правый `dial_Right` выше, выровнены `CENTER`, `sv_unitUnderSpeedText=true`, `sv_speedTextPadding=10dp`, `sv_speedTextSize=22sp`, `sv_unitTextSize=14sp`, `sv_unitSpeedInterval=2dp`; classic max/min `textMax*` не перекрывают датчики, `textMax*` не возвращается в modern при `maxValuesActive=true`.
+Модернизированная версия приложения телеметрии для автомобилей концерна VAG (Volkswagen, Audi, Skoda, Seat, Cupra) на базе открытого проекта [jilleb/mqb-pm](https://github.com/jilleb/mqb-pm). Релиз `v1.0.11` переведён на современный стек Android 13–15 (`targetSdk 35`), адаптирован под интерфейс Android Auto Coolwalk, полностью переведён на русский язык и поддерживает работу как со штатной шиной MIB2/MIB2.5 (`ExLAP`), так и с мультимедиа MIB3 через связку `Torque Pro` + OBD2-адаптер. В `v1.0.2` исправлены два бага Torque-пути на Android 12+: падение при холодном старте из-за фонового `startService` и соединение без `BIND_AUTO_CREATE`, из-за которого датчики оставались пустыми даже с установленным Torque Pro. В `v1.0.4` по отзыву заказчика увеличен шрифт верхней строки и подпись датчика КПП изменена на «Масло КПП». В `v1.0.5` исправлена регрессия `v1.0.4`: три главных циферблата вернулись к размеру `v1.0.3`, а четыре маленьких датчика остались читаемыми и больше не перекрывают циферблаты. Версию `v1.0.4` использовать не рекомендуется. В `v1.0.6` все мелкие значки (`icon_Element1..4`, `icon_Clock*`, `titleIcon1..4`) доведены до `40dp`, одинаково во всех 23 темах. В `v1.0.7` увеличены внутренние числа `SpeedView`/`ModernArcGaugeView` и уменьшена основная шкала для зазора под значки; `params.width=40px` исправлено на `40dp`. В `v1.0.8` левый `SpeedView`-текст `dial_Left` и правый `dial_Right` выше, выровнены `CENTER`, `sv_unitUnderSpeedText=true`, `sv_speedTextPadding=10dp`, `sv_speedTextSize=22sp`, `sv_unitTextSize=14sp`, `sv_unitSpeedInterval=2dp`; classic max/min `textMax*` не перекрывают датчики, `textMax*` не возвращается в modern при `maxValuesActive=true`. В `v1.0.9` галочка `maxValuesActive` гейтит показ пика, верхние датчики подняты. В `v1.0.10` маленькие значки `icon_Element1..4` увеличены до `52dp`, значения — до `13sp`. В `v1.0.11` три главных циферблата уменьшены примерно на 6% (`layout_constraintWidth_percent` `0.30/0.32/0.30`), чтобы освободить сверху и снизу место под пары «значение + значок».
 
 > *English summary:* Modernized fork of `jilleb/mqb-pm` upgraded to Gradle 8.11 / AGP 8.7.3 / `targetSdk 35` / AndroidX, with a responsive Android Auto Coolwalk Digital Cockpit UI, 100% RU/EN localization, MIB3 telemetry mode via Torque Pro OBD2, threshold alarms, JSON settings backup, and an on-device Car UI simulator.
 
 ---
 
-## Состав релиза v1.0.8
+## Состав релиза v1.0.11
 
 ### 1. Платформа и совместимость (Android 7.0 – Android 15)
 - Миграция с устаревшего стека 2019 года на Gradle `8.11.1`, AGP `8.7.3`, Kotlin `1.9.25`, Java 17, AndroidX, `minSdk 24`, `compileSdk 35`, `targetSdk 35`.
@@ -77,7 +77,7 @@
 
 ## Установка и первичный запуск
 
-1. Скачайте подписанный `MQB-Monitor-v1.0.8-release.apk` из раздела [Releases](../../releases) и сверьте SHA-256 по `SHA256SUMS.txt`.
+1. Скачайте подписанный `MQB-Monitor-v1.0.11-release.apk` из раздела [Releases](../../releases) и сверьте SHA-256 по `SHA256SUMS.txt`.
 
    > Начиная с `v1.0.1` в опубликованный релиз входит исправление Android 13/ExLAP: видимость моста `aauto-vex-vag` через `<queries>`, порядок запроса разрешений, устойчивость foreground-сервиса и разбора телеметрии. В `v1.0.2` добавлены исправления холодного старта и bind сервиса Torque на Android 12+, в `v1.0.4` — правки верхней строки и подписи датчика КПП, в `v1.0.5` — возврат трёх главных циферблатов и читаемых маленьких датчиков, в `v1.0.6` — все мелкие значки `40dp` во всех темах. Обновление встаёт поверх `v1.0.0` и предыдущих версий, включая `v1.0.4`, без удаления данных (тот же сертификат подписи).
 2. Установите APK на смартфон Android и предоставьте запрошенные приложением разрешения.
@@ -87,7 +87,7 @@
    - В меню `⋮` -> «Для разработчиков» включите **«Неизвестные источники»**.
    - На некоторых прошивках Android 14–15 Android Auto скрывает приложения, установленные из файлового менеджера; в этом случае установите APK через `KingInstaller` или с ПК командой:
      ```bash
-     adb install -i com.android.vending MQB-Monitor-v1.0.8-release.apk
+     adb install -i com.android.vending MQB-Monitor-v1.0.11-release.apk
      ```
 5. **Подключение телеметрии**:
    - **MIB2 / MIB2.5**: установите **aauto-vex-vag v2.4** (`aauto-vex-vag-2.4.apk`, package `de.vw.exlap.android`, versionCode 2400) и выберите источник «Авто» или «VAG ExLAP». Другие версии моста не проверялись.
