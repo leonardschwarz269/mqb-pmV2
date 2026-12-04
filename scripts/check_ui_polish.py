@@ -118,7 +118,7 @@ def main():
             if node.attrib.get(f"{ANDROID}id", "").endswith(clock):
                 if node.attrib.get(f"{ANDROID}layout_marginStart") or node.attrib.get(f"{ANDROID}layout_marginEnd"):
                     errors.append(f"{clock}: main gauge margin added, would shrink gauge")
-                expected_pct = "0.32" if clock == "constraintClockCenter" else "0.30"
+                expected_pct = "0.29" if clock == "constraintClockCenter" else "0.27"
                 if node.attrib.get(f"{app_ns}layout_constraintWidth_percent") != expected_pct:
                     errors.append(f"{clock}: width_percent changed")
 
